@@ -14,17 +14,17 @@
     :root {
       --white: #FFFFFF;
       --surface: #F6F8FB;
+      --surface-studio: #F2F3ED;
       --surface-mint: #F0FAF7;
       --surface-blue: #F2F6FC;
-      --surface-warm: #FCF8F0;
+      --surface-warm: #F7EBDF;
       --obsidian: #080C14;
       --ink: #0B0F19;
       --ink-2: #475569;
       --ink-3: #64748B;
       --line: rgba(15, 23, 42, 0.08);
-      --line-strong: rgba(15, 23, 42, 0.14);
+      --line-strong: rgba(15, 23, 42, 0.15);
       --mint: #00C49F;
-      --mint-deep: #00997C;
       --sapphire: #0033AA;
       --radius-xl: 32px;
       --radius-lg: 24px;
@@ -59,12 +59,12 @@
       padding: 0 24px;
     }
 
-    /* ================= MARCO DE TELÉFONO LIMPIO ================= */
+    /* ================= MARCO DE TELÉFONO NEUTRO (SIN BARRAS DE SISTEMA) ================= */
     .phone {
       position: relative;
       display: block;
       padding: 7px;
-      border-radius: 34px;
+      border-radius: 32px;
       background: linear-gradient(155deg, #273142 0%, #0E131F 55%, #1E293B 100%);
       box-shadow:
         0 28px 64px rgba(11, 15, 25, 0.18),
@@ -86,7 +86,10 @@
     .phone img {
       width: 100%;
       height: auto;
-      border-radius: 27px;
+      aspect-ratio: 410 / 859;
+      object-fit: cover;
+      object-position: 50% 57%;
+      border-radius: 25px;
       background: #FFFFFF;
     }
 
@@ -254,27 +257,29 @@
     }
 
     .hero-copy {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto 32px auto;
     }
 
     .hero h1 {
       margin: 0 0 16px 0;
-      font-size: clamp(2.3rem, 5.4vw, 4.1rem);
+      font-size: clamp(2.25rem, 5.2vw, 3.95rem);
       font-weight: 800;
-      line-height: 1.04;
+      line-height: 1.06;
       letter-spacing: -0.045em;
       color: var(--ink);
     }
 
-    .hero h1 .hl-lumen {
+    .hero h1 .hl-group {
       display: inline-block;
-      max-width: 100%;
-      background: linear-gradient(90deg, var(--sapphire) 0%, var(--mint) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
+    }
+
+    .hero h1 .hl-blue {
+      color: var(--sapphire);
+    }
+
+    .hero h1 .hl-mint {
+      color: var(--mint);
     }
 
     .hero-sub {
@@ -294,7 +299,6 @@
       gap: 12px;
     }
 
-    /* Escenario de 3 teléfonos reales */
     .hero-stage {
       position: relative;
       display: flex;
@@ -367,7 +371,6 @@
     .row-42-58 { grid-template-columns: 0.86fr 1.14fr; }
     .row-55-45 { grid-template-columns: 1.08fr 0.92fr; }
 
-    /* Tarjeta Bento base */
     .tile {
       position: relative;
       border-radius: var(--radius-xl);
@@ -380,13 +383,14 @@
       justify-content: space-between;
     }
 
+    .tile-studio { background: var(--surface-studio); }
     .tile-mint { background: linear-gradient(180deg, #F1FBF8 0%, #E8F7F3 100%); }
     .tile-blue { background: linear-gradient(180deg, #F3F7FD 0%, #EAF1FB 100%); }
-    .tile-warm { background: linear-gradient(180deg, #FDF9F0 0%, #F8F0DF 100%); }
+    .tile-warm { background: var(--surface-warm); }
     .tile-lumi { background: linear-gradient(180deg, #F4F5FE 0%, #ECF7FA 100%); }
 
     .tile-copy {
-      max-width: 410px;
+      max-width: 420px;
       margin-bottom: 30px;
     }
 
@@ -407,7 +411,6 @@
       line-height: 1.5;
     }
 
-    /* Teléfono que emerge limpio desde abajo (efecto vitrina Apple) */
     .tile-phone-crop {
       display: flex;
       justify-content: center;
@@ -422,60 +425,122 @@
       flex-shrink: 0;
     }
 
-    /* Tarjeta ancha con 2 teléfonos en diagonal/pareja */
-    .tile-wide {
-      padding: 48px 50px 0 50px;
+    /* Tarjetas con fotografía minimalista de estudio (Línea B) */
+    .tile-wide-scene {
+      padding: 36px 36px 36px 48px;
       display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 36px;
-      align-items: end;
+      grid-template-columns: 0.84fr 1.16fr;
+      gap: 32px;
+      align-items: center;
     }
 
-    .tile-wide .tile-copy {
-      align-self: center;
-      padding-bottom: 48px;
+    .tile-wide-scene .tile-copy {
       margin-bottom: 0;
     }
 
-    .tile-wide .tile-copy h3 {
+    .tile-wide-scene .tile-copy h3 {
       font-size: clamp(1.65rem, 2.8vw, 2.25rem);
     }
 
-    .twin-phones {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 18px;
-      height: 440px;
+    .tile-scene-stack {
+      padding: 42px 32px 28px 32px;
+    }
+
+    .scene-frame {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 22px;
       overflow: hidden;
+      background: transparent;
+      cursor: zoom-in;
     }
 
-    .twin-phones .phone {
-      width: 232px;
-      flex-shrink: 0;
+    .tile-wide-scene .scene-frame {
+      aspect-ratio: 4 / 3;
     }
 
-    .twin-phones .phone-offset {
-      margin-top: 44px;
+    .tile-scene-stack .scene-frame {
+      flex: 1;
+      min-height: 360px;
     }
 
-    /* Dúo compacto para Modo Viaje (Antes / Después) */
-    .trip-duo {
+    .scene-frame .scene-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      will-change: opacity, transform, filter;
+      transition:
+        opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene-frame .scene-img-base {
+      position: relative;
+      z-index: 1;
+      opacity: 1;
+      transform: scale(0.99);
+    }
+
+    .scene-frame .scene-img-base.is-active {
+      transform: scale(1);
+    }
+
+    .scene-frame .scene-img-alt {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      opacity: 0;
+      transform: scale(1.022);
+      filter: blur(3px);
+      pointer-events: none;
+    }
+
+    .scene-frame .scene-img-alt.is-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    .scene-frame:hover .scene-img.is-active {
+      transform: scale(1.025);
+    }
+
+    .scene-pills {
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 16px;
-      height: 430px;
-      overflow: hidden;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
     }
 
-    .trip-duo .phone {
-      width: 218px;
-      flex-shrink: 0;
+    .scene-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-2);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
     }
 
-    .trip-duo .phone-offset {
-      margin-top: 38px;
+    .scene-pill:hover {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .scene-pill.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(11, 15, 25, 0.15);
     }
 
     /* ================= 3. BÓVEDA OBSIDIANA (BRAND BOOK) ================= */
@@ -550,7 +615,7 @@
       line-height: 1.5;
     }
 
-    /* ================= 4. TIRA COMPLETA DE LAS 10 PANTALLAS ================= */
+    /* ================= 4. GALERÍA DE MUESTRA ================= */
     .filmstrip-band {
       padding: 88px 0;
       background: var(--surface);
@@ -629,12 +694,12 @@
     .film-item .phone {
       width: 100%;
       padding: 5px;
-      border-radius: 28px;
+      border-radius: 26px;
       box-shadow: 0 14px 32px rgba(11, 15, 25, 0.12);
     }
 
     .film-item .phone img {
-      border-radius: 23px;
+      border-radius: 21px;
     }
 
     .film-label {
@@ -643,7 +708,7 @@
       color: var(--ink-2);
     }
 
-    /* ================= 5. DUDAS COMPACTAS (CONTRAÍDAS) ================= */
+    /* ================= 5. DUDAS COMPACTAS ================= */
     .faq-band {
       padding: 84px 0;
       background: var(--white);
@@ -798,17 +863,20 @@
 
     .lb-phone {
       padding: 7px;
-      border-radius: 34px;
+      border-radius: 32px;
       background: #141B2D;
       box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
     }
 
     .lb-phone img {
       max-height: 78vh;
-      max-width: min(76vw, 370px);
+      max-width: min(76vw, 360px);
       width: auto;
       height: auto;
-      border-radius: 27px;
+      aspect-ratio: 410 / 859;
+      object-fit: cover;
+      object-position: 50% 57%;
+      border-radius: 25px;
       background: #FFFFFF;
     }
 
@@ -855,30 +923,34 @@
 
       .row-even, .row-42-58, .row-55-45 { grid-template-columns: 1fr; }
 
-      .tile, .tile-wide {
-        grid-template-columns: 1fr;
+      .tile {
         padding: 32px 24px 0 24px;
         border-radius: 26px;
-        gap: 0;
       }
-      .tile-wide .tile-copy { padding-bottom: 0; margin-bottom: 26px; }
+
+      .tile-wide-scene,
+      .tile-scene-stack {
+        grid-template-columns: 1fr;
+        padding: 28px 20px 20px 20px;
+        border-radius: 26px;
+        gap: 22px;
+      }
+
       .tile-copy { margin-bottom: 24px; }
+      .tile-scene-stack .tile-copy { margin-bottom: 0; }
+
+      .tile-scene-stack .scene-frame {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+      }
+
+      .scene-frame,
+      .scene-frame img {
+        border-radius: 18px;
+      }
 
       .tile-phone-crop { height: 370px; }
       .tile-phone-crop .phone { width: 230px; }
-
-      .twin-phones, .trip-duo {
-        height: 350px;
-        gap: 10px;
-      }
-      .twin-phones .phone, .trip-duo .phone {
-        width: 44vw;
-        max-width: 196px;
-        padding: 5px;
-        border-radius: 26px;
-      }
-      .twin-phones .phone img, .trip-duo .phone img { border-radius: 21px; }
-      .twin-phones .phone-offset, .trip-duo .phone-offset { margin-top: 28px; }
 
       .vault { padding: 72px 0; }
       .vault-specs {
@@ -945,7 +1017,7 @@
     <section class="hero">
       <div class="wrap">
         <div class="hero-copy">
-          <h1>Enciende la luz <span class="hl-lumen">sobre tu dinero.</span></h1>
+          <h1>Enciende la luz <span class="hl-group"><span class="hl-blue">sobre tu</span> <span class="hl-mint">dinero.</span></span></h1>
           <p class="hero-sub">
             Presupuesto, tarjetas, nómina colombiana y bóveda cifrada. Todo en tu teléfono, sin conexión.
           </p>
@@ -984,7 +1056,7 @@
       </div>
     </section>
 
-    <!-- 2. BENTO VISUAL DE PRODUCTO (IMÁGENES PROTAGONISTAS) -->
+    <!-- 2. BENTO VISUAL DE PRODUCTO -->
     <section class="showcase" id="modulos">
       <div class="wrap">
         <div class="showcase-head">
@@ -993,20 +1065,20 @@
         </div>
 
         <div class="bento-stack">
-          <!-- FILA 1: ANCHA (REGISTRO + MOVIMIENTOS) -->
-          <article class="tile tile-wide">
+          <!-- FILA 1: ANCHA (ESTUDIO 1B — REGISTRO EN SEGUNDOS INTERACTIVO) -->
+          <article class="tile tile-studio tile-wide-scene" data-scene-card>
             <div class="tile-copy">
               <h3>Registra en segundos.</h3>
-              <p>Presupuesto disponible en vivo, cuotas, divisas, gastos compartidos y pagos agendados en un mismo flujo.</p>
+              <p>Pagas, anotas en dos toques y ves al instante cuánto presupuesto te queda disponible.</p>
+              <div class="scene-pills" role="tablist" aria-label="Vistas de registro y movimientos">
+                <button type="button" class="scene-pill is-active" role="tab" aria-selected="true" data-scene-btn="0" data-shot-sync="3" data-label-sync="Ampliar pantalla Nuevo Gasto">Ver Nuevo Gasto</button>
+                <button type="button" class="scene-pill" role="tab" aria-selected="false" data-scene-btn="1" data-shot-sync="2" data-label-sync="Ampliar pantalla Movimientos">Ver Movimientos</button>
+              </div>
             </div>
-            <div class="twin-phones">
-              <button type="button" class="phone" data-shot="3" aria-label="Ampliar: Nuevo Gasto">
-                <img src="./img/Lumen4.png" alt="Lumen - Nuevo Gasto con presupuesto disponible y cuotas" loading="lazy">
-              </button>
-              <button type="button" class="phone phone-offset" data-shot="2" aria-label="Ampliar: Movimientos">
-                <img src="./img/Lumen3.png" alt="Lumen - Lista de movimientos, filtros y pendientes" loading="lazy">
-              </button>
-            </div>
+            <button type="button" class="scene-frame" data-shot="3" aria-label="Ampliar pantalla Nuevo Gasto">
+              <img class="scene-img scene-img-base is-active" data-scene-img="0" src="./img/escena-registro.jpg" alt="Mano sosteniendo Lumen en la vista Nuevo Gasto" loading="lazy">
+              <img class="scene-img scene-img-alt" data-scene-img="1" src="./img/escena-movimientos.jpg" alt="Mano sosteniendo Lumen en la lista de Movimientos" decoding="async">
+            </button>
           </article>
 
           <!-- FILA 2: NÓMINA CO + TARJETAS -->
@@ -1036,7 +1108,7 @@
             </article>
           </div>
 
-          <!-- FILA 3: LUMI OFFLINE + MODO VIAJE (DUO) -->
+          <!-- FILA 3: LUMI OFFLINE + MODO VIAJE (ESTUDIO 2B) -->
           <div class="bento-row row-42-58">
             <article class="tile tile-lumi">
               <div class="tile-copy">
@@ -1050,19 +1122,19 @@
               </div>
             </article>
 
-            <article class="tile tile-warm">
+            <article class="tile tile-warm tile-scene-stack" data-scene-card>
               <div class="tile-copy">
                 <h3>Modo Viaje con piel propia.</h3>
-                <p>Define tu tope por destino y decide qué hacer con el saldo que te sobra al volver.</p>
+                <p>Define tu tope por destino y decide qué hacer con el saldo sobrante al volver.</p>
+                <div class="scene-pills" role="tablist" aria-label="Vistas de Modo Viaje">
+                  <button type="button" class="scene-pill is-active" role="tab" aria-selected="true" data-scene-btn="0" data-shot-sync="5" data-label-sync="Ampliar pantalla Modo Viaje">Ver Modo Viaje</button>
+                  <button type="button" class="scene-pill" role="tab" aria-selected="false" data-scene-btn="1" data-shot-sync="6" data-label-sync="Ampliar pantalla Cierre de Viaje">Ver cierre de viaje</button>
+                </div>
               </div>
-              <div class="trip-duo">
-                <button type="button" class="phone" data-shot="5" aria-label="Ampliar: Modo Viaje Activo">
-                  <img src="./img/Lumen6.png" alt="Lumen - Modo Viaje Activo con tope de presupuesto" loading="lazy">
-                </button>
-                <button type="button" class="phone phone-offset" data-shot="6" aria-label="Ampliar: Saldo sobrante del viaje">
-                  <img src="./img/Lumen7.png" alt="Lumen - Transferir o conservar saldo sobrante del viaje" loading="lazy">
-                </button>
-              </div>
+              <button type="button" class="scene-frame" data-shot="5" aria-label="Ampliar pantalla Modo Viaje">
+                <img class="scene-img scene-img-base is-active" data-scene-img="0" src="./img/escena-viaje.jpg" alt="Composición minimalista de viaje mostrando el Modo Viaje activo en Lumen" loading="lazy">
+                <img class="scene-img scene-img-alt" data-scene-img="1" src="./img/escena-viaje-cierre.jpg" alt="Composición minimalista de viaje mostrando el saldo sobrante del viaje en Lumen" decoding="async">
+              </button>
             </article>
           </div>
 
@@ -1132,7 +1204,7 @@
       </div>
     </section>
 
-    <!-- 4. TIRA DE LAS 10 PANTALLAS -->
+    <!-- 4. GALERÍA DE MUESTRA -->
     <section class="filmstrip-band" id="galeria">
       <div class="wrap">
         <div class="filmstrip-head">
@@ -1221,7 +1293,7 @@
               <span>¿Funciona realmente sin internet?</span>
               <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </summary>
-            <div class="faq-ans">Sí. Toda la app, incluyendo Lumi, nómina, tarjetas, gráficas y respaldos, trabaja sin conexión. Solo consulta internet si pides actualizar la TRM de forma manual.</div>
+            <div class="faq-ans">Sí. Toda la app —incluyendo Lumi, nómina, tarjetas, gráficas y respaldos— trabaja sin conexión. Solo consulta internet si pides actualizar la TRM de forma manual.</div>
           </details>
 
           <details class="faq-item">
@@ -1302,16 +1374,16 @@
   <script>
     (function () {
       const shots = [
-        { src: './img/Lumen1.png', label: '1 / 10 · Resumen mensual y Libre Seguro Hoy' },
-        { src: './img/Lumen2.png', label: '2 / 10 · Nómina Colombia y deducciones' },
-        { src: './img/Lumen3.png', label: '3 / 10 · Movimientos, filtros y pendientes' },
-        { src: './img/Lumen4.png', label: '4 / 10 · Nuevo Gasto con presupuesto en vivo' },
-        { src: './img/Lumen5.png', label: '5 / 10 · Tarjetas de crédito y cuotas' },
-        { src: './img/Lumen6.png', label: '6 / 10 · Modo Viaje Activo' },
-        { src: './img/Lumen7.png', label: '7 / 10 · Saldo sobrante del viaje' },
-        { src: './img/Lumen8.png', label: '8 / 10 · Lumi, copiloto 100% sin conexión' },
-        { src: './img/Lumen9.png', label: '9 / 10 · Análisis Financiero y Hoja de Balance' },
-        { src: './img/Lumen10.png', label: '10 / 10 · Salud Financiera y endeudamiento' }
+        { src: './img/Lumen1.png', label: 'Resumen mensual y Libre Seguro Hoy' },
+        { src: './img/Lumen2.png', label: 'Nómina Colombia y deducciones' },
+        { src: './img/Lumen3.png', label: 'Movimientos, filtros y pendientes' },
+        { src: './img/Lumen4.png', label: 'Nuevo Gasto con presupuesto en vivo' },
+        { src: './img/Lumen5.png', label: 'Tarjetas de crédito y cuotas' },
+        { src: './img/Lumen6.png', label: 'Modo Viaje Activo' },
+        { src: './img/Lumen7.png', label: 'Saldo sobrante del viaje' },
+        { src: './img/Lumen8.png', label: 'Lumi, copiloto 100% sin conexión' },
+        { src: './img/Lumen9.png', label: 'Análisis Financiero y Hoja de Balance' },
+        { src: './img/Lumen10.png', label: 'Salud Financiera y endeudamiento' }
       ];
 
       /* Flechas de la tira horizontal */
@@ -1368,6 +1440,33 @@
         if (e.key === 'Escape') close();
         if (e.key === 'ArrowLeft') show(idx - 1);
         if (e.key === 'ArrowRight') show(idx + 1);
+      });
+      /* Cambio animado de escena dentro de las tarjetas Bento */
+      document.querySelectorAll('[data-scene-card]').forEach(function (card) {
+        const pills = card.querySelectorAll('[data-scene-btn]');
+        const imgs = card.querySelectorAll('[data-scene-img]');
+        const frame = card.querySelector('.scene-frame');
+
+        pills.forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            const target = pill.getAttribute('data-scene-btn');
+
+            pills.forEach(function (p) {
+              const active = p === pill;
+              p.classList.toggle('is-active', active);
+              p.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+
+            imgs.forEach(function (img) {
+              img.classList.toggle('is-active', img.getAttribute('data-scene-img') === target);
+            });
+
+            if (frame) {
+              frame.setAttribute('data-shot', pill.getAttribute('data-shot-sync') || '0');
+              frame.setAttribute('aria-label', pill.getAttribute('data-label-sync') || 'Ampliar pantalla');
+            }
+          });
+        });
       });
     })();
   </script>
