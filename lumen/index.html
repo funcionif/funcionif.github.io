@@ -5,29 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lumen • Finanzas Personales y Nómina en Colombia | Función IF</title>
   <meta name="description" content="Controla tus cuentas, tarjetas de crédito, deudas, 4x1000, CDTs y nómina en Colombia con privacidad 100% Local-First. Sin conectar claves bancarias.">
-  <meta name="theme-color" content="#080C14">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230B0F19'/%3E%3Cpath d='M 48 74 L 48 24 A 10 10 0 0 0 28 24 L 28 54 A 12 12 0 0 0 40 66 L 76 66 A 10 10 0 0 1 76 86 L 60 86 A 12 12 0 0 1 48 74 Z' fill='none' stroke='%2300C49F' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#F8FAFC">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='15%25' y1='10%25' x2='85%25' y2='90%25'%3E%3Cstop offset='0%25' stop-color='%2300C49F'/%3E%3Cstop offset='50%25' stop-color='%230033AA'/%3E%3Cstop offset='100%25' stop-color='%2300C49F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%23FFFFFF'/%3E%3Cpath d='M 48 74 L 48 24 A 10 10 0 0 0 28 24 L 28 54 A 12 12 0 0 0 40 66 L 76 66 A 10 10 0 0 1 76 86 L 60 86 A 12 12 0 0 1 48 74 Z' fill='none' stroke='url(%23g)' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root {
-      --bg-deep: #080C14;
-      --bg-card: #111827;
-      --bg-card-inner: #172033;
-      --border: rgba(148, 163, 184, 0.14);
-      --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
+      --bg-base: #F8FAFC;
+      --bg-soft: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text-main: #0B0F19;
+      --text-muted: #475569;
       --mint: #00C49F;
+      --mint-deep: #047857;
       --sapphire: #0033AA;
-      --blue-soft: #60A5FA;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --shadow-shot: 0 18px 44px rgba(15, 23, 42, 0.13);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg-deep);
+      background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 18% 12%, rgba(0, 196, 159, 0.13) 0%, transparent 42%),
-        radial-gradient(circle at 84% 18%, rgba(0, 51, 170, 0.20) 0%, transparent 46%);
+        radial-gradient(circle at 14% 8%, rgba(0, 196, 159, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 86% 12%, rgba(0, 51, 170, 0.08) 0%, transparent 44%);
       color: var(--text-main);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -42,7 +45,7 @@
       z-index: 50;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(8, 12, 20, 0.82);
+      background: rgba(248, 250, 252, 0.88);
       border-bottom: 1px solid var(--border);
     }
     .nav-row {
@@ -62,14 +65,15 @@
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: linear-gradient(145deg, rgba(0,196,159,0.16), rgba(0,51,170,0.18));
-      border: 1px solid rgba(0,196,159,0.34);
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 196, 159, 0.30);
+      box-shadow: 0 4px 12px rgba(0, 51, 170, 0.08);
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    .brand-name { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.3px; }
-    .brand-sub { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-left: 4px; }
+    .brand-name { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.4px; color: var(--text-main); }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-left: 2px; }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
 
     /* Botones */
@@ -83,133 +87,205 @@
       font-weight: 700;
       font-size: 0.92rem;
       text-decoration: none;
-      transition: transform 0.16s ease, opacity 0.16s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
       border: 1px solid transparent;
       cursor: pointer;
     }
-    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn:hover { transform: translateY(-1px); }
     .btn-primary {
-      background: linear-gradient(135deg, #00C49F 0%, #059669 100%);
-      color: #04130F;
+      background: linear-gradient(135deg, #0033AA 0%, #00A88A 100%);
+      color: #FFFFFF;
       font-weight: 800;
-      box-shadow: 0 10px 26px rgba(0, 196, 159, 0.24);
+      box-shadow: 0 10px 24px rgba(0, 51, 170, 0.18);
     }
+    .btn-primary:hover { box-shadow: 0 14px 28px rgba(0, 51, 170, 0.24); }
     .btn-secondary {
-      background: var(--bg-card-inner);
+      background: var(--bg-card);
       color: var(--text-main);
-      border-color: var(--border);
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
+    .btn-secondary:hover { background: var(--bg-soft); }
     .btn-sm { padding: 9px 14px; font-size: 0.83rem; border-radius: 11px; }
 
     /* Hero */
-    .hero { padding: 64px 0 44px 0; }
+    .hero { padding: 54px 0 38px 0; }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
       align-items: center;
     }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 99px;
       background: rgba(0, 196, 159, 0.12);
       border: 1px solid rgba(0, 196, 159, 0.30);
-      color: var(--mint);
-      font-size: 0.78rem;
+      color: var(--mint-deep);
+      font-size: 0.79rem;
       font-weight: 800;
       margin-bottom: 18px;
     }
     h1 {
       font-size: clamp(2rem, 4.2vw, 3rem);
-      line-height: 1.13;
+      line-height: 1.12;
       letter-spacing: -0.9px;
       margin: 0 0 16px 0;
       font-weight: 800;
+      color: var(--text-main);
     }
     .text-gradient {
-      background: linear-gradient(95deg, #00C49F 0%, #60A5FA 100%);
+      background: linear-gradient(95deg, #0033AA 0%, #00B392 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero-lead {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--text-muted);
       margin: 0 0 26px 0;
-      max-width: 560px;
+      max-width: 550px;
     }
     .cta-group { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
     .trust-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.82rem;
+      gap: 16px;
+      font-size: 0.83rem;
       color: var(--text-muted);
       font-weight: 600;
     }
     .trust-pills span { display: inline-flex; align-items: center; gap: 6px; }
 
-    /* Tarjeta Bento simulada en el Hero */
-    .preview-shell {
-      background: linear-gradient(165deg, #131C2E 0%, #0D1322 100%);
-      border: 1px solid rgba(148, 163, 184, 0.20);
-      border-radius: 26px;
-      padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-    .mock-top {
+    /* Abanico visual en el Hero con tus capturas reales */
+    .hero-showcase {
+      position: relative;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 700;
+      justify-content: center;
+      min-height: 460px;
+      padding: 10px 0;
     }
-    .mock-pill {
-      padding: 3px 9px;
-      border-radius: 99px;
-      background: rgba(0, 196, 159, 0.14);
-      color: var(--mint);
-      font-size: 0.72rem;
-      font-weight: 800;
+    .hero-shot {
+      display: block;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 3px solid #FFFFFF;
+      box-shadow: var(--shadow-shot);
+      background: #FFFFFF;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
-    .mock-kpi {
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 10px;
+    .hero-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
     }
-    .mock-kpi small { display: block; color: var(--text-muted); font-size: 0.76rem; font-weight: 700; }
-    .mock-kpi strong { display: block; font-size: 1.65rem; font-weight: 800; margin-top: 2px; letter-spacing: -0.5px; }
-    .mock-kpi span { display: inline-block; margin-top: 6px; font-size: 0.75rem; color: var(--mint); font-weight: 700; }
-    .mock-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-    .mock-mini {
-      background: var(--bg-card-inner);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 12px;
+    .hero-shot-main {
+      position: relative;
+      z-index: 3;
+      width: 248px;
+      cursor: zoom-in;
     }
-    .mock-mini small { display: block; font-size: 0.72rem; color: var(--text-muted); }
-    .mock-mini b { display: block; font-size: 0.92rem; margin-top: 3px; }
-    .mock-lumi {
-      background: rgba(0, 51, 170, 0.20);
-      border: 1px solid rgba(96, 165, 250, 0.26);
-      border-radius: 15px;
-      padding: 11px 13px;
-      font-size: 0.78rem;
-      color: #DBEAFE;
+    .hero-shot-main:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 24px 56px rgba(0, 51, 170, 0.18);
     }
+    .hero-shot-side {
+      position: absolute;
+      z-index: 1;
+      width: 196px;
+      opacity: 0.88;
+      cursor: zoom-in;
+    }
+    .hero-shot-left {
+      left: 6px;
+      transform: rotate(-7deg) translateY(14px);
+    }
+    .hero-shot-right {
+      right: 6px;
+      transform: rotate(7deg) translateY(14px);
+    }
+    .hero-shot-left:hover { transform: rotate(-5deg) translateY(6px); opacity: 1; }
+    .hero-shot-right:hover { transform: rotate(5deg) translateY(6px); opacity: 1; }
 
-    /* Secciones Bento */
+    /* Secciones generales */
     .section { padding: 44px 0; }
-    .section-head { margin-bottom: 24px; }
-    .section-head h2 { font-size: 1.65rem; margin: 0 0 6px 0; letter-spacing: -0.4px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 { font-size: 1.65rem; margin: 0 0 6px 0; letter-spacing: -0.4px; color: var(--text-main); }
     .section-head p { margin: 0; color: var(--text-muted); font-size: 0.96rem; }
+    .gallery-hint {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sapphire);
+      background: rgba(0, 51, 170, 0.06);
+      padding: 6px 12px;
+      border-radius: 99px;
+    }
 
+    /* Galería de capturas (3x2 escritorio / carrusel en móvil) */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .shot-card {
+      margin: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.10);
+    }
+    .shot-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .shot-trigger img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+    .shot-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 6px 2px 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .shot-caption span {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Cuadrícula Bento */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -220,25 +296,26 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 22px;
+      box-shadow: var(--shadow-card);
     }
     .bento-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(0, 196, 159, 0.12);
-      color: var(--mint);
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(0, 51, 170, 0.08), rgba(0, 196, 159, 0.14));
+      color: var(--sapphire);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 14px;
     }
-    .bento-card h3 { margin: 0 0 8px 0; font-size: 1.03rem; font-weight: 800; }
+    .bento-card h3 { margin: 0 0 8px 0; font-size: 1.03rem; font-weight: 800; color: var(--text-main); }
     .bento-card p { margin: 0; font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; }
 
-    /* Bloque de privacidad */
+    /* Banner CTA final */
     .privacy-banner {
-      background: linear-gradient(145deg, rgba(0, 196, 159, 0.09), rgba(0, 51, 170, 0.12));
-      border: 1px solid rgba(0, 196, 159, 0.28);
+      background: linear-gradient(135deg, #FFFFFF 0%, #EEF6FF 55%, #ECFEF9 100%);
+      border: 1px solid rgba(0, 51, 170, 0.14);
       border-radius: 24px;
       padding: 28px;
       display: flex;
@@ -246,17 +323,73 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      box-shadow: var(--shadow-card);
     }
-    .privacy-banner h3 { margin: 0 0 6px 0; font-size: 1.25rem; }
-    .privacy-banner p { margin: 0; color: var(--text-muted); font-size: 0.92rem; max-width: 640px; }
+    .privacy-banner h3 { margin: 0 0 6px 0; font-size: 1.25rem; color: var(--text-main); }
+    .privacy-banner p { margin: 0; color: var(--text-muted); font-size: 0.92rem; max-width: 620px; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(11, 15, 25, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      max-width: 100%;
+      max-height: 92vh;
+    }
+    .lightbox-stage img {
+      max-height: 88vh;
+      max-width: min(82vw, 480px);
+      width: auto;
+      height: auto;
+      border-radius: 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      background: #FFFFFF;
+    }
+    .lb-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+    }
 
     /* Pie de página legal */
     footer {
-      margin-top: 48px;
+      margin-top: 44px;
       padding: 32px 0 44px 0;
       border-top: 1px solid var(--border);
       font-size: 0.85rem;
       color: var(--text-muted);
+      background: #FFFFFF;
     }
     .footer-grid {
       display: flex;
@@ -267,13 +400,34 @@
     }
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
     .footer-links a { color: var(--text-main); text-decoration: none; font-weight: 600; }
-    .footer-links a:hover { color: var(--mint); }
+    .footer-links a:hover { color: var(--sapphire); }
 
-    @media (max-width: 860px) {
-      .hero { padding-top: 38px; }
-      .hero-grid { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .hero { padding-top: 32px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+      .hero-showcase { min-height: auto; }
+      .hero-shot-side { display: none; }
+      .hero-shot-main { width: min(74vw, 270px); }
       .bento-grid { grid-template-columns: 1fr; }
       .brand-sub { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      .shots-grid {
+        display: flex;
+        overflow-x: auto;
+        gap: 14px;
+        padding-bottom: 10px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .shot-card {
+        flex: 0 0 74%;
+        max-width: 270px;
+        scroll-snap-align: center;
+      }
+      .lightbox-stage { gap: 8px; }
+      .lb-btn { width: 38px; height: 38px; font-size: 1rem; }
     }
   </style>
 </head>
@@ -287,7 +441,7 @@
             <defs>
               <linearGradient id="navGrad" x1="15%" y1="10%" x2="85%" y2="90%">
                 <stop offset="0%" stop-color="#00C49F"/>
-                <stop offset="50%" stop-color="#3B82F6"/>
+                <stop offset="50%" stop-color="#0033AA"/>
                 <stop offset="100%" stop-color="#00C49F"/>
               </linearGradient>
             </defs>
@@ -298,7 +452,7 @@
         <span class="brand-sub">por Función IF</span>
       </a>
       <div class="nav-actions">
-        <a href="https://funcionif.github.io/lumen-demo/" class="btn btn-secondary btn-sm">Probar Demo</a>
+        <a href="https://www.funcionif.co/lumen-demo/" class="btn btn-secondary btn-sm">Probar Demo</a>
         <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Google Play</a>
       </div>
     </div>
@@ -308,7 +462,7 @@
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow">100% Local-First · Hecha para Colombia · v2.2.7</div>
+          <div class="eyebrow">100% Local-First · Hecha para Colombia</div>
           <h1>Claridad total sobre tu plata, <span class="text-gradient">sin entregar tus claves bancarias.</span></h1>
           <p class="hero-lead">
             Lumen organiza tu presupuesto, tarjetas de crédito, salida de deudas, 4x1000, CDTs y nómina colombiana directamente en la memoria cifrada de tu teléfono. Sin servidores externos, sin anuncios y sin suscripciones.
@@ -318,58 +472,100 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.3.3-.6.8-.6 1.4v16.4c0 .6.3 1.1.6 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1zm12.3 12.4-3.1-3.1v-.2l3.1-3.1.1.1 3.6 2.1c1 .6 1 1.6 0 2.1l-3.6 2.1-.1-.1zm-.2.5L12.5 12 3.3 21.2c.3.4.9.4 1.6 0l10.8-5.9zm0-6.6L4.9 2.8c-.7-.4-1.3-.4-1.6 0L12.5 12l3.2-3.3z"/></svg>
               <span>Descargar en Google Play</span>
             </a>
-            <a href="https://funcionif.github.io/lumen-demo/" class="btn btn-secondary">
+            <a href="https://www.funcionif.co/lumen-demo/" class="btn btn-secondary">
               <span>Probar Demo Interactiva (Sin registro)</span>
             </a>
           </div>
           <div class="trust-pills">
             <span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00C49F" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00A88A" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               Bóveda AES-256-GCM
             </span>
             <span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00C49F" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00A88A" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
               Funciona sin internet
             </span>
             <span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00C49F" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00A88A" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
               Pago único vitalicio
             </span>
           </div>
         </div>
 
-        <div class="preview-shell" aria-label="Vista previa conceptual de Lumen">
-          <div class="mock-top">
-            <span>Tablero Bento · Modo Privado</span>
-            <span class="mock-pill">Offline Activo</span>
+        <div class="hero-showcase" aria-label="Vistas reales de Lumen">
+          <div class="hero-shot hero-shot-side hero-shot-left" data-open-shot="1" role="button" tabindex="0" aria-label="Ampliar vista de Nómina">
+            <img src="./img/2.jpg" alt="Lumen - Entiende tu nómina a fondo" loading="eager">
           </div>
-          <div class="mock-kpi">
-            <small>Libre Seguro Hoy</small>
-            <strong>$ 1.480.000</strong>
-            <span>$ 123.300 / día hasta tu próxima quincena</span>
+          <div class="hero-shot hero-shot-main" data-open-shot="0" role="button" tabindex="0" aria-label="Ampliar vista principal de Lumen">
+            <img src="./img/1.jpg" alt="Lumen - Tu mes bajo control" loading="eager">
           </div>
-          <div class="mock-pair">
-            <div class="mock-mini">
-              <small>Mejor tarjeta hoy</small>
-              <b>41 días a 0% interés</b>
-            </div>
-            <div class="mock-mini">
-              <small>Fondo de emergencia</small>
-              <b>3,4 meses cubiertos</b>
-            </div>
-          </div>
-          <div class="mock-lumi">
-            <strong style="display:block; color:#93C5FD; margin-bottom:2px;">Lumi · Copiloto Financiero Local</strong>
-            Si abonas $ 200.000 extra bajo Estrategia Híbrida, sales de deudas 4 meses antes y ahorras $ 640.000 en intereses y seguros.
+          <div class="hero-shot hero-shot-side hero-shot-right" data-open-shot="2" role="button" tabindex="0" aria-label="Ampliar vista de Tarjeta de Crédito">
+            <img src="./img/3.jpg" alt="Lumen - Domina tu tarjeta sin sustos" loading="eager">
           </div>
         </div>
       </div>
     </section>
 
+    <section class="section" id="pantallas">
+      <div class="section-head">
+        <div>
+          <h2>Lumen por dentro</h2>
+          <p>Así se ven tus cuentas, nómina, tarjetas, viajes y salud financiera en la app real.</p>
+        </div>
+        <span class="gallery-hint">Toca cualquier pantalla para ampliar</span>
+      </div>
+
+      <div class="shots-grid">
+        <figure class="shot-card">
+          <button type="button" class="shot-trigger" data-open-shot="0" aria-label="Ampliar: Tu mes bajo control">
+            <img src="./img/1.jpg" alt="Lumen - Tu mes bajo control: disponible, próximos pagos, ingresos y gastos" loading="lazy">
+          </button>
+          <figcaption class="shot-caption">Resumen mensual <span>1 / 6</span></figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <button type="button" class="shot-trigger" data-open-shot="1" aria-label="Ampliar: Entiende tu nómina a fondo">
+            <img src="./img/2.jpg" alt="Lumen - Entiende tu nómina a fondo: devengados, deducciones y proyección anual" loading="lazy">
+          </button>
+          <figcaption class="shot-caption">Nómina Colombia <span>2 / 6</span></figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <button type="button" class="shot-trigger" data-open-shot="2" aria-label="Ampliar: Domina tu tarjeta sin sustos">
+            <img src="./img/3.jpg" alt="Lumen - Domina tu tarjeta sin sustos: cupo, fecha de corte, pago mínimo y cuotas" loading="lazy">
+          </button>
+          <figcaption class="shot-caption">Tarjetas y cuotas <span>3 / 6</span></figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <button type="button" class="shot-trigger" data-open-shot="3" aria-label="Ampliar: Viaja con un tope claro">
+            <img src="./img/4.jpg" alt="Lumen - Viaja con un tope claro: modo viaje y control de presupuesto" loading="lazy">
+          </button>
+          <figcaption class="shot-caption">Modo Viaje <span>4 / 6</span></figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <button type="button" class="shot-trigger" data-open-shot="4" aria-label="Ampliar: Tu balance al descubierto">
+            <img src="./img/5.jpg" alt="Lumen - Tu balance al descubierto: activos, pasivos y patrimonio neto" loading="lazy">
+          </button>
+          <figcaption class="shot-caption">Hoja de Balance <span>5 / 6</span></figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <button type="button" class="shot-trigger" data-open-shot="5" aria-label="Ampliar: Mide tu salud financiera">
+            <img src="./img/6.jpg" alt="Lumen - Mide tu salud financiera: flujo, liquidez, deuda, patrimonio y capacidad de endeudamiento" loading="lazy">
+          </button>
+          <figcaption class="shot-caption">Salud Financiera <span>6 / 6</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="section">
       <div class="section-head">
-        <h2>Diseñada para la realidad financiera de Colombia</h2>
-        <p>Motores matemáticos exactos donde otros solo suman ingresos y gastos.</p>
+        <div>
+          <h2>Diseñada para la realidad financiera de Colombia</h2>
+          <p>Motores matemáticos exactos donde otros solo suman ingresos y gastos.</p>
+        </div>
       </div>
       <div class="bento-grid">
         <article class="bento-card">
@@ -429,7 +625,7 @@
           <p>Explora un año completo de finanzas simuladas en nuestra Demo Interactiva directamente desde el navegador, sin crear cuenta ni dejar tu correo.</p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="https://funcionif.github.io/lumen-demo/" class="btn btn-secondary">Abrir Demo Interactiva</a>
+          <a href="https://www.funcionif.co/lumen-demo/" class="btn btn-secondary">Abrir Demo Interactiva</a>
           <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Obtener en Google Play</a>
         </div>
       </div>
@@ -441,11 +637,11 @@
       <div class="footer-grid">
         <div>
           <strong style="color:var(--text-main);">Lumen • Desarrollado por Función IF</strong><br>
-          <span>República de Colombia · Soporte oficial: <a href="mailto:soporte@funcionif.co" style="color:var(--mint); font-weight:700; text-decoration:none;">soporte@funcionif.co</a></span>
+          <span>República de Colombia · Soporte oficial: <a href="mailto:soporte@funcionif.co" style="color:var(--sapphire); font-weight:700; text-decoration:none;">soporte@funcionif.co</a></span>
         </div>
         <nav class="footer-links" aria-label="Enlaces legales y de contacto">
-          <a href="https://funcionif.github.io/lumen-demo/privacidad.html">Política de Privacidad</a>
-          <a href="https://funcionif.github.io/lumen-demo/terminos.html">Términos de Uso</a>
+          <a href="https://www.funcionif.co/lumen-demo/privacidad.html">Política de Privacidad</a>
+          <a href="https://www.funcionif.co/lumen-demo/terminos.html">Términos de Uso</a>
           <a href="https://www.instagram.com/lumen.appco/" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://wa.me/message/6YGAFROB344VI1" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </nav>
@@ -453,5 +649,66 @@
     </div>
   </footer>
 
+  <!-- Visor ampliado de pantallas -->
+  <div class="lightbox" id="shot-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de pantalla de Lumen">
+    <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Cerrar">&#10005;</button>
+    <div class="lightbox-stage">
+      <button type="button" class="lb-btn" id="lb-prev" aria-label="Pantalla anterior">&#8249;</button>
+      <img id="lb-img" src="" alt="">
+      <button type="button" class="lb-btn" id="lb-next" aria-label="Pantalla siguiente">&#8250;</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const shots = [
+        { src: './img/1.jpg', alt: 'Lumen - Tu mes bajo control' },
+        { src: './img/2.jpg', alt: 'Lumen - Entiende tu nómina a fondo' },
+        { src: './img/3.jpg', alt: 'Lumen - Domina tu tarjeta sin sustos' },
+        { src: './img/4.jpg', alt: 'Lumen - Viaja con un tope claro' },
+        { src: './img/5.jpg', alt: 'Lumen - Tu balance al descubierto' },
+        { src: './img/6.jpg', alt: 'Lumen - Mide tu salud financiera' }
+      ];
+      let current = 0;
+      const lb = document.getElementById('shot-lightbox');
+      const lbImg = document.getElementById('lb-img');
+
+      function showShot(idx) {
+        current = (idx + shots.length) % shots.length;
+        lbImg.src = shots[current].src;
+        lbImg.alt = shots[current].alt;
+        lb.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLb() {
+        lb.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-shot]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          showShot(Number(el.getAttribute('data-open-shot')) || 0);
+        });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            showShot(Number(el.getAttribute('data-open-shot')) || 0);
+          }
+        });
+      });
+
+      document.getElementById('lb-prev').addEventListener('click', function () { showShot(current - 1); });
+      document.getElementById('lb-next').addEventListener('click', function () { showShot(current + 1); });
+      document.getElementById('lb-close').addEventListener('click', closeLb);
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') showShot(current - 1);
+        if (e.key === 'ArrowRight') showShot(current + 1);
+      });
+    })();
+  </script>
 </body>
 </html>
