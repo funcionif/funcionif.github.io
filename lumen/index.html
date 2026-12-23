@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lumen · Finanzas Personales y Nómina en Colombia | Función IF</title>
-  <meta name="description" content="Enciende la luz sobre tu dinero. Presupuesto, tarjetas, deudas, nómina colombiana y bóveda cifrada 100% sin conexión.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Enciende la luz sobre tu dinero. Presupuesto, tarjetas, deudas, nómina colombiana, vista en PC y bóveda cifrada 100% sin conexión.">
+  <meta name="theme-color" content="#0033AA">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='15%25' y1='10%25' x2='85%25' y2='90%25'%3E%3Cstop offset='0%25' stop-color='%2300C49F'/%3E%3Cstop offset='50%25' stop-color='%230033AA'/%3E%3Cstop offset='100%25' stop-color='%2300C49F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%23FFFFFF'/%3E%3Cpath d='M 48 74 L 48 24 A 10 10 0 0 0 28 24 L 28 54 A 12 12 0 0 0 40 66 L 76 66 A 10 10 0 0 1 76 86 L 60 86 A 12 12 0 0 1 48 74 Z' fill='none' stroke='url(%23g)' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B2QMCM70LY"></script>
+  <script src="./analytics-web.js" defer></script>
   <style>
     :root {
       --white: #FFFFFF;
@@ -26,8 +28,11 @@
       --line-strong: rgba(15, 23, 42, 0.15);
       --mint: #00C49F;
       --sapphire: #0033AA;
+      --sapphire-deep: #002685;
       --radius-xl: 32px;
       --radius-lg: 24px;
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.16, 1.12, 0.3, 1);
     }
 
     * { box-sizing: border-box; }
@@ -51,36 +56,37 @@
     a { color: inherit; }
     button { font-family: inherit; }
     img { display: block; max-width: 100%; }
+    .is-expired { display: none !important; }
 
     .wrap {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* ================= MARCO DE TELÉFONO NEUTRO (SIN BARRAS DE SISTEMA) ================= */
+    /* ================= MARCO DE TELÉFONO NEUTRO ================= */
     .phone {
       position: relative;
       display: block;
       padding: 7px;
-      border-radius: 32px;
+      border-radius: 34px;
       background: linear-gradient(155deg, #273142 0%, #0E131F 55%, #1E293B 100%);
       box-shadow:
-        0 28px 64px rgba(11, 15, 25, 0.18),
-        0 4px 14px rgba(11, 15, 25, 0.08),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+        0 28px 64px rgba(8, 12, 20, 0.24),
+        0 4px 14px rgba(8, 12, 20, 0.10),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.18);
       border: 0;
       cursor: zoom-in;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      transition: transform 0.38s var(--ease-apple), box-shadow 0.38s ease;
     }
 
     .phone:hover {
-      transform: translateY(-5px);
+      transform: translateY(-6px);
       box-shadow:
-        0 34px 74px rgba(11, 15, 25, 0.22),
-        0 6px 18px rgba(0, 51, 170, 0.10),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+        0 36px 76px rgba(8, 12, 20, 0.28),
+        0 8px 20px rgba(0, 51, 170, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.26);
     }
 
     .phone img {
@@ -88,28 +94,44 @@
       height: auto;
       aspect-ratio: 410 / 859;
       object-fit: cover;
-      object-position: 50% 57%;
-      border-radius: 25px;
+      object-position: 50% 0%;
+      border-radius: 27px;
       background: #FFFFFF;
     }
 
-    /* ================= CABECERA ================= */
+    /* ================= CABECERA ADAPTATIVA (ESTILO APPLE) ================= */
     .topbar {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 60;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      left: 0;
+      right: 0;
+      z-index: 80;
+      background: rgba(0, 51, 170, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      color: var(--white);
+      transition: background-color 0.32s ease, border-color 0.32s ease, color 0.32s ease, box-shadow 0.32s ease;
+    }
+
+    .topbar.is-scrolled {
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom-color: rgba(15, 23, 42, 0.08);
+      color: var(--ink);
+      box-shadow: 0 8px 28px rgba(11, 15, 25, 0.06);
     }
 
     .topbar-inner {
-      height: 62px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      transition: height 0.28s var(--ease-apple);
+    }
+
+    .topbar.is-scrolled .topbar-inner {
+      height: 56px;
     }
 
     .brand {
@@ -123,7 +145,6 @@
       font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: -0.04em;
-      color: var(--ink);
     }
 
     .nav {
@@ -136,11 +157,11 @@
       text-decoration: none;
       font-size: 0.82rem;
       font-weight: 600;
-      color: var(--ink-2);
-      transition: color 0.15s ease;
+      opacity: 0.86;
+      transition: opacity 0.16s ease, color 0.16s ease;
     }
 
-    .nav a:hover { color: var(--ink); }
+    .nav a:hover { opacity: 1; }
 
     .topbar-actions {
       display: flex;
@@ -151,15 +172,19 @@
     .nav-demo {
       font-size: 0.82rem;
       font-weight: 600;
-      color: var(--ink-2);
       text-decoration: none;
-      padding: 8px 10px;
+      padding: 8px 12px;
       border-radius: 999px;
-      transition: color 0.15s ease, background-color 0.15s ease;
+      opacity: 0.90;
+      transition: background-color 0.18s ease, opacity 0.18s ease;
     }
 
     .nav-demo:hover {
-      color: var(--ink);
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .topbar.is-scrolled .nav-demo:hover {
       background: var(--surface);
     }
 
@@ -167,22 +192,581 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       padding: 9px 18px;
       border-radius: 999px;
-      background: var(--ink);
-      color: var(--white);
+      background: var(--mint);
+      color: var(--obsidian);
       font-size: 0.80rem;
-      font-weight: 700;
+      font-weight: 800;
       text-decoration: none;
-      transition: background-color 0.16s ease, transform 0.16s ease;
+      transition: transform 0.18s var(--ease-apple), background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .nav-cta:hover {
-      background: var(--sapphire);
       transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 196, 159, 0.30);
     }
 
-    /* ================= BOTONES PRINCIPALES ================= */
+    .topbar.is-scrolled .nav-cta {
+      background: var(--sapphire);
+      color: var(--white);
+    }
+
+    .topbar.is-scrolled .nav-cta:hover {
+      background: var(--ink);
+      box-shadow: 0 8px 20px rgba(0, 51, 170, 0.22);
+    }
+
+    /* ================= 1. HERO OPCIÓN 3 (ZAFIRO + ABANICO VIVO) ================= */
+    .hero {
+      position: relative;
+      padding: 112px 0 0 0;
+      background: var(--sapphire);
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    /* Trama sutil de puntos esquina superior izquierda (Opción 3) */
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 72px;
+      left: 0;
+      width: 340px;
+      height: 280px;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 15% 25%, #000 35%, transparent 100%);
+      mask-image: radial-gradient(ellipse 75% 75% at 15% 25%, #000 35%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      padding: 20px 0 76px 0;
+      text-align: left;
+    }
+
+    /* Etiqueta inclinada estilo afiche editorial (Opción 3) */
+    .hero-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      margin-bottom: 20px;
+      background: var(--obsidian);
+      color: var(--mint);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      border-radius: 6px;
+      text-decoration: none;
+      box-shadow: 0 14px 30px rgba(8, 12, 20, 0.28);
+      transform: rotate(-3deg);
+      transform-origin: left center;
+      opacity: 0;
+      animation: heroStickerIn 0.65s var(--ease-spring) 0.06s forwards;
+      transition: transform 0.22s var(--ease-apple);
+    }
+
+    .hero-sticker:hover {
+      transform: rotate(-1.5deg) translateY(-2px);
+    }
+
+    @keyframes heroStickerIn {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0) rotate(-6deg) scale(0.92); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(-3deg) scale(1); }
+    }
+
+    .hero h1 {
+      margin: 0 0 20px 0;
+      font-size: clamp(2.55rem, 5vw, 4.1rem);
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.045em;
+      color: var(--white);
+    }
+
+    .hero-line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-line > span {
+      display: inline-block;
+      transform: translate3d(0, 108%, 0);
+      opacity: 0;
+      animation: heroLineReveal 0.78s var(--ease-apple) forwards;
+    }
+
+    .hero-line:nth-child(1) > span { animation-delay: 0.14s; }
+    .hero-line:nth-child(2) > span { animation-delay: 0.24s; }
+
+    @keyframes heroLineReveal {
+      to { transform: translate3d(0, 0, 0); opacity: 1; }
+    }
+
+    .hero-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px 0;
+      font-size: clamp(1rem, 1.55vw, 1.18rem);
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.94);
+      opacity: 0;
+      animation: heroFadeUp 0.7s var(--ease-apple) 0.34s forwards;
+    }
+
+    .mint-highlight {
+      position: relative;
+      display: inline-block;
+      padding: 4px 12px;
+      color: var(--obsidian);
+      font-weight: 800;
+      border-radius: 5px;
+      z-index: 1;
+    }
+
+    .mint-highlight::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--mint);
+      border-radius: inherit;
+      z-index: -1;
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: highlightSwipe 0.55s var(--ease-apple) 0.52s forwards;
+    }
+
+    @keyframes highlightSwipe {
+      to { transform: scaleX(1); }
+    }
+
+    .hero-price-row s {
+      opacity: 0.65;
+      font-weight: 500;
+    }
+
+    .hero-sub {
+      margin: 0 0 30px 0;
+      max-width: 490px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.80);
+      line-height: 1.58;
+      opacity: 0;
+      animation: heroFadeUp 0.7s var(--ease-apple) 0.42s forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: heroFadeUp 0.7s var(--ease-apple) 0.50s forwards;
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translate3d(0, 18px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .hero-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 14px 32px rgba(8, 12, 20, 0.22);
+      transition: transform 0.22s var(--ease-apple), box-shadow 0.22s ease, background-color 0.2s ease;
+    }
+
+    .hero-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(8, 12, 20, 0.30);
+    }
+
+    .hero-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      color: var(--white);
+      font-size: 0.90rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.22s var(--ease-apple), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-btn-outline:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--white);
+    }
+
+    .hero-footnote {
+      margin: 18px 0 0 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      opacity: 0;
+      animation: heroFadeUp 0.7s var(--ease-apple) 0.58s forwards;
+    }
+
+    /* Escenario derecho del Hero con abanico vinculado al scroll */
+    .hero-visual {
+      --hero-p: 0;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      min-height: 540px;
+      padding-top: 16px;
+      margin-bottom: -44px;
+    }
+
+    .hero-phone-wrap {
+      position: relative;
+      z-index: 3;
+      width: 288px;
+      transform: translate3d(0, calc(var(--hero-p) * -18px), 0);
+      will-change: transform;
+      opacity: 0;
+      animation: heroPhoneRise 0.85s var(--ease-apple) 0.22s forwards;
+    }
+
+    @keyframes heroPhoneRise {
+      from { opacity: 0; transform: translate3d(0, 48px, 0) scale(0.96); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Tarjetas flotantes reales (UI fiel a v2.3.1, nítidas en cualquier pantalla) */
+    .hero-float-card {
+      position: absolute;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 14px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 24px 52px rgba(8, 12, 20, 0.28);
+      text-align: left;
+      cursor: pointer;
+      will-change: transform;
+      transition: box-shadow 0.28s ease;
+    }
+
+    .hero-float-card:hover {
+      box-shadow: 0 30px 64px rgba(8, 12, 20, 0.36);
+    }
+
+    /* Izquierda: Tarjeta de Crédito */
+    .card-tc {
+      left: -18px;
+      bottom: 92px;
+      width: 196px;
+      z-index: 2;
+      transform: translate3d(calc(var(--hero-p) * -32px), calc(var(--hero-p) * -26px), 0) rotate(calc(var(--hero-p) * -3.5deg));
+      opacity: 0;
+      animation: floatCardLeftIn 0.85s var(--ease-apple) 0.42s forwards;
+    }
+
+    @keyframes floatCardLeftIn {
+      from { opacity: 0; transform: translate3d(42px, 30px, 0) scale(0.92); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Derecha: Salud Financiera 91/100 + sello -50% */
+    .card-health {
+      right: -18px;
+      top: 96px;
+      width: 194px;
+      z-index: 4;
+      transform: translate3d(calc(var(--hero-p) * 32px), calc(var(--hero-p) * -36px), 0) rotate(calc(var(--hero-p) * 3.5deg));
+      opacity: 0;
+      animation: floatCardRightIn 0.85s var(--ease-apple) 0.52s forwards;
+    }
+
+    @keyframes floatCardRightIn {
+      from { opacity: 0; transform: translate3d(-42px, 30px, 0) scale(0.92); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .fc-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px 0;
+      color: var(--ink);
+    }
+
+    .fc-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.58rem;
+      color: var(--ink-3);
+      margin-bottom: 10px;
+    }
+
+    .fc-row strong {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--ink);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fc-row .mint-num { color: #059669; }
+
+    .fc-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      height: 44px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: var(--surface);
+      margin-bottom: 10px;
+    }
+
+    .fc-bar {
+      flex: 1;
+      border-radius: 5px;
+      background: #CBD5E1;
+      transform-origin: bottom;
+      transform: scaleY(0.15);
+      animation: barGrow 0.7s var(--ease-apple) 0.75s forwards;
+    }
+
+    .fc-bar.is-mint { background: var(--mint); animation-delay: 0.85s; }
+
+    @keyframes barGrow {
+      to { transform: scaleY(1); }
+    }
+
+    .fc-pay {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fc-pay small {
+      display: block;
+      font-size: 0.56rem;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .fc-cta-pill {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 6px 0;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--white);
+      font-size: 0.64rem;
+      font-weight: 800;
+    }
+
+    /* Mini tarjeta Salud Financiera */
+    .fh-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0033AA 0%, #1446C6 100%);
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .fh-ring {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .fh-ring svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .fh-ring-arc {
+      stroke-dasharray: 113;
+      stroke-dashoffset: 113;
+      animation: ringFill 1.15s var(--ease-apple) 0.8s forwards;
+    }
+
+    @keyframes ringFill {
+      to { stroke-dashoffset: 10; }
+    }
+
+    .fh-ring span {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .fh-meta small {
+      display: block;
+      font-size: 0.52rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.82;
+    }
+
+    .fh-meta strong {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 196, 159, 0.24);
+      color: #6EE7B7;
+      font-size: 0.58rem;
+      font-weight: 800;
+    }
+
+    .fh-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .fh-p {
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--surface);
+      font-size: 0.56rem;
+      color: var(--ink-3);
+    }
+
+    .fh-p strong {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+
+    .badge-50 {
+      position: absolute;
+      top: -16px;
+      right: -14px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--obsidian);
+      color: var(--mint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      transform: rotate(10deg);
+      box-shadow: 0 12px 26px rgba(8, 12, 20, 0.36);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* ================= CINTA CINÉTICA (VIDEO 1) ================= */
+    .marquee-band {
+      position: relative;
+      z-index: 4;
+      background: var(--obsidian);
+      color: rgba(255, 255, 255, 0.86);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 15px 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 32px;
+      animation: lumenMarquee 28s linear infinite;
+    }
+
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-shrink: 0;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+
+    @keyframes lumenMarquee {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* ================= MOTOR DE REVELADO AL SCROLL (APPLE + VIDEO 2) ================= */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 30px, 0) scale(0.985);
+      transition:
+        opacity 0.72s var(--ease-apple),
+        transform 0.78s var(--ease-apple);
+      transition-delay: var(--delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* ================= BOTONES GENERALES ================= */
     .play-btn {
       display: inline-flex;
       align-items: center;
@@ -193,13 +777,13 @@
       color: var(--white);
       text-decoration: none;
       box-shadow: 0 10px 26px rgba(11, 15, 25, 0.14);
-      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.2s var(--ease-apple), background-color 0.18s ease, box-shadow 0.2s ease;
     }
 
     .play-btn:hover {
       background: #172033;
-      transform: translateY(-1px);
-      box-shadow: 0 14px 32px rgba(11, 15, 25, 0.20);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(11, 15, 25, 0.20);
     }
 
     .play-btn-text {
@@ -237,115 +821,43 @@
       font-weight: 700;
       text-decoration: none;
       border: 1px solid var(--line);
-      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.2s var(--ease-apple);
     }
 
     .ghost-btn:hover {
       background: #ECF1F7;
       border-color: var(--line-strong);
-      transform: translateY(-1px);
-    }
-
-    /* ================= 1. HERO VITRINA CENTRADA ================= */
-    .hero {
-      padding: 72px 0 0 0;
-      background:
-        radial-gradient(ellipse 68% 46% at 50% 78%, rgba(0, 196, 159, 0.12) 0%, rgba(0, 51, 170, 0.06) 45%, transparent 75%),
-        var(--white);
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .hero-copy {
-      max-width: 740px;
-      margin: 0 auto 32px auto;
-    }
-
-    .hero h1 {
-      margin: 0 0 16px 0;
-      font-size: clamp(2.25rem, 5.2vw, 3.95rem);
-      font-weight: 800;
-      line-height: 1.06;
-      letter-spacing: -0.045em;
-      color: var(--ink);
-    }
-
-    .hero h1 .hl-group {
-      display: inline-block;
-    }
-
-    .hero h1 .hl-blue {
-      color: var(--sapphire);
-    }
-
-    .hero h1 .hl-mint {
-      color: var(--mint);
-    }
-
-    .hero-sub {
-      margin: 0 auto 28px auto;
-      max-width: 540px;
-      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
-      font-weight: 500;
-      color: var(--ink-2);
-      line-height: 1.55;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .hero-stage {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 24px;
-      margin-top: 48px;
-      padding-bottom: 56px;
-    }
-
-    .hero-phone-main {
-      width: 268px;
-      z-index: 3;
-      flex-shrink: 0;
-    }
-
-    .hero-phone-side {
-      width: 224px;
-      z-index: 2;
-      flex-shrink: 0;
-      opacity: 0.94;
-      transform: translateY(28px);
-    }
-
-    .hero-phone-side:hover {
-      opacity: 1;
-      transform: translateY(18px);
+      transform: translateY(-2px);
     }
 
     /* ================= 2. BENTO VISUAL DE PRODUCTO ================= */
     .showcase {
-      padding: 56px 0 96px 0;
+      padding: 88px 0 96px 0;
       background: var(--white);
     }
 
     .showcase-head {
-      max-width: 640px;
+      max-width: 660px;
       margin: 0 auto 52px auto;
       text-align: center;
     }
 
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sapphire);
+    }
+
     .showcase-head h2 {
       margin: 0 0 10px 0;
-      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      font-size: clamp(1.95rem, 3.8vw, 2.85rem);
       font-weight: 800;
       letter-spacing: -0.04em;
-      line-height: 1.08;
+      line-height: 1.07;
       color: var(--ink);
     }
 
@@ -381,6 +893,11 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.35s var(--ease-apple), box-shadow 0.35s ease;
+    }
+
+    .tile:hover {
+      box-shadow: 0 22px 50px rgba(11, 15, 25, 0.07);
     }
 
     .tile-studio { background: var(--surface-studio); }
@@ -425,7 +942,6 @@
       flex-shrink: 0;
     }
 
-    /* Tarjetas con fotografía minimalista de estudio (Línea B) */
     .tile-wide-scene {
       padding: 36px 36px 36px 48px;
       display: grid;
@@ -434,17 +950,10 @@
       align-items: center;
     }
 
-    .tile-wide-scene .tile-copy {
-      margin-bottom: 0;
-    }
+    .tile-wide-scene .tile-copy { margin-bottom: 0; }
+    .tile-wide-scene .tile-copy h3 { font-size: clamp(1.65rem, 2.8vw, 2.25rem); }
 
-    .tile-wide-scene .tile-copy h3 {
-      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
-    }
-
-    .tile-scene-stack {
-      padding: 42px 32px 28px 32px;
-    }
+    .tile-scene-stack { padding: 42px 32px 28px 32px; }
 
     .scene-frame {
       position: relative;
@@ -458,14 +967,8 @@
       cursor: zoom-in;
     }
 
-    .tile-wide-scene .scene-frame {
-      aspect-ratio: 4 / 3;
-    }
-
-    .tile-scene-stack .scene-frame {
-      flex: 1;
-      min-height: 360px;
-    }
+    .tile-wide-scene .scene-frame { aspect-ratio: 4 / 3; }
+    .tile-scene-stack .scene-frame { flex: 1; min-height: 360px; }
 
     .scene-frame .scene-img {
       width: 100%;
@@ -474,9 +977,9 @@
       border-radius: inherit;
       will-change: opacity, transform, filter;
       transition:
-        opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.46s var(--ease-apple),
+        transform 0.52s var(--ease-apple),
+        filter 0.46s var(--ease-apple);
     }
 
     .scene-frame .scene-img-base {
@@ -486,9 +989,7 @@
       transform: scale(0.99);
     }
 
-    .scene-frame .scene-img-base.is-active {
-      transform: scale(1);
-    }
+    .scene-frame .scene-img-base.is-active { transform: scale(1); }
 
     .scene-frame .scene-img-alt {
       position: absolute;
@@ -506,9 +1007,7 @@
       filter: blur(0);
     }
 
-    .scene-frame:hover .scene-img.is-active {
-      transform: scale(1.025);
-    }
+    .scene-frame:hover .scene-img.is-active { transform: scale(1.025); }
 
     .scene-pills {
       display: flex;
@@ -526,7 +1025,7 @@
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s var(--ease-apple);
     }
 
     .scene-pill:hover {
@@ -543,14 +1042,414 @@
       box-shadow: 0 6px 16px rgba(11, 15, 25, 0.15);
     }
 
-    /* ================= 3. BÓVEDA OBSIDIANA (BRAND BOOK) ================= */
-    .vault {
-      padding: 96px 0;
+    /* ================= TARJETA INTERACTIVA LUMEN EN PC <-> CELULAR ================= */
+    .pc-sync-card {
+      padding: 36px 36px 36px 44px;
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 32px;
+      align-items: center;
+      background: linear-gradient(140deg, #F3F7FE 0%, #EEF9F6 100%);
+    }
+
+    .pc-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 196, 159, 0.13);
+      color: #047857;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .pc-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(0, 196, 159, 0.24);
+      animation: pcPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pcPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.72; }
+    }
+
+    .pc-copy-body {
+      transition: opacity 0.22s ease, transform 0.26s var(--ease-apple);
+    }
+
+    .pc-copy-body.is-switching {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+
+    .pc-switcher {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(2, 1fr);
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      margin-top: 20px;
+      width: 100%;
+      max-width: 286px;
+    }
+
+    .pc-glider {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      bottom: 5px;
+      width: calc((100% - 10px) / 2);
+      border-radius: 999px;
+      background: var(--ink);
+      box-shadow: 0 6px 16px rgba(11, 15, 25, 0.18);
+      transition: transform 0.38s var(--ease-spring);
+      pointer-events: none;
+    }
+
+    .pc-tab {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 0;
+      background: transparent;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: color 0.22s ease;
+    }
+
+    .pc-tab.is-active { color: var(--white); }
+
+    .pc-meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .pc-meta-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .pc-stage {
+      position: relative;
+      height: 390px;
+      border-radius: 24px;
       background:
-        radial-gradient(circle at 50% 0%, rgba(0, 196, 159, 0.14) 0%, rgba(0, 51, 170, 0.12) 32%, transparent 62%),
+        radial-gradient(circle at 80% 18%, rgba(0, 196, 159, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 18% 85%, rgba(0, 51, 170, 0.10) 0%, transparent 55%),
+        #E7EEF9;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .pc-pane {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 22px, 0) scale(0.95);
+      filter: blur(4px);
+      will-change: opacity, transform, filter;
+      transition:
+        opacity 0.46s var(--ease-apple),
+        transform 0.54s var(--ease-apple),
+        filter 0.44s var(--ease-apple);
+    }
+
+    .pc-pane.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+      z-index: 2;
+    }
+
+    /* Marco neutro de escritorio (sin marcas) */
+    .pc-monitor-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0E131F;
+      box-shadow:
+        0 26px 56px rgba(11, 15, 25, 0.22),
+        0 0 0 1px rgba(15, 23, 42, 0.14);
+      cursor: zoom-in;
+      transition: transform 0.34s var(--ease-apple), box-shadow 0.34s ease;
+    }
+
+    .pc-monitor-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 32px 64px rgba(11, 15, 25, 0.28);
+    }
+
+    .pc-monitor-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: #141B2B;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pc-win-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .pc-win-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .pc-win-url {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .pc-monitor-btn img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: left top;
+      background: #FFFFFF;
+    }
+
+    /* Marco neutro móvil centrado dentro del escenario */
+    .pc-pane-mobile {
+      align-items: flex-start;
+      padding: 22px 20px 0 20px;
+    }
+
+    .pc-mobile-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .pc-mobile-stage .phone {
+      width: 236px;
+      flex-shrink: 0;
+    }
+
+    .pc-mobile-tag {
+      position: absolute;
+      top: 42px;
+      right: 16px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 30px rgba(11, 15, 25, 0.12);
+      font-size: 0.70rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transform: translate3d(14px, 0, 0);
+      opacity: 0;
+      transition: transform 0.55s var(--ease-apple) 0.14s, opacity 0.45s ease 0.14s;
+    }
+
+    .pc-pane.is-active .pc-mobile-tag {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+
+    /* Visor ampliado panorámico cuando se abre Lumen en PC */
+    .lb-phone.is-wide {
+      padding: 6px;
+      border-radius: 20px;
+    }
+
+    .lb-phone.is-wide img {
+      aspect-ratio: auto;
+      max-width: min(88vw, 960px);
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .pc-sync-card {
+        grid-template-columns: 1fr;
+        padding: 28px 20px 22px 20px;
+        gap: 22px;
+        border-radius: 26px;
+      }
+      .pc-stage { height: 295px; border-radius: 18px; }
+      .pc-pane { padding: 14px; }
+      .pc-pane-mobile { padding: 16px 14px 0 14px; }
+      .pc-mobile-stage .phone { width: 186px; }
+      .pc-mobile-tag { display: none; }
+    }
+
+    /* ================= SELECTOR INTERACTIVO DE MODOS (ESTILO APPLE) ================= */
+    .modes-card {
+      padding: 40px 44px;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .modes-switcher {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      margin-top: 18px;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .modes-glider {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      bottom: 5px;
+      width: calc((100% - 10px) / 3);
+      border-radius: 999px;
+      background: var(--ink);
+      box-shadow: 0 6px 16px rgba(11, 15, 25, 0.18);
+      transition: transform 0.36s var(--ease-spring);
+      pointer-events: none;
+    }
+
+    .mode-tab {
+      position: relative;
+      z-index: 2;
+      border: 0;
+      background: transparent;
+      padding: 10px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: color 0.22s ease;
+    }
+
+    .mode-tab.is-active { color: var(--white); }
+
+    .mode-panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px 28px;
+      box-shadow: 0 14px 36px rgba(11, 15, 25, 0.05);
+      transition: opacity 0.24s ease, transform 0.28s var(--ease-apple);
+    }
+
+    .mode-panel.is-switching {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+
+    .mode-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-mint);
+      color: #047857;
+      font-size: 0.70rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .mode-panel h4 {
+      margin: 0 0 8px 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .mode-panel p {
+      margin: 0 0 14px 0;
+      font-size: 0.88rem;
+      color: var(--ink-2);
+    }
+
+    .mode-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .mode-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ================= 3. BÓVEDA OBSIDIANA (EXPANSIÓN + COUNT-UP) ================= */
+    .vault-shell {
+      padding: 16px 24px 88px 24px;
+      background: var(--white);
+    }
+
+    .vault {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 88px 24px;
+      border-radius: 38px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(0, 196, 159, 0.14) 0%, rgba(0, 51, 170, 0.14) 36%, transparent 66%),
         var(--obsidian);
       color: #F8FAFC;
       text-align: center;
+      transform: scale(0.955);
+      transition: transform 0.85s var(--ease-apple);
+      will-change: transform;
+    }
+
+    .vault.is-in {
+      transform: scale(1);
     }
 
     .vault-mark {
@@ -578,9 +1477,9 @@
 
     .vault-lead {
       margin: 0 auto 54px auto;
-      max-width: 520px;
+      max-width: 540px;
       font-size: 0.98rem;
-      color: rgba(248, 250, 252, 0.68);
+      color: rgba(248, 250, 252, 0.70);
     }
 
     .vault-specs {
@@ -601,24 +1500,26 @@
 
     .spec strong {
       display: block;
-      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--mint);
       margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
     }
 
     .spec span {
       display: block;
       font-size: 0.84rem;
-      color: rgba(248, 250, 252, 0.66);
+      color: rgba(248, 250, 252, 0.68);
       line-height: 1.5;
     }
 
-    /* ================= 4. GALERÍA DE MUESTRA ================= */
+    /* ================= 4. GALERÍA + PÍLDORA DE PROGRESO ESTILO APPLE ================= */
     .filmstrip-band {
       padding: 88px 0;
       background: var(--surface);
+      border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
 
@@ -661,12 +1562,12 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.16s var(--ease-apple);
     }
 
     .film-arrow:hover {
       border-color: var(--ink);
-      background: var(--surface);
+      transform: scale(1.05);
     }
 
     .filmstrip {
@@ -676,7 +1577,7 @@
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
-      padding: 8px 4px 18px 4px;
+      padding: 8px 4px 20px 4px;
       scrollbar-width: none;
     }
 
@@ -698,14 +1599,89 @@
       box-shadow: 0 14px 32px rgba(11, 15, 25, 0.12);
     }
 
-    .film-item .phone img {
-      border-radius: 21px;
-    }
+    .film-item .phone img { border-radius: 21px; }
 
     .film-label {
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--ink-2);
+    }
+
+    /* Píldora flotante Apple [ ▬ • • • • ] [ ⏸ ] */
+    .apple-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .apple-dots-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .apple-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: rgba(11, 15, 25, 0.25);
+      cursor: pointer;
+      overflow: hidden;
+      transition: width 0.34s var(--ease-apple), background-color 0.2s ease;
+    }
+
+    .apple-dot.is-active {
+      width: 30px;
+      background: rgba(11, 15, 25, 0.18);
+    }
+
+    .apple-dot-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      border-radius: inherit;
+      background: var(--ink);
+    }
+
+    .apple-dot.is-active.is-playing .apple-dot-fill {
+      animation: appleProgress 3.8s linear forwards;
+    }
+
+    .apple-dot.is-active.is-paused .apple-dot-fill {
+      width: 100%;
+    }
+
+    @keyframes appleProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .apple-play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(15, 23, 42, 0.08);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.16s var(--ease-apple);
+    }
+
+    .apple-play-btn:hover {
+      background: rgba(15, 23, 42, 0.14);
+      transform: scale(1.06);
     }
 
     /* ================= 5. DUDAS COMPACTAS ================= */
@@ -727,13 +1703,8 @@
       letter-spacing: -0.035em;
     }
 
-    .faq-list {
-      border-top: 1px solid var(--line);
-    }
-
-    .faq-item {
-      border-bottom: 1px solid var(--line);
-    }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
 
     .faq-item summary {
       list-style: none;
@@ -756,7 +1727,7 @@
       height: 18px;
       color: var(--ink-3);
       flex-shrink: 0;
-      transition: transform 0.2s ease, color 0.2s ease;
+      transition: transform 0.24s var(--ease-apple), color 0.2s ease;
     }
 
     .faq-item[open] .faq-plus {
@@ -790,9 +1761,17 @@
 
     .closing p {
       margin: 0 auto 28px auto;
-      max-width: 440px;
+      max-width: 480px;
       font-size: 0.94rem;
       color: var(--ink-2);
+    }
+
+    .closing-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
     }
 
     .footer {
@@ -875,7 +1854,7 @@
       height: auto;
       aspect-ratio: 410 / 859;
       object-fit: cover;
-      object-position: 50% 57%;
+      object-position: 50% 0%;
       border-radius: 25px;
       background: #FFFFFF;
     }
@@ -883,7 +1862,7 @@
     .lb-caption {
       font-size: 0.84rem;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.84);
     }
 
     .lb-btn {
@@ -904,29 +1883,69 @@
     .lb-btn:hover { background: rgba(255, 255, 255, 0.24); }
     .lb-close { position: fixed; top: 18px; right: 18px; }
 
-    /* ================= ADAPTACIÓN MÓVIL ================= */
-    @media (max-width: 920px) {
+    /* ================= ADAPTACIÓN MÓVIL FLUIDA ================= */
+    @media (max-width: 960px) {
       .nav, .nav-demo { display: none; }
       .topbar-inner { height: 56px; }
 
-      .hero { padding-top: 42px; }
-      .hero-stage {
-        gap: 12px;
-        margin-top: 34px;
-        padding-bottom: 40px;
+      .hero { padding-top: 86px; }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
       }
-      .hero-phone-main { width: 54vw; max-width: 230px; }
-      .hero-phone-side { width: 40vw; max-width: 168px; transform: translateY(20px); }
 
-      .showcase { padding: 36px 0 68px 0; }
+      .hero-copy {
+        padding: 8px 0 12px 0;
+        text-align: center;
+      }
+
+      .hero-price-row,
+      .hero-cta {
+        justify-content: center;
+      }
+
+      .hero-sub { margin: 0 auto 24px auto; }
+
+      .hero-visual {
+        min-height: 430px;
+        margin-bottom: -36px;
+        padding-top: 10px;
+      }
+
+      .hero-phone-wrap { width: 228px; }
+
+      .card-tc {
+        left: 2px;
+        bottom: 58px;
+        width: 146px;
+        padding: 10px;
+        border-radius: 16px;
+        transform: translate3d(calc(var(--hero-p) * -12px), calc(var(--hero-p) * -16px), 0) rotate(calc(var(--hero-p) * -2deg));
+      }
+
+      .card-health {
+        right: 2px;
+        top: 52px;
+        width: 148px;
+        padding: 10px;
+        border-radius: 16px;
+        transform: translate3d(calc(var(--hero-p) * 12px), calc(var(--hero-p) * -20px), 0) rotate(calc(var(--hero-p) * 2deg));
+      }
+
+      .fc-bars { height: 32px; gap: 5px; }
+      .fc-pay { font-size: 0.78rem; }
+      .fh-banner { padding: 7px; gap: 7px; }
+      .fh-ring { width: 34px; height: 34px; }
+      .fh-ring span { font-size: 0.58rem; }
+      .badge-50 { width: 42px; height: 42px; font-size: 0.72rem; top: -12px; right: -8px; }
+
+      .showcase { padding: 56px 0 68px 0; }
       .showcase-head { margin-bottom: 34px; }
 
-      .row-even, .row-42-58, .row-55-45 { grid-template-columns: 1fr; }
+      .row-even, .row-42-58, .row-55-45, .modes-card { grid-template-columns: 1fr; }
+      .modes-card { padding: 28px 20px; gap: 20px; }
 
-      .tile {
-        padding: 32px 24px 0 24px;
-        border-radius: 26px;
-      }
+      .tile { padding: 32px 24px 0 24px; border-radius: 26px; }
 
       .tile-wide-scene,
       .tile-scene-stack {
@@ -938,58 +1957,65 @@
 
       .tile-copy { margin-bottom: 24px; }
       .tile-scene-stack .tile-copy { margin-bottom: 0; }
-
-      .tile-scene-stack .scene-frame {
-        min-height: 0;
-        aspect-ratio: 4 / 3;
-      }
-
-      .scene-frame,
-      .scene-frame img {
-        border-radius: 18px;
-      }
-
+      .tile-scene-stack .scene-frame { min-height: 0; aspect-ratio: 4 / 3; }
+      .scene-frame, .scene-frame img { border-radius: 18px; }
       .tile-phone-crop { height: 370px; }
       .tile-phone-crop .phone { width: 230px; }
 
-      .vault { padding: 72px 0; }
-      .vault-specs {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        padding-top: 32px;
-      }
+      .vault-shell { padding: 0 14px 64px 14px; }
+      .vault { padding: 64px 20px; border-radius: 28px; }
+      .vault-specs { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; }
       .spec { border-right: 0; padding: 0; }
 
       .filmstrip-band { padding: 64px 0; }
       .film-arrows { display: none; }
-      .film-item { flex: 0 0 54vw; max-width: 210px; }
+      .film-item { flex: 0 0 56vw; max-width: 210px; }
 
       .faq-band, .closing { padding: 64px 0; }
       .footer-row { flex-direction: column; align-items: flex-start; }
     }
 
-    @media (max-width: 480px) {
-      .wrap { padding: 0 18px; }
-      .hero h1 { font-size: 2.15rem; }
-      .hero-sub { font-size: 0.92rem; }
-      .play-btn { padding: 9px 16px 9px 13px; }
-      .ghost-btn { padding: 12px 16px; font-size: 0.82rem; }
+    @media (max-width: 420px) {
+      .wrap { padding: 0 16px; }
+      .hero h1 { font-size: 2.25rem; }
+      .hero-phone-wrap { width: 204px; }
+      .card-tc, .card-health { width: 134px; }
+      .hero-btn-primary, .hero-btn-outline { padding: 12px 18px; font-size: 0.84rem; }
       .lb-stage { gap: 8px; }
       .lb-btn { width: 36px; height: 36px; font-size: 1rem; }
+    }
+
+    /* Accesibilidad: respeta preferencia de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .hero-sticker, .hero-line > span, .hero-price-row,
+      .hero-sub, .hero-cta, .hero-footnote, .hero-phone-wrap,
+      .card-tc, .card-health {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .mint-highlight::before { transform: scaleX(1) !important; }
+      .marquee-track { animation: none !important; }
+      .vault { transform: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- CABECERA -->
-  <header class="topbar">
+  <!-- CABECERA ADAPTATIVA -->
+  <header class="topbar" id="topbar">
     <div class="wrap topbar-inner">
       <a href="./" class="brand" aria-label="Lumen - Inicio">
         <svg width="26" height="26" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <defs>
             <linearGradient id="navGrad" x1="15%" y1="10%" x2="85%" y2="90%">
               <stop offset="0%" stop-color="#00C49F"/>
-              <stop offset="50%" stop-color="#0033AA"/>
+              <stop offset="50%" stop-color="#60A5FA"/>
               <stop offset="100%" stop-color="#00C49F"/>
             </linearGradient>
           </defs>
@@ -1007,83 +2033,234 @@
 
       <div class="topbar-actions">
         <a href="https://www.funcionif.co/lumen-demo/" class="nav-demo">Demo web</a>
-        <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="nav-cta">Google Play</a>
+        <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="nav-cta" data-track="nav_cta_play">Google Play</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. HERO VITRINA CENTRADA -->
-    <section class="hero">
-      <div class="wrap">
+    <!-- 1. HERO OPCIÓN 3 CON ABANICO DE TARJETAS POR SCROLL -->
+    <section class="hero" id="hero">
+      <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1>Enciende la luz <span class="hl-group"><span class="hl-blue">sobre tu</span> <span class="hl-mint">dinero.</span></span></h1>
-          <p class="hero-sub">
-            Presupuesto, tarjetas, nómina colombiana y bóveda cifrada. Todo en tu teléfono, sin conexión.
+          <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="hero-sticker promo-launch-only" data-track="hero_sticker_50off">
+            Lanzamiento 50% OFF
+          </a>
+
+          <h1>
+            <span class="hero-line"><span>Enciende la luz</span></span>
+            <span class="hero-line"><span>sobre tu dinero.</span></span>
+          </h1>
+
+          <p class="hero-price-row promo-launch-only">
+            <span class="mint-highlight">Pago único</span>
+            <span>de <strong>$14.900 COP</strong> · <s>Antes $29.900</s></span>
           </p>
+          <p class="hero-price-row regular-price-only is-expired">
+            <span class="mint-highlight">Pago único</span>
+            <span>vitalicio en Google Play · Sin mensualidades</span>
+          </p>
+
+          <p class="hero-sub">
+            Presupuesto, nómina colombiana, tarjetas de crédito, vista en PC por Wi-Fi local y 3 modos de uso. Todo en tu bóveda cifrada, sin conexión.
+          </p>
+
           <div class="hero-cta">
-            <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="play-btn" aria-label="Descargar Lumen en Google Play">
-              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="hero-btn-primary" data-track="hero_play_primary" aria-label="Descargar Lumen en Google Play">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#32BBFF" d="M3.51 2.31 C3.31 2.52 3.20 2.84 3.20 3.25 V20.75 C3.20 21.16 3.31 21.48 3.51 21.69 L13.20 12.00 Z"/>
                 <path fill="#32D74B" d="M3.51 2.31 C3.80 2.00 4.26 1.95 4.80 2.25 L16.40 8.80 L13.20 12.00 Z"/>
                 <path fill="#FF3A44" d="M3.51 21.69 C3.80 22.00 4.26 22.05 4.80 21.75 L16.40 15.20 L13.20 12.00 Z"/>
                 <path fill="#FFC900" d="M16.40 8.80 L20.20 10.95 C21.38 11.62 21.38 12.38 20.20 13.05 L16.40 15.20 L13.20 12.00 Z"/>
               </svg>
-              <span class="play-btn-text">
-                <small>Disponible en</small>
-                <strong>Google Play</strong>
-              </span>
+              <span>Google Play</span>
             </a>
 
-            <a href="https://www.funcionif.co/lumen-demo/" class="ghost-btn">
+            <a href="https://www.funcionif.co/lumen-demo/" class="hero-btn-outline" data-track="hero_demo_outline">
               <span>Probar demo</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
           </div>
+
+          <p class="hero-footnote promo-launch-only">Oferta de lanzamiento válida hasta el 5 de enero · Sin suscripciones ni anuncios</p>
         </div>
 
-        <div class="hero-stage" aria-label="Pantallas principales de Lumen">
-          <button type="button" class="phone hero-phone-side" data-shot="4" aria-label="Ampliar: Tarjeta de Crédito">
-            <img src="./img/Lumen5.png" alt="Lumen - Control de tarjetas de crédito" loading="eager">
+        <div class="hero-visual" id="hero-visual" aria-label="Vista interactiva de Lumen v2.3.1">
+          <!-- Tarjeta izquierda desplegable: Tarjetas de Crédito -->
+          <button type="button" class="hero-float-card card-tc" data-shot="4" aria-label="Ampliar pantalla Tarjetas de Crédito">
+            <p class="fc-title">TC Clásica Oro</p>
+            <div class="fc-row">
+              <span>Cupo Total<strong>$ 12.000.000</strong></span>
+              <span>Disponible<strong class="mint-num">$ 10.531.281</strong></span>
+            </div>
+            <div class="fc-bars" aria-hidden="true">
+              <span class="fc-bar" style="height: 78%;"></span>
+              <span class="fc-bar is-mint" style="height: 58%;"></span>
+              <span class="fc-bar" style="height: 46%;"></span>
+              <span class="fc-bar" style="height: 40%;"></span>
+            </div>
+            <div class="fc-pay">
+              <small>Pago mínimo estimado</small>
+              $ 65.555,72
+            </div>
+            <span class="fc-cta-pill">Abonar</span>
           </button>
-          <button type="button" class="phone hero-phone-main" data-shot="0" aria-label="Ampliar: Resumen mensual">
-            <img src="./img/Lumen1.png" alt="Lumen - Resumen mensual, disponible y Libre Seguro Hoy" loading="eager">
-          </button>
-          <button type="button" class="phone hero-phone-side" data-shot="8" aria-label="Ampliar: Hoja de Balance">
-            <img src="./img/Lumen9.png" alt="Lumen - Análisis financiero y Hoja de Balance" loading="eager">
+
+          <!-- Teléfono central: Resumen v2.3.1 -->
+          <div class="hero-phone-wrap">
+            <button type="button" class="phone" data-shot="0" aria-label="Ampliar pantalla Resumen mensual">
+              <img src="./img/Lumen1.png" alt="Lumen - Resumen mensual, disponible y Libre Seguro Hoy" loading="eager">
+            </button>
+          </div>
+
+          <!-- Tarjeta derecha desplegable: Salud Financiera 91/100 -->
+          <button type="button" class="hero-float-card card-health" data-shot="9" aria-label="Ampliar pantalla Salud Financiera">
+            <span class="badge-50 promo-launch-only" aria-hidden="true">-50%</span>
+            <p class="fc-title">Salud Financiera</p>
+            <div class="fh-banner">
+              <div class="fh-ring">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="4.2"/>
+                  <circle class="fh-ring-arc" cx="22" cy="22" r="18" fill="none" stroke="#00C49F" stroke-width="4.2" stroke-linecap="round"/>
+                </svg>
+                <span>91</span>
+              </div>
+              <div class="fh-meta">
+                <small>Diagnóstico</small>
+                <strong>Excelente</strong>
+              </div>
+            </div>
+            <div class="fh-pillars">
+              <div class="fh-p">Flujo<strong>100/100</strong></div>
+              <div class="fh-p">Liquidez<strong>100/100</strong></div>
+              <div class="fh-p">Deuda<strong>100/100</strong></div>
+              <div class="fh-p">Patrimonio<strong>65/100</strong></div>
+            </div>
           </button>
         </div>
       </div>
     </section>
 
+    <!-- CINTA CINÉTICA CONTINUA -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><span class="marquee-dot"></span>100% Local-First</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Cero claves bancarias</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Nómina Colombia y UVT</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Lumen en PC por Wi-Fi</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Copiloto Lumi sin conexión</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Bóveda cifrada AES-256</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Un solo pago vitalicio</span>
+        </div>
+        <div class="marquee-group">
+          <span class="marquee-item"><span class="marquee-dot"></span>100% Local-First</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Cero claves bancarias</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Nómina Colombia y UVT</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Lumen en PC por Wi-Fi</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Copiloto Lumi sin conexión</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Bóveda cifrada AES-256</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Un solo pago vitalicio</span>
+        </div>
+      </div>
+    </div>
+
     <!-- 2. BENTO VISUAL DE PRODUCTO -->
     <section class="showcase" id="modulos">
       <div class="wrap">
-        <div class="showcase-head">
+        <div class="showcase-head reveal">
+          <span class="eyebrow">Lumen v2.3.1</span>
           <h2>Diseñada al detalle.</h2>
           <p>Cada pantalla responde una pregunta real sobre tu dinero.</p>
         </div>
 
         <div class="bento-stack">
-          <!-- FILA 1: ANCHA (ESTUDIO 1B — REGISTRO EN SEGUNDOS INTERACTIVO) -->
-          <article class="tile tile-studio tile-wide-scene" data-scene-card>
-            <div class="tile-copy">
-              <h3>Registra en segundos.</h3>
-              <p>Pagas, anotas en dos toques y ves al instante cuánto presupuesto te queda disponible.</p>
-              <div class="scene-pills" role="tablist" aria-label="Vistas de registro y movimientos">
-                <button type="button" class="scene-pill is-active" role="tab" aria-selected="true" data-scene-btn="0" data-shot-sync="3" data-label-sync="Ampliar pantalla Nuevo Gasto">Ver Nuevo Gasto</button>
-                <button type="button" class="scene-pill" role="tab" aria-selected="false" data-scene-btn="1" data-shot-sync="2" data-label-sync="Ampliar pantalla Movimientos">Ver Movimientos</button>
+          <!-- FILA 0: SELECTOR INTERACTIVO DE MODOS DE USO (ESTILO APPLE) -->
+          <article class="modes-card reveal" style="--delay: 40ms;">
+            <div>
+              <span class="eyebrow">A tu ritmo</span>
+              <h3 style="margin:0 0 8px 0; font-size:clamp(1.45rem, 2.5vw, 1.95rem); font-weight:800; letter-spacing:-0.035em; line-height:1.12;">Empieza simple, crece cuando quieras.</h3>
+              <p style="margin:0; font-size:0.90rem; color:var(--ink-2);">Cambia cuántas herramientas ves en pantalla sin perder un solo registro ni alterar tus saldos.</p>
+              <div class="modes-switcher" role="tablist" aria-label="Modos de uso de Lumen">
+                <div class="modes-glider" id="modes-glider" aria-hidden="true"></div>
+                <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-mode="essential">Esencial</button>
+                <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="intermediate">Intermedio</button>
+                <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="expert">Experto</button>
               </div>
             </div>
-            <button type="button" class="scene-frame" data-shot="3" aria-label="Ampliar pantalla Nuevo Gasto">
-              <img class="scene-img scene-img-base is-active" data-scene-img="0" src="./img/escena-registro.jpg" alt="Mano sosteniendo Lumen en la vista Nuevo Gasto" loading="lazy">
-              <img class="scene-img scene-img-alt" data-scene-img="1" src="./img/escena-movimientos.jpg" alt="Mano sosteniendo Lumen en la lista de Movimientos" decoding="async">
-            </button>
+
+            <div class="mode-panel" id="mode-panel" aria-live="polite">
+              <span class="mode-badge" id="mode-badge">Base diaria</span>
+              <h4 id="mode-title">Modo Esencial</h4>
+              <p id="mode-desc">Control claro de tu dinero diario sin fórmulas ni pantallas técnicas: sabes en dos segundos cuánto puedes gastar hoy.</p>
+              <div class="mode-chips" id="mode-chips">
+                <span class="mode-chip">Libre Seguro Hoy</span>
+                <span class="mode-chip">Cuentas y Bolsillos</span>
+                <span class="mode-chip">Tarjetas simples</span>
+                <span class="mode-chip">Lumi Offline</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- FILA 1: ANCHA (INTERACTIVO LUMEN EN PC <-> CELULAR) -->
+          <article class="tile pc-sync-card reveal" style="--delay: 60ms;" id="pc-sync-card">
+            <div class="tile-copy" style="margin-bottom: 0;">
+              <span class="pc-live-pill">
+                <span class="pc-live-dot" aria-hidden="true"></span>
+                Sincronizado en vivo · RAM
+              </span>
+
+              <div class="pc-copy-body" id="pc-copy-body" aria-live="polite">
+                <h3 id="pc-sync-title">Claridad total en PC y celular.</h3>
+                <p id="pc-sync-desc">Escanea un QR para abrir tu tablero en pantalla grande por Wi-Fi local o P2P cifrado. Al desconectar, quedan cero datos en el disco del computador.</p>
+                <div class="pc-meta-chips" id="pc-meta-chips">
+                  <span class="pc-meta-chip">Atajos Ctrl+K · / · P</span>
+                  <span class="pc-meta-chip">0% en disco</span>
+                  <span class="pc-meta-chip">Wi-Fi o P2P cifrado</span>
+                </div>
+              </div>
+
+              <div class="pc-switcher" role="tablist" aria-label="Alternar vista de Lumen entre PC y celular">
+                <div class="pc-glider" id="pc-glider" aria-hidden="true"></div>
+                <button type="button" class="pc-tab is-active" role="tab" aria-selected="true" data-device-tab="pc">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  <span>En PC</span>
+                </button>
+                <button type="button" class="pc-tab" role="tab" aria-selected="false" data-device-tab="mobile">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  <span>En Celular</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pc-stage">
+              <div class="pc-pane is-active" data-device-pane="pc">
+                <button type="button" class="pc-monitor-btn" data-shot="10" aria-label="Ampliar vista de Lumen en PC">
+                  <div class="pc-monitor-bar" aria-hidden="true">
+                    <span class="pc-win-dots"><i></i><i></i><i></i></span>
+                    <span class="pc-win-url">Wi-Fi local · Cifrado X25519</span>
+                  </div>
+                  <img src="./img/lumen-pc.png" alt="Lumen en PC mostrando el tablero Bento Desktop sincronizado en vivo" loading="lazy">
+                </button>
+              </div>
+
+              <div class="pc-pane pc-pane-mobile" data-device-pane="mobile">
+                <div class="pc-mobile-stage">
+                  <button type="button" class="phone" data-shot="0" tabindex="-1" aria-label="Ampliar vista móvil de Lumen">
+                    <img src="./img/Lumen1.png" alt="Lumen en celular mostrando Tu resumen, disponible y gastos semanales" loading="lazy">
+                  </button>
+                  <span class="pc-mobile-tag" aria-hidden="true">
+                    <span class="pc-live-dot"></span>
+                    Bóveda local AES-256
+                  </span>
+                </div>
+              </div>
+            </div>
           </article>
 
           <!-- FILA 2: NÓMINA CO + TARJETAS -->
           <div class="bento-row row-even">
-            <article class="tile tile-mint">
+            <article class="tile tile-mint reveal" style="--delay: 0ms;">
               <div class="tile-copy">
                 <h3>Tu nómina, peso a peso.</h3>
                 <p>Salud, Pensión, FSP, Retefuente en UVT, proyección anual y liquidación a hoy.</p>
@@ -1095,22 +2272,22 @@
               </div>
             </article>
 
-            <article class="tile tile-blue">
+            <article class="tile tile-blue reveal" style="--delay: 90ms;">
               <div class="tile-copy">
                 <h3>Tarjetas sin sustos.</h3>
-                <p>Cupo disponible, corte, proyección de cuotas a 6 meses y alarma al calendario.</p>
+                <p>Cupo disponible, meta de exoneración de manejo, proyección de cuotas a 6 meses y alarma al calendario.</p>
               </div>
               <div class="tile-phone-crop">
-                <button type="button" class="phone" data-shot="4" aria-label="Ampliar: Tarjeta Crédito Clásica">
+                <button type="button" class="phone" data-shot="4" aria-label="Ampliar: Tarjeta de Crédito">
                   <img src="./img/Lumen5.png" alt="Lumen - Tarjeta de crédito con gráfica y pago proyectado" loading="lazy">
                 </button>
               </div>
             </article>
           </div>
 
-          <!-- FILA 3: LUMI OFFLINE + MODO VIAJE (ESTUDIO 2B) -->
+          <!-- FILA 3: LUMI OFFLINE + MODO VIAJE -->
           <div class="bento-row row-42-58">
-            <article class="tile tile-lumi">
+            <article class="tile tile-lumi reveal" style="--delay: 0ms;">
               <div class="tile-copy">
                 <h3>Pregúntale a Lumi.</h3>
                 <p>Tu copiloto financiero local, 100% sin conexión.</p>
@@ -1122,10 +2299,10 @@
               </div>
             </article>
 
-            <article class="tile tile-warm tile-scene-stack" data-scene-card>
+            <article class="tile tile-warm tile-scene-stack reveal" style="--delay: 90ms;" data-scene-card>
               <div class="tile-copy">
                 <h3>Modo Viaje con piel propia.</h3>
-                <p>Define tu tope por destino y decide qué hacer con el saldo sobrante al volver.</p>
+                <p>Define tu tope por destino, lleva cuentas en grupo en USD o EUR y decide qué hacer con el saldo sobrante al volver.</p>
                 <div class="scene-pills" role="tablist" aria-label="Vistas de Modo Viaje">
                   <button type="button" class="scene-pill is-active" role="tab" aria-selected="true" data-scene-btn="0" data-shot-sync="5" data-label-sync="Ampliar pantalla Modo Viaje">Ver Modo Viaje</button>
                   <button type="button" class="scene-pill" role="tab" aria-selected="false" data-scene-btn="1" data-shot-sync="6" data-label-sync="Ampliar pantalla Cierre de Viaje">Ver cierre de viaje</button>
@@ -1140,7 +2317,7 @@
 
           <!-- FILA 4: BALANCE + SALUD FINANCIERA -->
           <div class="bento-row row-55-45">
-            <article class="tile">
+            <article class="tile reveal" style="--delay: 0ms;">
               <div class="tile-copy">
                 <h3>Tu patrimonio al descubierto.</h3>
                 <p>Activos, pasivos, solvencia frente al cierre anterior y reporte listo en PDF.</p>
@@ -1152,10 +2329,10 @@
               </div>
             </article>
 
-            <article class="tile tile-mint">
+            <article class="tile tile-mint reveal" style="--delay: 90ms;">
               <div class="tile-copy">
                 <h3>Mide tu salud real.</h3>
-                <p>Puntaje de 0 a 100, flujo libre y capacidad segura de endeudamiento.</p>
+                <p>Puntaje de 0 a 100 por pilares, liquidez de reserva y capacidad segura de endeudamiento.</p>
               </div>
               <div class="tile-phone-crop">
                 <button type="button" class="phone" data-shot="9" aria-label="Ampliar: Salud Financiera">
@@ -1168,15 +2345,15 @@
       </div>
     </section>
 
-    <!-- 3. BÓVEDA OBSIDIANA -->
-    <section class="vault" id="privacidad">
-      <div class="wrap">
+    <!-- 3. BÓVEDA OBSIDIANA CON EXPANSIÓN Y CONTADORES ANIMADOS -->
+    <section class="vault-shell" id="privacidad">
+      <div class="vault" id="vault-card">
         <div class="vault-mark" aria-hidden="true">
           <svg width="32" height="32" viewBox="0 0 100 100" fill="none">
             <defs>
               <linearGradient id="vaultGrad" x1="15%" y1="10%" x2="85%" y2="90%">
                 <stop offset="0%" stop-color="#00C49F"/>
-                <stop offset="50%" stop-color="#0033AA"/>
+                <stop offset="50%" stop-color="#60A5FA"/>
                 <stop offset="100%" stop-color="#00C49F"/>
               </linearGradient>
             </defs>
@@ -1187,27 +2364,27 @@
         <h2>Tu información nunca sale de tu teléfono.</h2>
         <p class="vault-lead">Sin servidores externos. Sin claves bancarias. Sin suscripciones.</p>
 
-        <div class="vault-specs">
+        <div class="vault-specs" id="vault-specs">
           <div class="spec">
-            <strong>AES-256</strong>
+            <strong>AES-<span data-count-from="0" data-count-to="256">256</span></strong>
             <span>Bóveda cifrada en disco con PIN, Clave Maestra o huella.</span>
           </div>
           <div class="spec">
-            <strong>0% nube</strong>
-            <span>Funciona completa en modo avión, con 4 widgets nativos.</span>
+            <strong><span data-count-from="100" data-count-to="0">0</span>% nube</strong>
+            <span>Funciona completa en modo avión, con 4 widgets y Lumen en PC por Wi-Fi local.</span>
           </div>
           <div class="spec">
-            <strong>1 pago</strong>
-            <span>Vitalicio en Google Play, con respaldos cifrados .lumen.</span>
+            <strong><span data-count-from="12" data-count-to="1">1</span> pago</strong>
+            <span>Vitalicio en Google Play, con respaldos cifrados .lumen y exportación Excel/ZIP.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. GALERÍA DE MUESTRA -->
+    <!-- 4. GALERÍA DE MUESTRA CON PÍLDORA DE PROGRESO ESTILO APPLE -->
     <section class="filmstrip-band" id="galeria">
       <div class="wrap">
-        <div class="filmstrip-head">
+        <div class="filmstrip-head reveal">
           <div>
             <h2>Un vistazo por dentro</h2>
             <p>Solo una muestra de Lumen. Toca cualquier pantalla para ampliarla.</p>
@@ -1223,53 +2400,31 @@
         </div>
 
         <div class="filmstrip" id="filmstrip">
-          <div class="film-item">
-            <button type="button" class="phone" data-shot="0" aria-label="Ampliar: Resumen"><img src="./img/Lumen1.png" alt="Resumen mensual" loading="lazy"></button>
-            <span class="film-label">Resumen</span>
-          </div>
-          <div class="film-item">
-            <button type="button" class="phone" data-shot="1" aria-label="Ampliar: Nómina"><img src="./img/Lumen2.png" alt="Nómina Colombia" loading="lazy"></button>
-            <span class="film-label">Nómina CO</span>
-          </div>
-          <div class="film-item">
-            <button type="button" class="phone" data-shot="2" aria-label="Ampliar: Movimientos"><img src="./img/Lumen3.png" alt="Movimientos" loading="lazy"></button>
-            <span class="film-label">Movimientos</span>
-          </div>
-          <div class="film-item">
-            <button type="button" class="phone" data-shot="3" aria-label="Ampliar: Nuevo Gasto"><img src="./img/Lumen4.png" alt="Nuevo Gasto" loading="lazy"></button>
-            <span class="film-label">Nuevo Gasto</span>
-          </div>
-          <div class="film-item">
-            <button type="button" class="phone" data-shot="4" aria-label="Ampliar: Tarjetas"><img src="./img/Lumen5.png" alt="Tarjetas de crédito" loading="lazy"></button>
-            <span class="film-label">Tarjetas</span>
-          </div>
-          <div class="film-item">
-            <button type="button" class="phone" data-shot="5" aria-label="Ampliar: Modo Viaje"><img src="./img/Lumen6.png" alt="Modo Viaje" loading="lazy"></button>
-            <span class="film-label">Modo Viaje</span>
-          </div>
-          <div class="film-item">
-            <button type="button" class="phone" data-shot="6" aria-label="Ampliar: Cierre de Viaje"><img src="./img/Lumen7.png" alt="Cierre de Viaje" loading="lazy"></button>
-            <span class="film-label">Cierre de Viaje</span>
-          </div>
-          <div class="film-item">
-            <button type="button" class="phone" data-shot="7" aria-label="Ampliar: Lumi"><img src="./img/Lumen8.png" alt="Lumi copiloto" loading="lazy"></button>
-            <span class="film-label">Lumi Offline</span>
-          </div>
-          <div class="film-item">
-            <button type="button" class="phone" data-shot="8" aria-label="Ampliar: Hoja de Balance"><img src="./img/Lumen9.png" alt="Hoja de Balance" loading="lazy"></button>
-            <span class="film-label">Hoja de Balance</span>
-          </div>
-          <div class="film-item">
-            <button type="button" class="phone" data-shot="9" aria-label="Ampliar: Salud Financiera"><img src="./img/Lumen10.png" alt="Salud Financiera" loading="lazy"></button>
-            <span class="film-label">Salud Financiera</span>
-          </div>
+          <div class="film-item"><button type="button" class="phone" data-shot="0" aria-label="Ampliar: Resumen"><img src="./img/Lumen1.png" alt="Resumen mensual" loading="lazy"></button><span class="film-label">Resumen</span></div>
+          <div class="film-item"><button type="button" class="phone" data-shot="1" aria-label="Ampliar: Nómina"><img src="./img/Lumen2.png" alt="Nómina Colombia" loading="lazy"></button><span class="film-label">Nómina CO</span></div>
+          <div class="film-item"><button type="button" class="phone" data-shot="2" aria-label="Ampliar: Categorías y Movimientos"><img src="./img/Lumen3.png" alt="Movimientos y categorías" loading="lazy"></button><span class="film-label">Movimientos</span></div>
+          <div class="film-item"><button type="button" class="phone" data-shot="3" aria-label="Ampliar: Nuevo Gasto"><img src="./img/Lumen4.png" alt="Nuevo Gasto" loading="lazy"></button><span class="film-label">Nuevo Gasto</span></div>
+          <div class="film-item"><button type="button" class="phone" data-shot="4" aria-label="Ampliar: Tarjetas"><img src="./img/Lumen5.png" alt="Tarjetas de crédito" loading="lazy"></button><span class="film-label">Tarjetas</span></div>
+          <div class="film-item"><button type="button" class="phone" data-shot="5" aria-label="Ampliar: Modo Viaje"><img src="./img/Lumen6.png" alt="Modo Viaje" loading="lazy"></button><span class="film-label">Modo Viaje</span></div>
+          <div class="film-item"><button type="button" class="phone" data-shot="6" aria-label="Ampliar: Cierre de Viaje"><img src="./img/Lumen7.png" alt="Cierre de Viaje" loading="lazy"></button><span class="film-label">Cierre de Viaje</span></div>
+          <div class="film-item"><button type="button" class="phone" data-shot="7" aria-label="Ampliar: Lumi"><img src="./img/Lumen8.png" alt="Lumi copiloto" loading="lazy"></button><span class="film-label">Lumi Offline</span></div>
+          <div class="film-item"><button type="button" class="phone" data-shot="8" aria-label="Ampliar: Hoja de Balance"><img src="./img/Lumen9.png" alt="Hoja de Balance" loading="lazy"></button><span class="film-label">Hoja de Balance</span></div>
+          <div class="film-item"><button type="button" class="phone" data-shot="9" aria-label="Ampliar: Salud Financiera"><img src="./img/Lumen10.png" alt="Salud Financiera" loading="lazy"></button><span class="film-label">Salud Financiera</span></div>
+        </div>
+
+        <div class="apple-controls" aria-label="Controles de galería">
+          <div class="apple-dots-pill" id="apple-dots"></div>
+          <button type="button" class="apple-play-btn" id="apple-play-toggle" aria-label="Pausar recorrido automático" aria-pressed="false">
+            <svg id="apple-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            <svg id="apple-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- 5. DUDAS COMPACTAS -->
     <section class="faq-band" id="dudas">
-      <div class="wrap faq-inner">
+      <div class="wrap faq-inner reveal">
         <h2>Preguntas rápidas</h2>
         <div class="faq-list">
           <details class="faq-item">
@@ -1277,7 +2432,7 @@
               <span>¿Lumen se conecta a mi banco o pide claves?</span>
               <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </summary>
-            <div class="faq-ans">No. Nunca entregas usuarios ni contraseñas bancarias. Registras en segundos o pegas el texto de una alerta para que Lumen extraiga el movimiento de forma 100% local.</div>
+            <div class="faq-ans">No. Nunca entregas usuarios ni contraseñas bancarias. Registras en segundos, escaneas recibos con OCR local o pegas el texto de una alerta para extraer el movimiento sin conexión.</div>
           </details>
 
           <details class="faq-item">
@@ -1285,7 +2440,15 @@
               <span>¿Es un pago único o suscripción?</span>
               <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </summary>
-            <div class="faq-ans">Mientras otras apps te cobran suscripciones recurrentes por sus funciones avanzadas, en Lumen accedes a todo con un solo pago de por vida en Google Play Store. Incluye todos los módulos, los 4 widgets nativos y el copiloto Lumi, sin mensualidades ni anuncios.</div>
+            <div class="faq-ans">Mientras otras apps te cobran mensualidades recurrentes, en Lumen accedes a todo con un solo pago de por vida en Google Play Store. <strong class="promo-launch-only">Por lanzamiento está al 50% OFF en $14.900 COP (precio regular $29.900) hasta el 5 de enero de 2027.</strong> Incluye todos los módulos, los 4 widgets nativos, Lumen en PC y Lumi sin anuncios.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Cómo funciona Lumen en PC sin servidores en la nube?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-ans">Escaneas un código QR desde tu celular para abrir tu tablero en el navegador del computador vía Wi-Fi local o enlace cifrado directo en memoria RAM. Al desconectar, quedan cero datos guardados en el disco del PC.</div>
           </details>
 
           <details class="faq-item">
@@ -1309,11 +2472,12 @@
 
     <!-- 6. CIERRE -->
     <section class="closing">
-      <div class="wrap">
+      <div class="wrap reveal">
         <h2>Enciende la luz sobre tu dinero.</h2>
-        <p>Explora la demo web sin registro o descárgala en Google Play.</p>
-        <div class="hero-cta">
-          <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="play-btn">
+        <p class="promo-launch-only">Oferta de lanzamiento en <strong>$14.900 COP</strong> (antes $29.900) hasta el 5 de enero. Explora la demo sin registro o descárgala hoy.</p>
+        <p class="regular-price-only is-expired">Explora la demo web sin registro o descárgala en Google Play.</p>
+        <div class="closing-cta">
+          <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="play-btn" data-track="closing_play_btn">
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#32BBFF" d="M3.51 2.31 C3.31 2.52 3.20 2.84 3.20 3.25 V20.75 C3.20 21.16 3.31 21.48 3.51 21.69 L13.20 12.00 Z"/>
               <path fill="#32D74B" d="M3.51 2.31 C3.80 2.00 4.26 1.95 4.80 2.25 L16.40 8.80 L13.20 12.00 Z"/>
@@ -1325,7 +2489,7 @@
               <strong>Google Play</strong>
             </span>
           </a>
-          <a href="https://www.funcionif.co/lumen-demo/" class="ghost-btn">Abrir Demo Interactiva</a>
+          <a href="https://www.funcionif.co/lumen-demo/" class="ghost-btn" data-track="closing_demo_btn">Abrir Demo Interactiva</a>
         </div>
       </div>
     </section>
@@ -1373,29 +2537,256 @@
 
   <script>
     (function () {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* 1. Apagado automático de la oferta 50% OFF al vencer en Google Play (6 ene 2027 00:00 UTC) */
+      if (Date.now() >= Date.UTC(2027, 0, 6, 0, 0, 0)) {
+        document.querySelectorAll('.promo-launch-only').forEach(function (el) { el.classList.add('is-expired'); });
+        document.querySelectorAll('.regular-price-only').forEach(function (el) { el.classList.remove('is-expired'); });
+      }
+
+      /* 2. Cabecera adaptativa + abanico del Hero vinculado al scroll (GPU 60 FPS) */
+      const topbar = document.getElementById('topbar');
+      const hero = document.getElementById('hero');
+      const heroVisual = document.getElementById('hero-visual');
+      let ticking = false;
+
+      function updateOnScroll() {
+        const y = window.scrollY || window.pageYOffset || 0;
+        const heroH = hero ? hero.offsetHeight : 600;
+        if (topbar) {
+          topbar.classList.toggle('is-scrolled', y > Math.max(80, heroH - 120));
+        }
+        if (heroVisual && !reducedMotion) {
+          const p = Math.max(0, Math.min(1, y / Math.max(360, heroH * 0.85)));
+          heroVisual.style.setProperty('--hero-p', p.toFixed(4));
+        }
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateOnScroll);
+        }
+      }, { passive: true });
+      updateOnScroll();
+
+      /* 3. Revelados suaves al scroll (Apple + cascada Bento) */
+      const revealEls = document.querySelectorAll('.reveal, #vault-card');
+      if ('IntersectionObserver' in window && !reducedMotion) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-in'); });
+      }
+
+      /* 4. Contadores Count-Up en Bóveda Obsidiana (Video 1) */
+      const vaultSpecs = document.getElementById('vault-specs');
+      function runCounters() {
+        document.querySelectorAll('[data-count-to]').forEach(function (el) {
+          const from = Number(el.getAttribute('data-count-from')) || 0;
+          const to = Number(el.getAttribute('data-count-to')) || 0;
+          if (reducedMotion) { el.textContent = String(to); return; }
+          const duration = 950;
+          const start = performance.now();
+          function step(now) {
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = String(Math.round(from + (to - from) * eased));
+            if (t < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      if (vaultSpecs && 'IntersectionObserver' in window && !reducedMotion) {
+        const countIo = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) {
+            runCounters();
+            countIo.disconnect();
+          }
+        }, { threshold: 0.35 });
+        countIo.observe(vaultSpecs);
+      }
+
+      /* 5. Selector interactivo de Modos de Uso con glider elástico */
+      const modeData = {
+        essential: {
+          idx: 0,
+          badge: 'Base diaria',
+          title: 'Modo Esencial',
+          desc: 'Control claro de tu dinero diario sin fórmulas ni pantallas técnicas: sabes en dos segundos cuánto puedes gastar hoy.',
+          chips: ['Libre Seguro Hoy', 'Cuentas y Bolsillos', 'Tarjetas simples', 'Lumi Offline']
+        },
+        intermediate: {
+          idx: 1,
+          badge: 'Nivel 2 · Control completo',
+          title: 'Modo Intermedio',
+          desc: 'Suma planeación del mes, alertas de vencimientos, presupuestos por categoría y seguimiento de metas y deudas.',
+          chips: ['Presupuesto por categoría', 'Calendario financiero', 'Exoneración tarjetas', 'Modo Viaje']
+        },
+        expert: {
+          idx: 2,
+          badge: '100% de herramientas',
+          title: 'Modo Experto',
+          desc: 'Todo el poder patrimonial y tributario para Colombia: nómina con UVT, 4×1000, CDTs, Hoja de Balance y vista en PC.',
+          chips: ['Nómina CO y Retefuente', 'Radar 4×1000', 'Hoja de Balance PDF', 'Lumen en PC Wi-Fi']
+        }
+      };
+
+      const modeTabs = document.querySelectorAll('.mode-tab');
+      const modeGlider = document.getElementById('modes-glider');
+      const modePanel = document.getElementById('mode-panel');
+      const modeBadge = document.getElementById('mode-badge');
+      const modeTitle = document.getElementById('mode-title');
+      const modeDesc = document.getElementById('mode-desc');
+      const modeChips = document.getElementById('mode-chips');
+
+      modeTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const key = tab.getAttribute('data-mode');
+          const info = modeData[key];
+          if (!info) return;
+
+          modeTabs.forEach(function (t) {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          if (modeGlider) {
+            modeGlider.style.transform = 'translate3d(' + (info.idx * 100) + '%, 0, 0)';
+          }
+          if (modePanel) {
+            modePanel.classList.add('is-switching');
+            setTimeout(function () {
+              modeBadge.textContent = info.badge;
+              modeTitle.textContent = info.title;
+              modeDesc.textContent = info.desc;
+              modeChips.innerHTML = info.chips.map(function (c) {
+                return '<span class="mode-chip">' + c + '</span>';
+              }).join('');
+              modePanel.classList.remove('is-switching');
+            }, reducedMotion ? 0 : 150);
+          }
+        });
+      });
+
+      /* 6. Galería con píldora de progreso estilo Apple */
       const shots = [
         { src: './img/Lumen1.png', label: 'Resumen mensual y Libre Seguro Hoy' },
         { src: './img/Lumen2.png', label: 'Nómina Colombia y deducciones' },
-        { src: './img/Lumen3.png', label: 'Movimientos, filtros y pendientes' },
+        { src: './img/Lumen3.png', label: 'Movimientos, categorías y filtros' },
         { src: './img/Lumen4.png', label: 'Nuevo Gasto con presupuesto en vivo' },
         { src: './img/Lumen5.png', label: 'Tarjetas de crédito y cuotas' },
         { src: './img/Lumen6.png', label: 'Modo Viaje Activo' },
         { src: './img/Lumen7.png', label: 'Saldo sobrante del viaje' },
         { src: './img/Lumen8.png', label: 'Lumi, copiloto 100% sin conexión' },
         { src: './img/Lumen9.png', label: 'Análisis Financiero y Hoja de Balance' },
-        { src: './img/Lumen10.png', label: 'Salud Financiera y endeudamiento' }
+        { src: './img/Lumen10.png', label: 'Salud Financiera y endeudamiento' },
+        { src: './img/lumen-pc.png', label: 'Lumen en PC · Sincronizado en vivo por Wi-Fi local', wide: true }
       ];
 
-      /* Flechas de la tira horizontal */
       const film = document.getElementById('filmstrip');
+      const filmItems = Array.from(film ? film.querySelectorAll('.film-item') : []);
+      const dotsWrap = document.getElementById('apple-dots');
+      const playToggle = document.getElementById('apple-play-toggle');
+      const iconPause = document.getElementById('apple-icon-pause');
+      const iconPlay = document.getElementById('apple-icon-play');
+      const dotCount = 5;
+      let activeDot = 0;
+      let autoPlay = !reducedMotion;
+      let autoTimer = null;
+
+      function renderDots() {
+        if (!dotsWrap) return;
+        dotsWrap.innerHTML = '';
+        for (let i = 0; i < dotCount; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'apple-dot' + (i === activeDot ? (autoPlay ? ' is-active is-playing' : ' is-active is-paused') : '');
+          btn.setAttribute('aria-label', 'Ir a bloque ' + (i + 1));
+          btn.innerHTML = '<span class="apple-dot-fill"></span>';
+          btn.addEventListener('click', function () {
+            scrollToGroup(i);
+            restartAuto();
+          });
+          dotsWrap.appendChild(btn);
+        }
+      }
+
+      function scrollToGroup(groupIdx) {
+        if (!film) return;
+        activeDot = (groupIdx + dotCount) % dotCount;
+        const maxScroll = Math.max(1, film.scrollWidth - film.clientWidth);
+        const targetLeft = (maxScroll / (dotCount - 1)) * activeDot;
+        film.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        renderDots();
+      }
+
+      function restartAuto() {
+        clearInterval(autoTimer);
+        if (!autoPlay) return;
+        autoTimer = setInterval(function () {
+          scrollToGroup(activeDot + 1);
+        }, 3800);
+      }
+
+      function setAutoPlay(state) {
+        autoPlay = state;
+        if (iconPause) iconPause.style.display = autoPlay ? '' : 'none';
+        if (iconPlay) iconPlay.style.display = autoPlay ? 'none' : '';
+        if (playToggle) {
+          playToggle.setAttribute('aria-pressed', autoPlay ? 'false' : 'true');
+          playToggle.setAttribute('aria-label', autoPlay ? 'Pausar recorrido automático' : 'Reanudar recorrido automático');
+        }
+        renderDots();
+        restartAuto();
+      }
+
+      if (playToggle) {
+        playToggle.addEventListener('click', function () { setAutoPlay(!autoPlay); });
+      }
+
       document.getElementById('film-prev').addEventListener('click', function () {
-        film.scrollBy({ left: -460, behavior: 'smooth' });
+        scrollToGroup(activeDot - 1);
+        restartAuto();
       });
       document.getElementById('film-next').addEventListener('click', function () {
-        film.scrollBy({ left: 460, behavior: 'smooth' });
+        scrollToGroup(activeDot + 1);
+        restartAuto();
       });
 
-      /* Visor ampliado + swipe táctil */
+      if (film) {
+        film.addEventListener('pointerdown', function () {
+          if (autoPlay) setAutoPlay(false);
+        }, { passive: true });
+
+        let scrollDebounce = null;
+        film.addEventListener('scroll', function () {
+          if (autoPlay) return;
+          clearTimeout(scrollDebounce);
+          scrollDebounce = setTimeout(function () {
+            const maxScroll = Math.max(1, film.scrollWidth - film.clientWidth);
+            const idx = Math.round((film.scrollLeft / maxScroll) * (dotCount - 1));
+            if (idx !== activeDot) {
+              activeDot = Math.max(0, Math.min(dotCount - 1, idx));
+              renderDots();
+            }
+          }, 90);
+        }, { passive: true });
+      }
+      renderDots();
+      restartAuto();
+
+      /* 7. Visor ampliado + swipe táctil */
       let idx = 0;
       let touchStartX = 0;
       const lb = document.getElementById('lightbox');
@@ -1407,8 +2798,11 @@
         lbImg.src = shots[idx].src;
         lbImg.alt = shots[idx].label;
         lbCap.textContent = shots[idx].label;
+        const lbPhone = lb.querySelector('.lb-phone');
+        if (lbPhone) lbPhone.classList.toggle('is-wide', Boolean(shots[idx].wide));
         lb.classList.add('is-open');
         document.body.style.overflow = 'hidden';
+        if (autoPlay) setAutoPlay(false);
       }
 
       function close() {
@@ -1441,7 +2835,8 @@
         if (e.key === 'ArrowLeft') show(idx - 1);
         if (e.key === 'ArrowRight') show(idx + 1);
       });
-      /* Cambio animado de escena dentro de las tarjetas Bento */
+
+      /* 8. Cambio animado de escena dentro de las tarjetas Bento */
       document.querySelectorAll('[data-scene-card]').forEach(function (card) {
         const pills = card.querySelectorAll('[data-scene-btn]');
         const imgs = card.querySelectorAll('[data-scene-img]');
@@ -1450,22 +2845,80 @@
         pills.forEach(function (pill) {
           pill.addEventListener('click', function () {
             const target = pill.getAttribute('data-scene-btn');
-
             pills.forEach(function (p) {
               const active = p === pill;
               p.classList.toggle('is-active', active);
               p.setAttribute('aria-selected', active ? 'true' : 'false');
             });
-
             imgs.forEach(function (img) {
               img.classList.toggle('is-active', img.getAttribute('data-scene-img') === target);
             });
-
             if (frame) {
               frame.setAttribute('data-shot', pill.getAttribute('data-shot-sync') || '0');
               frame.setAttribute('aria-label', pill.getAttribute('data-label-sync') || 'Ampliar pantalla');
             }
           });
+        });
+      });
+
+      /* 9. Conmutador interactivo Lumen en PC <-> Celular */
+      const deviceData = {
+        pc: {
+          idx: 0,
+          title: 'Claridad total en PC y celular.',
+          desc: 'Escanea un QR para abrir tu tablero en pantalla grande por Wi-Fi local o P2P cifrado. Al desconectar, quedan cero datos en el disco del computador.',
+          chips: ['Atajos Ctrl+K · / · P', '0% en disco', 'Wi-Fi o P2P cifrado']
+        },
+        mobile: {
+          idx: 1,
+          title: 'Tu bóveda siempre en el bolsillo.',
+          desc: 'Registra en dos toques, escanea recibos con OCR sin conexión y consulta a Lumi incluso en modo avión. Cada cambio se refleja al instante en tu PC.',
+          chips: ['Modo avión 100%', 'OCR local', '4 widgets nativos']
+        }
+      };
+
+      const pcTabs = document.querySelectorAll('[data-device-tab]');
+      const pcPanes = document.querySelectorAll('[data-device-pane]');
+      const pcGlider = document.getElementById('pc-glider');
+      const pcCopyBody = document.getElementById('pc-copy-body');
+      const pcTitle = document.getElementById('pc-sync-title');
+      const pcDesc = document.getElementById('pc-sync-desc');
+      const pcChips = document.getElementById('pc-meta-chips');
+
+      pcTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const key = tab.getAttribute('data-device-tab');
+          const info = deviceData[key];
+          if (!info) return;
+
+          pcTabs.forEach(function (t) {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+
+          if (pcGlider) {
+            pcGlider.style.transform = 'translate3d(' + (info.idx * 100) + '%, 0, 0)';
+          }
+
+          pcPanes.forEach(function (pane) {
+            const active = pane.getAttribute('data-device-pane') === key;
+            pane.classList.toggle('is-active', active);
+            const btn = pane.querySelector('button[data-shot]');
+            if (btn) btn.setAttribute('tabindex', active ? '0' : '-1');
+          });
+
+          if (pcCopyBody) {
+            pcCopyBody.classList.add('is-switching');
+            setTimeout(function () {
+              pcTitle.textContent = info.title;
+              pcDesc.textContent = info.desc;
+              pcChips.innerHTML = info.chips.map(function (c) {
+                return '<span class="pc-meta-chip">' + c + '</span>';
+              }).join('');
+              pcCopyBody.classList.remove('is-switching');
+            }, reducedMotion ? 0 : 140);
+          }
         });
       });
     })();
