@@ -820,6 +820,56 @@
       .mode-caption { min-height: calc(1.42em * 3); }
     }
     /* === LUMEN_CAPTION_STABLE_END === */
+    /* === LUMEN_SIM_PARITY_CSS_START === */
+    .lth-amount.is-positive { color: #00E5B8; }
+    .lumen-opts-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      transition: opacity 0.18s ease;
+    }
+    .lumen-opts-row.is-disabled {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .lumen-opt-pill {
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line-strong, rgba(15, 23, 42, 0.14));
+      background: var(--white, #FFFFFF);
+      color: var(--ink-2, #475569);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+    .lumen-opt-pill:hover { border-color: var(--ink, #0B0F19); color: var(--ink, #0B0F19); }
+    .lumen-opt-pill.is-on {
+      border-color: var(--mint, #00C49F);
+      background: #F0FAF7;
+      color: #047857;
+    }
+    .lumen-opt-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(100, 116, 139, 0.38);
+      flex-shrink: 0;
+      transition: background-color 0.16s ease;
+    }
+    .lumen-opt-pill.is-on .lumen-opt-dot { background: #00C49F; }
+    @media (max-width: 380px) {
+      .lumen-opt-pill { font-size: 0.68rem; padding: 7px 6px; gap: 5px; }
+    }
+    /* === LUMEN_SIM_PARITY_CSS_END === */
   </style>
 </head>
 <body>
@@ -906,11 +956,51 @@
 
           <div class="lth-foot">
             <div class="lth-foot-row">
+              <span>Aux. transp.: <strong id="ref-aux-dif">          <div class="lth-foot">
+            <div class="lth-foot-row">
               <span>Salud 2027: <strong id="ref-salud-dif">$ 0/mes</strong></span>
               <span class="lth-tag" id="ref-salud-rate">4% IBC</span>
             </div>
             <div class="lth-foot-row">
               <span>Retefuente: <strong id="ref-ret-dif">$ 0/mes</strong></span>
+              <span class="lth-tag" id="ref-renta-status">Ingresa monto</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTROLES ESTILO LUMEN -->#160;0/mes</strong></span>
+              <span class="lth-tag" id="ref-aux-tag">&#8804; 2 SMMLV</span>
+            </div>
+            <div class="lth-foot-row">
+              <span>Salud 2027: <strong id="ref-salud-dif">          <div class="lth-foot">
+            <div class="lth-foot-row">
+              <span>Salud 2027: <strong id="ref-salud-dif">$ 0/mes</strong></span>
+              <span class="lth-tag" id="ref-salud-rate">4% IBC</span>
+            </div>
+            <div class="lth-foot-row">
+              <span>Retefuente: <strong id="ref-ret-dif">$ 0/mes</strong></span>
+              <span class="lth-tag" id="ref-renta-status">Ingresa monto</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTROLES ESTILO LUMEN -->#160;0/mes</strong></span>
+              <span class="lth-tag" id="ref-salud-rate">4% IBC</span>
+            </div>
+            <div class="lth-foot-row">
+              <span>Retefuente: <strong id="ref-ret-dif">          <div class="lth-foot">
+            <div class="lth-foot-row">
+              <span>Salud 2027: <strong id="ref-salud-dif">$ 0/mes</strong></span>
+              <span class="lth-tag" id="ref-salud-rate">4% IBC</span>
+            </div>
+            <div class="lth-foot-row">
+              <span>Retefuente: <strong id="ref-ret-dif">$ 0/mes</strong></span>
+              <span class="lth-tag" id="ref-renta-status">Ingresa monto</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTROLES ESTILO LUMEN -->#160;0/mes</strong></span>
               <span class="lth-tag" id="ref-renta-status">Ingresa monto</span>
             </div>
           </div>
@@ -941,7 +1031,18 @@
             </div>
           </div>
 
-          <small class="mode-caption" id="ref-mode-caption">Compara tu nómina con Ley 2277 (2026) frente a Ley 2646 (2027) usando la misma base UVT 2027 ($55.673) y SMMLV 2027 ($1.927.746).</small>
+          <div class="lumen-opts-row" id="ref-opts-row" role="group" aria-label="Condiciones laborales opcionales">
+            <button type="button" class="lumen-opt-pill is-on" id="ref-opt-aux" aria-pressed="true" title="Suma el auxilio legal de transporte cuando el salario no supera 2 SMMLV">
+              <span class="lumen-opt-dot" aria-hidden="true"></span>
+              <span>Aux. transporte (&#8804; 2 SMMLV)</span>
+            </button>
+            <button type="button" class="lumen-opt-pill" id="ref-opt-ffmm" aria-pressed="false" title="Simula la exencion del tramo del 9% para Fuerza Publica (FF. MM. y Policia)">
+              <span class="lumen-opt-dot" aria-hidden="true"></span>
+              <span>Fuerza Pública</span>
+            </button>
+          </div>
+
+          <small class="mode-caption" id="ref-mode-caption">Compara 2026 (UVT $52.374, SMMLV $1.750.905, Aux. $249.095) vs. 2027 (UVT $55.673, SMMLV $1.927.746, Aux. $294.254) manteniendo tu mismo sueldo.</small>
 
           <div class="scales-head">
             <span class="field-label">Tus descuentos estimados 2027</span>
@@ -970,7 +1071,7 @@
             </div>
           </div>
 
-          <p class="sim-disclaimer">Cálculo ilustrativo con 25% de renta exenta automática (tope 630 UVT en 2027 vs. 790 UVT en 2026), sin incluir auxilio de transporte ni deducciones opcionales de medicina prepagada, vivienda o dependientes. Referencia informativa, no constituye asesoría tributaria.</p>
+          <p class="sim-disclaimer">Cálculo referencial manteniendo el mismo ingreso bruto, con 25% de renta exenta automática (tope 790 UVT en 2026 y 630 UVT en 2027) y auxilio de transporte opcional hasta 2 SMMLV, sin deducciones adicionales de medicina prepagada, vivienda o dependientes. No constituye asesoría tributaria.</p>
         </div>
       </section>
     </div>
@@ -1398,12 +1499,17 @@
 
   <script>
     (function () {
-      var UVT_2027 = 55673;
-      var SMMLV_2027 = 1927746;
-      var state = { mode: 'asalariado' };
+      var PARAMS = {
+        2026: { uvt: 52374, smmlv: 1750905, aux: 249095, ex25Uvt: 790, g40Uvt: 1340 },
+        2027: { uvt: 55673, smmlv: 1927746, aux: 294254, ex25Uvt: 630, g40Uvt: 1180 }
+      };
+      var state = { mode: 'asalariado', includeAux: true, ffmm: false };
 
       var inp = document.getElementById('ref-salary');
       var clearBtn = document.getElementById('ref-clear');
+      var optRow = document.getElementById('ref-opts-row');
+      var optAuxBtn = document.getElementById('ref-opt-aux');
+      var optFfmmBtn = document.getElementById('ref-opt-ffmm');
       var salLabel = document.getElementById('ref-sal-label');
       var modeCap = document.getElementById('ref-mode-caption');
       var ibcInfo = document.getElementById('ref-ibc-info');
@@ -1412,6 +1518,8 @@
       var diffYear = document.getElementById('ref-diff-year');
       var net26El = document.getElementById('ref-net-26');
       var net27El = document.getElementById('ref-net-27');
+      var auxDifEl = document.getElementById('ref-aux-dif');
+      var auxTagEl = document.getElementById('ref-aux-tag');
       var saludDifEl = document.getElementById('ref-salud-dif');
       var saludRateEl = document.getElementById('ref-salud-rate');
       var retDifEl = document.getElementById('ref-ret-dif');
@@ -1423,10 +1531,15 @@
       var scPen = document.getElementById('sc-pen');
       var scPenSub = document.getElementById('sc-pen-sub');
       var scRet = document.getElementById('sc-ret');
+      var scRetSub = document.getElementById('sc-ret-sub');
       var scRenta = document.getElementById('sc-renta');
 
       var copyBtn = document.getElementById('ref-copy');
       var lastSummary = '';
+
+      function round2(n) {
+        return Math.round((Number(n) + 1e-12) * 100) / 100;
+      }
 
       function parseCop(raw) {
         var d = String(raw || '').replace(/[^0-9]/g, '');
@@ -1434,45 +1547,52 @@
       }
 
       function fmtCop(num) {
-        var sign = num < 0 ? '-' : '';
-        return sign + '$\u00A0' + Math.abs(Math.round(num)).toLocaleString('es-CO');
+        var r = Math.round(num);
+        var sign = r < 0 ? '-' : '';
+        return sign + '$\u00A0' + Math.abs(r).toLocaleString('es-CO');
       }
 
       function fmtSigned(num) {
-        if (Math.round(num) === 0) return '$\u00A00';
-        var sign = num > 0 ? '+' : '-';
-        return sign + '$\u00A0' + Math.abs(Math.round(num)).toLocaleString('es-CO');
+        var r = Math.round(num);
+        if (r === 0) return '$\u00A00';
+        var sign = r > 0 ? '+' : '-';
+        return sign + '$\u00A0' + Math.abs(r).toLocaleString('es-CO');
       }
 
-      function ret2026(base) {
-        var u = base / UVT_2027;
+      function calcRetefuente(base, uvt, yearMode, isFfmm) {
+        var u = round2(base / uvt);
         var imp = 0;
-        if (u <= 95) imp = 0;
-        else if (u <= 150) imp = (u - 95) * 0.19;
-        else if (u <= 360) imp = (u - 150) * 0.28 + 10;
-        else if (u <= 640) imp = (u - 360) * 0.33 + 69;
-        else if (u <= 945) imp = (u - 640) * 0.35 + 162;
-        else if (u <= 2300) imp = (u - 945) * 0.37 + 268;
-        else imp = (u - 2300) * 0.39 + 770;
-        return imp * UVT_2027;
+        if (yearMode === 2026) {
+          if (u <= 95) imp = 0;
+          else if (u <= 150) imp = (u - 95) * 0.19;
+          else if (u <= 360) imp = (u - 150) * 0.28 + 10;
+          else if (u <= 640) imp = (u - 360) * 0.33 + 69;
+          else if (u <= 945) imp = (u - 640) * 0.35 + 162;
+          else if (u <= 2300) imp = (u - 945) * 0.37 + 268;
+          else imp = (u - 2300) * 39 / 100 + 770;
+        } else if (isFfmm) {
+          if (u <= 95) imp = 0;
+          else if (u <= 150) imp = (u - 95) * 0.19;
+          else if (u <= 360) imp = (u - 150) * 0.28 + 10;
+          else if (u <= 640) imp = (u - 360) * 0.33 + 69;
+          else if (u <= 945) imp = (u - 640) * 0.35 + 161;
+          else if (u <= 2300) imp = (u - 945) * 0.37 + 268;
+          else imp = (u - 2300) * 0.39 + 769;
+        } else {
+          if (u <= 65) imp = 0;
+          else if (u <= 95) imp = (u - 65) * 0.09;
+          else if (u <= 150) imp = (u - 95) * 0.19 + 3;
+          else if (u <= 360) imp = (u - 150) * 0.28 + 13;
+          else if (u <= 640) imp = (u - 360) * 0.33 + 72;
+          else if (u <= 945) imp = (u - 640) * 0.35 + 164;
+          else if (u <= 2300) imp = (u - 945) * 0.37 + 271;
+          else imp = (u - 2300) * 0.39 + 772;
+        }
+        return { tax: round2(imp * uvt), uvtBase: u };
       }
 
-      function ret2027(base) {
-        var u = base / UVT_2027;
-        var imp = 0;
-        if (u <= 65) imp = 0;
-        else if (u <= 95) imp = (u - 65) * 0.09;
-        else if (u <= 150) imp = (u - 95) * 0.19 + 3;
-        else if (u <= 360) imp = (u - 150) * 0.28 + 13;
-        else if (u <= 640) imp = (u - 360) * 0.33 + 72;
-        else if (u <= 945) imp = (u - 640) * 0.35 + 164;
-        else if (u <= 2300) imp = (u - 945) * 0.37 + 271;
-        else imp = (u - 2300) * 0.39 + 772;
-        return imp * UVT_2027;
-      }
-
-      function fspRate(ibc) {
-        var r = ibc / SMMLV_2027;
+      function fspRate(ibc, smmlv) {
+        var r = ibc / smmlv;
         if (r < 4) return 0;
         if (r < 16) return 0.01;
         if (r < 17) return 0.012;
@@ -1482,8 +1602,8 @@
         return 0.02;
       }
 
-      function saludAsal2027(sal) {
-        var r = sal / SMMLV_2027;
+      function saludAsal2027(sal, smmlv) {
+        var r = sal / smmlv;
         if (r <= 3) return 0.04;
         if (r <= 4) return 0.045;
         if (r <= 10) return 0.055;
@@ -1491,8 +1611,8 @@
         return 0.065;
       }
 
-      function saludIndep2027(ibc) {
-        var r = ibc / SMMLV_2027;
+      function saludIndep2027(ibc, smmlv) {
+        var r = ibc / smmlv;
         if (r <= 3) return 0.125;
         if (r <= 4) return 0.13;
         if (r <= 10) return 0.135;
@@ -1501,65 +1621,90 @@
 
       function calcYear(gross, yearMode) {
         if (gross <= 0) {
-          return { ibc: 0, saludR: 0, salud: 0, otherSs: 0, otherSsPct: 0, ret: 0, net: 0 };
+          return { aux: 0, dev: 0, ibc: 0, saludR: 0, salud: 0, fsp: 0, otherSs: 0, otherSsPct: 0, ret: 0, uvtBase: 0, net: 0 };
         }
+        var p = PARAMS[yearMode];
         var isInd = state.mode === 'independiente';
+        var aux = (!isInd && state.includeAux && gross <= 2 * p.smmlv) ? p.aux : 0;
+        var dev = round2(gross + aux);
+
         var ibc = isInd
-          ? Math.max(SMMLV_2027, Math.min(25 * SMMLV_2027, gross * 0.40))
-          : Math.min(gross, 25 * SMMLV_2027);
+          ? round2(Math.max(p.smmlv, Math.min(25 * p.smmlv, gross * 0.40)))
+          : round2(Math.min(gross, 25 * p.smmlv));
 
         var sRate = isInd
-          ? (yearMode === 2026 ? 0.125 : saludIndep2027(ibc))
-          : (yearMode === 2026 ? 0.04 : saludAsal2027(gross));
+          ? (yearMode === 2026 ? 0.125 : saludIndep2027(ibc, p.smmlv))
+          : (yearMode === 2026 ? 0.04 : saludAsal2027(gross, p.smmlv));
 
-        var salud = ibc * sRate;
+        var salud = round2(ibc * sRate);
         var penRate = isInd ? 0.16 : 0.04;
-        var fRate = fspRate(ibc);
+        var fRate = fspRate(ibc, p.smmlv);
         var arlRate = isInd ? 0.00522 : 0;
-        var otherSs = ibc * (penRate + fRate + arlRate);
+        var pen = round2(ibc * penRate);
+        var fsp = round2(ibc * fRate);
+        var arl = isInd ? round2(ibc * arlRate) : 0;
+        var otherSs = round2(pen + fsp + arl);
 
-        var ingNeto = Math.max(0, gross - salud - otherSs);
-        var cap25 = (yearMode === 2026 ? (790 / 12) : (630 / 12)) * UVT_2027;
-        var cap40 = (yearMode === 2026 ? (1340 / 12) : (1180 / 12)) * UVT_2027;
-        var exenta25 = Math.min(ingNeto * 0.25, cap25);
-        var benef = Math.min(exenta25, ingNeto * 0.40, cap40);
-        var baseRet = Math.max(0, ingNeto - benef);
-        var ret = yearMode === 2026 ? ret2026(baseRet) : ret2027(baseRet);
-        var net = Math.max(0, gross - salud - otherSs - ret);
+        var ingNeto = round2(Math.max(0, gross - salud - otherSs));
+        var cap25 = round2((p.ex25Uvt / 12) * p.uvt);
+        var cap40 = round2((p.g40Uvt / 12) * p.uvt);
+        var exenta25 = round2(Math.min(round2(ingNeto * 0.25), cap25));
+        var benef = round2(Math.min(exenta25, round2(ingNeto * 0.40), cap40));
+        var baseRet = round2(Math.max(0, ingNeto - benef));
+        var retObj = calcRetefuente(baseRet, p.uvt, yearMode, (!isInd && state.ffmm));
+        var net = round2(Math.max(0, dev - salud - otherSs - retObj.tax));
 
         return {
+          aux: aux,
+          dev: dev,
           ibc: Math.round(ibc),
           saludR: sRate * 100,
-          salud: Math.round(salud),
-          otherSs: Math.round(otherSs),
+          salud: salud,
+          fsp: fsp,
+          otherSs: otherSs,
           otherSsPct: (penRate + fRate + arlRate) * 100,
-          ret: Math.round(ret),
-          net: Math.round(net)
+          ret: retObj.tax,
+          uvtBase: retObj.uvtBase,
+          net: net
         };
+      }
+
+      function explainReason(auxDif, saludDif, fspDif, retDif, isInd, r26, r27) {
+        var parts = [];
+        if (auxDif !== 0) parts.push('Aux. transporte ' + fmtSigned(auxDif));
+        if (isInd && r27.ibc > r26.ibc) parts.push('IBC mín. a 1 SMMLV');
+        else if (saludDif !== 0) parts.push('Salud ' + fmtSigned(-saludDif));
+        if (!isInd && fspDif !== 0) parts.push('FSP ' + fmtSigned(-fspDif));
+        if (retDif !== 0) parts.push('Retefuente ' + fmtSigned(-retDif));
+        return parts.join(', ');
       }
 
       function update() {
         var gross = parseCop(inp.value);
         var isInd = state.mode === 'independiente';
+        if (optRow) optRow.classList.toggle('is-disabled', isInd);
 
         if (gross <= 0) {
-          diffMain.textContent = '$ 0';
-          diffMain.classList.remove('is-impact');
+          diffMain.textContent = '$\u00A00';
+          diffMain.classList.remove('is-impact', 'is-positive');
           diffYear.textContent = 'Escribe tu ingreso o toca 1\u00A0SMMLV ($\u00A01.927.746)';
-          net26El.textContent = '$ 0';
-          net27El.textContent = '$ 0';
-          saludDifEl.textContent = '$ 0/mes';
+          net26El.textContent = '$\u00A00';
+          net27El.textContent = '$\u00A00';
+          auxDifEl.textContent = '$\u00A00/mes';
+          auxTagEl.textContent = isInd ? 'No aplica' : (state.includeAux ? '\u2264 2 SMMLV' : 'Sin auxilio');
+          saludDifEl.textContent = '$\u00A00/mes';
           saludRateEl.textContent = isInd ? '12,5% IBC' : '4% IBC';
-          retDifEl.textContent = '$ 0/mes';
+          retDifEl.textContent = '$\u00A00/mes';
           rentaStatusEl.textContent = 'Ingresa monto';
           rentaStatusEl.className = 'lth-tag';
-          ibcInfo.textContent = 'IBC: $ 0';
-          scSalud.textContent = '$ 0';
+          ibcInfo.textContent = 'IBC: $\u00A00';
+          scSalud.textContent = '$\u00A00';
           scSaludSub.textContent = isInd ? '12,5% IBC' : '4% IBC';
           scPenLbl.textContent = isInd ? 'Pensión + ARL' : 'Pensión + FSP';
-          scPen.textContent = '$ 0';
+          scPen.textContent = '$\u00A00';
           scPenSub.textContent = isInd ? '16,5% IBC' : '4% IBC';
-          scRet.textContent = '$ 0';
+          scRet.textContent = '$\u00A00';
+          if (scRetSub) scRetSub.textContent = 'Art. 383';
           scRenta.textContent = '-';
           lastSummary = 'Simulador Ley 2646 de 2026 (Lumen) | Ingresa un salario mensual para calcular el impacto 2027.';
           return;
@@ -1567,40 +1712,72 @@
 
         var r26 = calcYear(gross, 2026);
         var r27 = calcYear(gross, 2027);
-        var diffMes = r27.net - r26.net;
+        var net26Disp = Math.round(r26.net);
+        var net27Disp = Math.round(r27.net);
+        var diffMes = net27Disp - net26Disp;
         var diffAnual = diffMes * 12;
-        var saludDif = r27.salud - r26.salud;
-        var retDif = r27.ret - r26.ret;
 
-        var annualGross = gross * 12;
-        var decl2027 = annualGross >= (1040 * UVT_2027);
+        var auxDif = Math.round(r27.aux) - Math.round(r26.aux);
+        var saludDif = Math.round(r27.salud) - Math.round(r26.salud);
+        var fspDif = Math.round(r27.fsp) - Math.round(r26.fsp);
+        var retDif = Math.round(r27.ret) - Math.round(r26.ret);
+
+        var annualGross = r27.dev * 12;
+        var decl2027 = annualGross >= (1040 * PARAMS[2027].uvt);
+        var pisoUvt = (!isInd && state.ffmm) ? 95 : 65;
 
         diffMain.textContent = fmtSigned(diffMes);
         diffMain.classList.toggle('is-impact', diffMes < 0);
-        diffYear.textContent = diffMes === 0
-          ? 'Sin aumento mensual estimado frente a 2026'
-          : 'Efecto anual estimado: ' + fmtSigned(diffAnual) + ' / año';
+        diffMain.classList.toggle('is-positive', diffMes > 0);
 
-        net26El.textContent = fmtCop(r26.net);
-        net27El.textContent = fmtCop(r27.net);
+        var reasonTxt = explainReason(auxDif, saludDif, fspDif, retDif, isInd, r26, r27);
+        if (diffMes === 0) {
+          diffYear.textContent = 'Sin variación mensual estimada frente a 2026';
+        } else {
+          diffYear.textContent = 'Efecto anual: ' + fmtSigned(diffAnual) + '/año' + (reasonTxt ? ' (' + reasonTxt + ')' : '');
+        }
+
+        net26El.textContent = fmtCop(net26Disp);
+        net27El.textContent = fmtCop(net27Disp);
+
+        auxDifEl.textContent = fmtSigned(auxDif) + '/mes';
+        if (isInd) {
+          auxTagEl.textContent = 'No aplica';
+        } else if (!state.includeAux) {
+          auxTagEl.textContent = 'Sin auxilio';
+        } else if (r27.aux > 0) {
+          auxTagEl.textContent = fmtCop(r27.aux);
+        } else {
+          auxTagEl.textContent = '> 2 SMMLV';
+        }
+
         saludDifEl.textContent = fmtSigned(saludDif) + '/mes';
         saludRateEl.textContent = r27.saludR.toLocaleString('es-CO', { maximumFractionDigits: 1 }) + '% IBC';
         retDifEl.textContent = fmtSigned(retDif) + '/mes';
 
-        rentaStatusEl.textContent = decl2027 ? 'Declara 2027' : 'Bajo 1.040 UVT';
-        rentaStatusEl.className = 'lth-tag' + (decl2027 ? ' is-warn' : '');
+        var uvtFmt = r27.uvtBase.toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (Math.round(r27.ret) === 0) {
+          rentaStatusEl.textContent = uvtFmt + ' UVT (< ' + pisoUvt + ')';
+          rentaStatusEl.className = 'lth-tag';
+        } else {
+          rentaStatusEl.textContent = uvtFmt + ' UVT (Art. 383)';
+          rentaStatusEl.className = 'lth-tag is-warn';
+        }
 
-        ibcInfo.textContent = 'IBC: ' + fmtCop(r27.ibc);
+        ibcInfo.textContent = r27.aux > 0
+          ? ('IBC: ' + fmtCop(r27.ibc) + ' (+Aux.)')
+          : ('IBC: ' + fmtCop(r27.ibc));
         scSalud.textContent = fmtCop(r27.salud);
         scSaludSub.textContent = r27.saludR.toLocaleString('es-CO', { maximumFractionDigits: 1 }) + '% IBC';
         scPenLbl.textContent = isInd ? 'Pensión + ARL' : 'Pensión + FSP';
         scPen.textContent = fmtCop(r27.otherSs);
         scPenSub.textContent = r27.otherSsPct.toLocaleString('es-CO', { maximumFractionDigits: 1 }) + '% IBC';
         scRet.textContent = fmtCop(r27.ret);
+        if (scRetSub) scRetSub.textContent = uvtFmt + ' UVT';
         scRenta.textContent = decl2027 ? 'Declara' : 'No por ing.';
 
-        var modeTxt = isInd ? 'Independiente / Contratista' : 'Asalariado';
-        lastSummary = 'Simulador Ley 2646 de 2026 (' + modeTxt + ') | Ingreso: ' + fmtCop(gross) + ' | Neto 2026: ' + fmtCop(r26.net) + ' | Neto 2027: ' + fmtCop(r27.net) + ' | Impacto mensual: ' + fmtSigned(diffMes) + ' (Salud ' + r27.saludR.toLocaleString('es-CO') + '% y Retefuente ' + fmtCop(r27.ret) + ')';
+        var modeTxt = isInd ? 'Independiente' : ('Asalariado' + (state.ffmm ? ' FF.MM.' : ''));
+        lastSummary = 'Simulador Ley 2646 de 2026 (' + modeTxt + ') | Ingreso base: ' + fmtCop(gross) + (r27.aux > 0 ? ' + Aux. 2027 ' + fmtCop(r27.aux) : '') + ' | Neto 2026: ' + fmtCop(net26Disp) + ' | Neto 2027: ' + fmtCop(net27Disp) + ' | Impacto mensual: ' + fmtSigned(diffMes);
       }
 
       inp.addEventListener('input', function () {
@@ -1622,6 +1799,26 @@
         inp.focus();
       });
 
+      if (optAuxBtn) {
+        optAuxBtn.addEventListener('click', function () {
+          if (state.mode === 'independiente') return;
+          state.includeAux = !state.includeAux;
+          optAuxBtn.classList.toggle('is-on', state.includeAux);
+          optAuxBtn.setAttribute('aria-pressed', state.includeAux ? 'true' : 'false');
+          update();
+        });
+      }
+
+      if (optFfmmBtn) {
+        optFfmmBtn.addEventListener('click', function () {
+          if (state.mode === 'independiente') return;
+          state.ffmm = !state.ffmm;
+          optFfmmBtn.classList.toggle('is-on', state.ffmm);
+          optFfmmBtn.setAttribute('aria-pressed', state.ffmm ? 'true' : 'false');
+          update();
+        });
+      }
+
       document.querySelectorAll('[data-mode]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           state.mode = btn.getAttribute('data-mode');
@@ -1632,10 +1829,10 @@
           });
           if (state.mode === 'independiente') {
             salLabel.textContent = 'Honorarios mensuales brutos (COP)';
-            modeCap.textContent = 'Calcula con IBC del 40% (mín. 1 SMMLV), ARL Riesgo I (0,522%) y Art. 383 sin costos. Desde abril 2027 el pagador retiene PILA.';
+            modeCap.textContent = 'Compara 2026 vs. 2027 con IBC del 40% (mín. 1 SMMLV de cada año), ARL Riesgo I (0,522%) y Art. 383 sin costos. Desde abril 2027 el pagador retiene PILA.';
           } else {
             salLabel.textContent = 'Salario mensual bruto (COP)';
-            modeCap.textContent = 'Compara tu nómina con Ley 2277 (2026) frente a Ley 2646 (2027) usando la misma base UVT 2027 ($55.673) y SMMLV 2027 ($1.927.746).';
+            modeCap.textContent = 'Compara 2026 (UVT $52.374, SMMLV $1.750.905, Aux. $249.095) vs. 2027 (UVT $55.673, SMMLV $1.927.746, Aux. $294.254) manteniendo tu mismo sueldo.';
           }
           update();
         });
