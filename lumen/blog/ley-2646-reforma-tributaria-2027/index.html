@@ -885,7 +885,7 @@
           </div>
 
           <p class="lth-amount" id="ref-diff-main">$ 0</p>
-          <p class="lth-sub" id="ref-diff-year">Escribe tu ingreso o toca 1u{00A0}SMMLV ($u{00A0}1.927.746)</p>
+          <p class="lth-sub" id="ref-diff-year">Escribe tu ingreso o toca 1&#160;SMMLV ($&#160;1.927.746)</p>
 
           <div class="lth-metrics">
             <div class="lth-metric">
@@ -1435,13 +1435,13 @@
 
       function fmtCop(num) {
         var sign = num < 0 ? '-' : '';
-        return sign + '$u{00A0}' + Math.abs(Math.round(num)).toLocaleString('es-CO');
+        return sign + '$\u00A0' + Math.abs(Math.round(num)).toLocaleString('es-CO');
       }
 
       function fmtSigned(num) {
-        if (Math.round(num) === 0) return '$u{00A0}0';
+        if (Math.round(num) === 0) return '$\u00A00';
         var sign = num > 0 ? '+' : '-';
-        return sign + '$u{00A0}' + Math.abs(Math.round(num)).toLocaleString('es-CO');
+        return sign + '$\u00A0' + Math.abs(Math.round(num)).toLocaleString('es-CO');
       }
 
       function ret2026(base) {
@@ -1545,7 +1545,7 @@
         if (gross <= 0) {
           diffMain.textContent = '$ 0';
           diffMain.classList.remove('is-impact');
-          diffYear.textContent = 'Escribe tu ingreso o toca 1u{00A0}SMMLV ($u{00A0}1.927.746)';
+          diffYear.textContent = 'Escribe tu ingreso o toca 1\u00A0SMMLV ($\u00A01.927.746)';
           net26El.textContent = '$ 0';
           net27El.textContent = '$ 0';
           saludDifEl.textContent = '$ 0/mes';
