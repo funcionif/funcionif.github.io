@@ -10,6 +10,23 @@
     function gtag() { window.dataLayer.push(arguments); }
     window.gtag = gtag;
 
+    function getAssetEnv() {
+        var p = (window.location && window.location.pathname) ? window.location.pathname : '';
+        return p.indexOf('/blog/') !== -1 ? 'blog_web' : 'landing_web';
+    }
+
+    function getArticleSlug() {
+        var el = document.getElementById('lumen-blog-feedback');
+        if (el && el.getAttribute('data-article')) {
+            return el.getAttribute('data-article');
+        }
+        var p = (window.location && window.location.pathname) ? window.location.pathname : '';
+        var parts = p.split('/').filter(Boolean);
+        var bIdx = parts.indexOf('blog');
+        if (bIdx !== -1 && parts[bIdx + 1]) return parts[bIdx + 1];
+        return bIdx !== -1 ? 'blog_home' : 'landing';
+    }
+
     function readConsent() {
         try {
             return localStorage.getItem(CONSENT_KEY);
@@ -61,6 +78,21 @@
         });
     }
 
+    function sendSafeEvent(eventName, params) {
+        if (consentState !== 'granted') return;
+        var payload = { asset_env: getAssetEnv() };
+        if (params && typeof params === 'object') {
+            Object.keys(params).forEach(function (k) {
+                payload[k] = params[k];
+            });
+        }
+        gtag('event', eventName, payload);
+    }
+
+    window.lumenTrackBlogEvent = function (eventName, params) {
+        sendSafeEvent(eventName, params);
+    };
+
     function applyConsent(choice) {
         consentState = choice;
         saveConsent(choice);
@@ -72,10 +104,7 @@
             } else {
                 loadGoogleAnalytics();
             }
-            gtag('event', 'lumen_cookie_consent', {
-                consent_action: 'accept',
-                asset_env: 'landing_web'
-            });
+            sendSafeEvent('lumen_cookie_consent', { consent_action: 'accept' });
         } else {
             window['ga-disable-' + GA_ID] = true;
             if (gaLoaded) {
@@ -94,25 +123,56 @@
 
     document.addEventListener('click', function (e) {
         if (consentState !== 'granted') return;
+        var slug = getArticleSlug();
 
         var tracked = e.target.closest('[data-track]');
         if (tracked) {
-            gtag('event', 'lumen_web_cta', {
+            sendSafeEvent('lumen_web_cta', {
                 cta_id: tracked.getAttribute('data-track'),
-                asset_env: 'landing_web'
+                article_slug: slug
             });
             return;
+        }
+
+        if (getAssetEnv() === 'blog_web') {
+            var toolBtn = e.target.closest('[data-mode], [data-rate], [data-comp-rate], [data-uvt-year], [data-btype], [data-rule], #gmf-copy, #bud-copy, #gmf-clear');
+            if (toolBtn) {
+                var action = toolBtn.id ||
+                    (toolBtn.hasAttribute('data-mode') ? 'mode_' + toolBtn.getAttribute('data-mode') :
+                    toolBtn.hasAttribute('data-rate') ? 'rate_' + toolBtn.getAttribute('data-rate') :
+                    toolBtn.hasAttribute('data-comp-rate') ? 'comp_rate_' + toolBtn.getAttribute('data-comp-rate') :
+                    toolBtn.hasAttribute('data-uvt-year') ? 'uvt_' + toolBtn.getAttribute('data-uvt-year') :
+                    toolBtn.hasAttribute('data-btype') ? 'btype_' + toolBtn.getAttribute('data-btype') :
+                    toolBtn.hasAttribute('data-rule') ? 'rule_' + toolBtn.getAttribute('data-rule') : 'tool_click');
+                sendSafeEvent('lumen_blog_tool', {
+                    tool_action: action,
+                    article_slug: slug
+                });
+                return;
+            }
         }
 
         var link = e.target.closest('a[href]');
         if (!link) return;
         var href = link.getAttribute('href') || '';
         if (href.indexOf('play.google.com') !== -1) {
-            gtag('event', 'lumen_web_cta', { cta_id: 'outbound_play_store', asset_env: 'landing_web' });
+            sendSafeEvent('lumen_web_cta', { cta_id: 'outbound_play_store', article_slug: slug });
         } else if (href.indexOf('lumen-demo') !== -1) {
-            gtag('event', 'lumen_web_cta', { cta_id: 'outbound_probar_demo', asset_env: 'landing_web' });
+            sendSafeEvent('lumen_web_cta', { cta_id: 'outbound_probar_demo', article_slug: slug });
         }
     });
+
+    document.addEventListener('toggle', function (e) {
+        if (consentState !== 'granted') return;
+        var details = e.target;
+        if (!details || !details.classList || !details.classList.contains('faq-item') || !details.open) return;
+        var allFaqs = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+        var idx = allFaqs.indexOf(details) + 1;
+        sendSafeEvent('lumen_blog_faq', {
+            faq_index: 'faq_' + idx,
+            article_slug: getArticleSlug()
+        });
+    }, true);
 
     document.addEventListener('DOMContentLoaded', function () {
         var banner = document.getElementById('cookie-banner');
