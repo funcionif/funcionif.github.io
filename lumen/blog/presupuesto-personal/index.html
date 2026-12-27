@@ -93,7 +93,7 @@
   }
   </script>
   <script src="../../analytics-web.js" defer></script>
-  <script src="../lumen-blog.js?v=2" defer></script>
+  <script src="../lumen-blog.js?v=8" defer></script>
   <style>
     :root {
       --white: #FFFFFF;
@@ -677,6 +677,156 @@
       .seg-btn { font-size: 0.70rem; padding: 9px 3px; }
       .nav-cta { padding: 8px 13px; font-size: 0.74rem; }
     }
+    /* === LUMEN_BLOG_MOBILE_FIX_START === */
+    @media (max-width: 680px) {
+      .field-label-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .presets {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+      }
+      .presets:has(> :nth-child(4):last-child) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .preset-btn { text-align: center; padding: 7px 6px; font-size: 0.73rem; }
+      .lth-foot-row, .lbh-status-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 8px;
+      }
+      .table-wrap { border: 0; border-radius: 0; overflow: visible; background: transparent; }
+      table.resp-table { table-layout: auto; width: 100%; }
+      .resp-table colgroup { display: none; }
+      .resp-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+      .resp-table, .resp-table tbody, .resp-table tr { display: block; width: 100%; }
+      .resp-table tr, .resp-table tbody tr, .resp-table tbody tr:nth-child(even) {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 13px 15px;
+        margin-bottom: 10px;
+      }
+      .resp-table tr:last-child, .resp-table tbody tr:last-child { margin-bottom: 0; }
+      .resp-table td,
+      .resp-table td.is-num,
+      .resp-table td.is-center,
+      .resp-table td.cell-date,
+      .resp-table td.num {
+        display: grid;
+        grid-template-columns: minmax(88px, 35%) minmax(0, 1fr);
+        align-items: baseline;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+        text-align: left;
+        white-space: normal;
+      }
+      .resp-table td > .td-val {
+        min-width: 0;
+        text-align: left;
+        line-height: 1.42;
+        word-break: normal;
+        overflow-wrap: break-word;
+      }
+      .resp-table td.is-num > .td-val,
+      .resp-table td.is-center > .td-val,
+      .resp-table td.num > .td-val {
+        text-align: right;
+        font-weight: 700;
+      }
+      .resp-table td:first-child {
+        display: block;
+        text-align: left;
+        padding-top: 2px;
+        padding-bottom: 9px;
+        margin-bottom: 3px;
+        border-bottom: 1px solid var(--line-strong);
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .resp-table td:first-child > .td-val {
+        display: block;
+        text-align: left;
+      }
+      .resp-table td:first-child::before {
+        display: block;
+        margin-bottom: 2px;
+      }
+      .resp-table td:last-child { border-bottom: 0; padding-bottom: 2px; }
+      .resp-table td::before {
+        content: attr(data-label);
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-3);
+        text-align: left;
+      }
+    }
+    /* === LUMEN_BLOG_MOBILE_FIX_END === */
+    /* === LUMEN_TOC_CSS_START === */
+    article.prose h2[id] { scroll-margin-top: 84px; }
+    .lbtoc-card { margin: 0 0 34px 0; padding: 16px 18px 18px 18px; border-radius: 22px; background: var(--surface, #F6F8FB); border: 1px solid var(--line-strong, rgba(15, 23, 42, 0.12)); }
+    .lbtoc-card.is-collapsed { padding-bottom: 16px; }
+    .lbtoc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .lbtoc-title-group { display: inline-flex; align-items: center; gap: 9px; min-width: 0; flex-wrap: wrap; }
+    .lbtoc-mark { width: 28px; height: 28px; border-radius: 9px; background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.09); color: var(--sapphire, #0033AA); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .lbtoc-eyebrow { font-size: 0.73rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink, #0B0F19); }
+    .lbtoc-count { padding: 3px 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.08); font-size: 0.69rem; font-weight: 700; color: var(--ink-3, #64748B); font-variant-numeric: tabular-nums; }
+    .lbtoc-toggle { border: 1px solid rgba(15, 23, 42, 0.10); background: #FFFFFF; color: var(--ink-2, #475569); border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; flex-shrink: 0; transition: border-color .15s ease, color .15s ease; }
+    .lbtoc-toggle:hover { border-color: var(--ink, #0B0F19); color: var(--ink, #0B0F19); }
+    .lbtoc-toggle-ico { transition: transform .2s ease; }
+    .lbtoc-card.is-collapsed .lbtoc-toggle-ico { transform: rotate(-90deg); }
+    .lbtoc-body { margin-top: 14px; }
+    .lbtoc-card.is-collapsed .lbtoc-body { display: none; }
+    .lbtoc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .lbtoc-item { margin: 0; padding: 0; min-width: 0; }
+    .lbtoc-link { height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 11px 13px; border-radius: 14px; background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.08); text-decoration: none; transition: border-color .16s ease, transform .16s ease; }
+    .lbtoc-num { min-width: 30px; height: 25px; padding: 0 6px; border-radius: 8px; background: #F0FAF7; border: 1px solid rgba(0, 196, 159, 0.25); color: #047857; font-size: 0.71rem; font-weight: 800; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; transition: background-color .16s ease, border-color .16s ease, color .16s ease; }
+    .lbtoc-text { font-size: 0.83rem; font-weight: 700; color: var(--ink, #0B0F19); line-height: 1.34; min-width: 0; }
+    .lbtoc-arrow { color: #94A3B8; flex-shrink: 0; transition: transform .16s ease, color .16s ease; }
+    .lbtoc-link:hover { border-color: rgba(0, 51, 170, 0.30); transform: translateY(-1px); }
+    .lbtoc-link:hover .lbtoc-num { background: var(--sapphire, #0033AA); border-color: var(--sapphire, #0033AA); color: #FFFFFF; }
+    .lbtoc-link:hover .lbtoc-arrow { color: var(--sapphire, #0033AA); transform: translate(2px, 2px); }
+    @media (max-width: 720px) { .lbtoc-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+    @media (max-width: 600px) {
+      .lbtoc-card { padding: 14px; }
+      .lbtoc-count { display: none; }
+      .lbtoc-link { padding: 10px 12px; gap: 10px; }
+      .lbtoc-text { font-size: 0.82rem; }
+    }
+    /* === LUMEN_TOC_CSS_END === */
+    /* === LUMEN_META_CLEAN_START === */
+    .article-meta { gap: 6px 0; }
+    .article-meta > * { padding: 0; margin: 0; border-right: 0; }
+    .article-meta > *:not(:last-child) {
+      padding-right: 13px;
+      margin-right: 13px;
+      border-right: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    @media (max-width: 680px) {
+      .article-meta { gap: 5px 0; }
+      .article-meta > .article-meta-cat,
+      .article-meta > .article-meta-pill,
+      .article-meta > time:not(:last-child) {
+        width: 100%;
+        padding-right: 0;
+        margin-right: 0;
+        border-right: 0;
+      }
+      .article-meta > .article-meta-cat,
+      .article-meta > .article-meta-pill { margin-bottom: 1px; }
+    }
+    /* === LUMEN_META_CLEAN_END === */
+    /* === LUMEN_CAPTION_STABLE_START === */
+    .mode-caption { min-height: calc(1.42em * 2); }
+    @media (max-width: 680px) {
+      .mode-caption { min-height: calc(1.42em * 3); }
+    }
+    /* === LUMEN_CAPTION_STABLE_END === */
   </style>
 </head>
 <body>
@@ -723,9 +873,7 @@
       <div class="article-meta">
         <span class="article-meta-pill">Presupuesto y Ahorro</span>
         <time datetime="2026-12-26">Publicado el 26 de diciembre de 2026</time>
-        <span aria-hidden="true">·</span>
         <span>Por Función IF</span>
-        <span aria-hidden="true">·</span>
         <span>Lectura: 6 min</span>
       </div>
       <h1>Cómo hacer un presupuesto personal y familiar mensual (Calculadora y plantilla)</h1>
@@ -775,7 +923,7 @@
               <span><i class="lbh-dot" style="background:#00E5B8;"></i>Ahorro <strong id="leg-sav">20%</strong></span>
             </div>
             <div class="lbh-status-row">
-              <span id="bud-mode-tag">Presupuesto personal · Regla 50/30/20</span>
+              <span id="bud-mode-tag">Presupuesto personal (Regla 50/30/20)</span>
               <span class="lbh-badge" id="bud-health">Equilibrado</span>
             </div>
           </div>
@@ -859,7 +1007,28 @@
     </div>
 
     <article class="wrap prose">
-      <h2>¿Por qué falla la mayoría de presupuestos a mitad de mes?</h2>
+      <!-- === LUMEN_TOC_START === -->
+      <nav class="lbtoc-card" aria-label="Contenido de la guía">
+        <div class="lbtoc-bar">
+          <div class="lbtoc-title-group">
+            <span class="lbtoc-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/></svg></span>
+            <span class="lbtoc-eyebrow">Contenido de la guía</span>
+            <span class="lbtoc-count">5 secciones</span>
+          </div>
+          <button type="button" class="lbtoc-toggle" aria-expanded="true"><span class="lbtoc-toggle-txt">Ocultar</span><svg class="lbtoc-toggle-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        </div>
+        <div class="lbtoc-body">
+          <ol class="lbtoc-grid">
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#por-que-falla-la-mayoria-de-presupuestos-a-mitad-de-mes"><span class="lbtoc-num">01</span><span class="lbtoc-text">&#191;Por qu&#233; falla la mayor&#237;a de presupuestos a mitad de mes?</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#como-hacer-un-presupuesto-personal-paso-a-paso"><span class="lbtoc-num">02</span><span class="lbtoc-text">C&#243;mo hacer un presupuesto personal paso a paso</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#que-regla-elegir-segun-tu-realidad-en-colombia"><span class="lbtoc-num">03</span><span class="lbtoc-text">&#191;Qu&#233; regla elegir seg&#250;n tu realidad en Colombia?</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#como-adaptar-el-metodo-a-un-presupuesto-familiar-o-en-pareja"><span class="lbtoc-num">04</span><span class="lbtoc-text">C&#243;mo adaptar el m&#233;todo a un presupuesto familiar o en pareja</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#preguntas-frecuentes-sobre-presupuesto-personal-y-familiar"><span class="lbtoc-num">05</span><span class="lbtoc-text">Preguntas frecuentes sobre presupuesto personal y familiar</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+          </ol>
+        </div>
+      </nav>
+      <!-- === LUMEN_TOC_END === -->
+      <h2 id="por-que-falla-la-mayoria-de-presupuestos-a-mitad-de-mes">¿Por qué falla la mayoría de presupuestos a mitad de mes?</h2>
       <p>El error más común al armar un <strong>presupuesto mensual personal</strong> o un <strong>presupuesto familiar</strong> es mirar únicamente el saldo de la cuenta bancaria después de recibir la nómina. Ese saldo mezcla el dinero del arriendo, los servicios, las cuotas de tarjetas y el mercado de las próximas tres semanas, creando una falsa sensación de liquidez.</p>
       <p>Un presupuesto que funciona en la vida real no consiste en anotar centavos por obligación, sino en responder una sola pregunta antes de pagar: <strong>¿cuánto puedo gastar hoy con tranquilidad después de haber protegido mis pagos fijos y mi ahorro?</strong></p>
 
@@ -874,7 +1043,7 @@
         </div>
       </div>
 
-      <h2>Cómo hacer un presupuesto personal paso a paso</h2>
+      <h2 id="como-hacer-un-presupuesto-personal-paso-a-paso">Cómo hacer un presupuesto personal paso a paso</h2>
       <ol>
         <li><strong>Parte siempre de tu ingreso neto real:</strong> toma lo que efectivamente entra a tu cuenta después de descuentos de salud, pensión, fondo de solidaridad o retención en la fuente. Si tienes ingresos variables, calcula el promedio de tus últimos 3 a 6 meses o usa tu mes más conservador como piso.</li>
         <li><strong>Separa tus compromisos fijos e innegociables:</strong> suma vivienda (arriendo o cuota hipotecaria), administración, servicios públicos, internet/celular, transporte obligatorio, salud, educación y las cuotas mínimas o pactadas de tus créditos.</li>
@@ -882,7 +1051,7 @@
         <li><strong>Convierte el resto en tu margen diario o semanal:</strong> el dinero que queda libre es tu presupuesto para mercado variable, salidas, domicilios, cafés y antojos. Verlo como un tope diario o semanal es mucho más fácil de controlar que recordar veinte categorías distintas.</li>
       </ol>
 
-      <h2>¿Qué regla elegir según tu realidad en Colombia?</h2>
+      <h2 id="que-regla-elegir-segun-tu-realidad-en-colombia">¿Qué regla elegir según tu realidad en Colombia?</h2>
       <p>No todos los hogares tienen la misma estructura de costos. Esta tabla ilustrativa muestra puntos de partida en pesos colombianos aplicando la regla clásica <strong>50/30/20</strong> sobre distintos niveles de ingreso neto:</p>
 
       <div class="table-wrap">
@@ -898,32 +1067,32 @@
           </thead>
           <tbody>
             <tr>
-              <td class="num" data-label="Ingreso neto">$ 2.000.000</td>
-              <td class="num" data-label="Fijos (50%)">$ 1.000.000</td>
-              <td class="num" data-label="Variables (30%)">$ 600.000</td>
-              <td class="num" data-label="Ahorro (20%)">$ 400.000</td>
-              <td class="num" data-label="Margen diario">$ 20.000</td>
+              <td class="num" data-label="Ingreso neto"><span class="td-val">$ 2.000.000</span></td>
+              <td class="num" data-label="Fijos (50%)"><span class="td-val">$ 1.000.000</span></td>
+              <td class="num" data-label="Variables (30%)"><span class="td-val">$ 600.000</span></td>
+              <td class="num" data-label="Ahorro (20%)"><span class="td-val">$ 400.000</span></td>
+              <td class="num" data-label="Margen diario"><span class="td-val">$ 20.000</span></td>
             </tr>
             <tr>
-              <td class="num" data-label="Ingreso neto">$ 3.500.000</td>
-              <td class="num" data-label="Fijos (50%)">$ 1.750.000</td>
-              <td class="num" data-label="Variables (30%)">$ 1.050.000</td>
-              <td class="num" data-label="Ahorro (20%)">$ 700.000</td>
-              <td class="num" data-label="Margen diario">$ 35.000</td>
+              <td class="num" data-label="Ingreso neto"><span class="td-val">$ 3.500.000</span></td>
+              <td class="num" data-label="Fijos (50%)"><span class="td-val">$ 1.750.000</span></td>
+              <td class="num" data-label="Variables (30%)"><span class="td-val">$ 1.050.000</span></td>
+              <td class="num" data-label="Ahorro (20%)"><span class="td-val">$ 700.000</span></td>
+              <td class="num" data-label="Margen diario"><span class="td-val">$ 35.000</span></td>
             </tr>
             <tr>
-              <td class="num" data-label="Ingreso neto">$ 5.000.000</td>
-              <td class="num" data-label="Fijos (50%)">$ 2.500.000</td>
-              <td class="num" data-label="Variables (30%)">$ 1.500.000</td>
-              <td class="num" data-label="Ahorro (20%)">$ 1.000.000</td>
-              <td class="num" data-label="Margen diario">$ 50.000</td>
+              <td class="num" data-label="Ingreso neto"><span class="td-val">$ 5.000.000</span></td>
+              <td class="num" data-label="Fijos (50%)"><span class="td-val">$ 2.500.000</span></td>
+              <td class="num" data-label="Variables (30%)"><span class="td-val">$ 1.500.000</span></td>
+              <td class="num" data-label="Ahorro (20%)"><span class="td-val">$ 1.000.000</span></td>
+              <td class="num" data-label="Margen diario"><span class="td-val">$ 50.000</span></td>
             </tr>
             <tr>
-              <td class="num" data-label="Ingreso neto">$ 8.000.000</td>
-              <td class="num" data-label="Fijos (50%)">$ 4.000.000</td>
-              <td class="num" data-label="Variables (30%)">$ 2.400.000</td>
-              <td class="num" data-label="Ahorro (20%)">$ 1.600.000</td>
-              <td class="num" data-label="Margen diario">$ 80.000</td>
+              <td class="num" data-label="Ingreso neto"><span class="td-val">$ 8.000.000</span></td>
+              <td class="num" data-label="Fijos (50%)"><span class="td-val">$ 4.000.000</span></td>
+              <td class="num" data-label="Variables (30%)"><span class="td-val">$ 2.400.000</span></td>
+              <td class="num" data-label="Ahorro (20%)"><span class="td-val">$ 1.600.000</span></td>
+              <td class="num" data-label="Margen diario"><span class="td-val">$ 80.000</span></td>
             </tr>
           </tbody>
         </table>
@@ -931,7 +1100,7 @@
 
       <p>Si al sumar tu arriendo, mercado básico, transporte y cuotas de crédito superas el 50%, no abandones el plan: cambia en el simulador superior a <strong>Piso 60/25/15</strong> o <strong>Ajustado 70/20/10</strong> mientras reduces deudas o renegocias gastos fijos.</p>
 
-      <h2>Cómo adaptar el método a un presupuesto familiar o en pareja</h2>
+      <h2 id="como-adaptar-el-metodo-a-un-presupuesto-familiar-o-en-pareja">Cómo adaptar el método a un presupuesto familiar o en pareja</h2>
       <p>Cuando dos o más personas comparten techo, mezclar todas las cuentas sin reglas claras suele generar fricción. Estos tres esquemas ayudan a ordenar el control de ingresos y gastos del hogar combinando compromisos comunes con autonomía individual:</p>
 
       <div class="table-wrap">
@@ -945,19 +1114,19 @@
           </thead>
           <tbody>
             <tr>
-              <td data-label="Esquema"><strong>Aporte proporcional al ingreso</strong></td>
-              <td data-label="Cuándo conviene">Cuando uno gana más que el otro (ej. $4.000.000 y $2.500.000).</td>
-              <td data-label="Ejemplo práctico">Si los fijos del hogar son $3.900.000 (60%), quien gana el 61,5% aporta $2.400.000 y quien gana el 38,5% aporta $1.500.000.</td>
+              <td data-label="Esquema"><span class="td-val"><strong>Aporte proporcional al ingreso</strong></span></td>
+              <td data-label="Cuándo conviene"><span class="td-val">Cuando uno gana más que el otro (ej. $4.000.000 y $2.500.000).</span></td>
+              <td data-label="Ejemplo práctico"><span class="td-val">Si los fijos del hogar son $3.900.000 (60%), quien gana el 61,5% aporta $2.400.000 y quien gana el 38,5% aporta $1.500.000.</span></td>
             </tr>
             <tr>
-              <td data-label="Esquema"><strong>Mitad y mitad (50 / 50)</strong></td>
-              <td data-label="Cuándo conviene">Cuando ambos tienen ingresos netos similares.</td>
-              <td data-label="Ejemplo práctico">Cada persona cubre $1.950.000 de los gastos fijos del hogar y conserva su propio margen personal y ahorro.</td>
+              <td data-label="Esquema"><span class="td-val"><strong>Mitad y mitad (50 / 50)</strong></span></td>
+              <td data-label="Cuándo conviene"><span class="td-val">Cuando ambos tienen ingresos netos similares.</span></td>
+              <td data-label="Ejemplo práctico"><span class="td-val">Cada persona cubre $1.950.000 de los gastos fijos del hogar y conserva su propio margen personal y ahorro.</span></td>
             </tr>
             <tr>
-              <td data-label="Esquema"><strong>Fondo único familiar</strong></td>
-              <td data-label="Cuándo conviene">Familias con hijos o metas patrimoniales unificadas.</td>
-              <td data-label="Ejemplo práctico">Se suman los $6.500.000, se cubren fijos ($3.900.000) y ahorro familiar ($975.000), y se asigna un bolsillo libre igual a cada adulto.</td>
+              <td data-label="Esquema"><span class="td-val"><strong>Fondo único familiar</strong></span></td>
+              <td data-label="Cuándo conviene"><span class="td-val">Familias con hijos o metas patrimoniales unificadas.</span></td>
+              <td data-label="Ejemplo práctico"><span class="td-val">Se suman los $6.500.000, se cubren fijos ($3.900.000) y ahorro familiar ($975.000), y se asigna un bolsillo libre igual a cada adulto.</span></td>
             </tr>
           </tbody>
         </table>
@@ -967,7 +1136,7 @@
         <strong>Tip para quincenas y pagos a fin de mes:</strong> si recibes tu sueldo el día 28, 29 o 30 pero ese dinero debe cubrir el arriendo y los gastos del mes que está por empezar, trátalo como ingreso del próximo ciclo desde el primer día. Así evitas gastarlo dos veces.
       </div>
 
-      <h2>Preguntas frecuentes sobre presupuesto personal y familiar</h2>
+      <h2 id="preguntas-frecuentes-sobre-presupuesto-personal-y-familiar">Preguntas frecuentes sobre presupuesto personal y familiar</h2>
       <div class="faq-list">
         <details class="faq-item">
           <summary>
@@ -1173,7 +1342,7 @@
 
         var typeTxt = state.btype === 'familiar' ? 'Presupuesto familiar' : 'Presupuesto personal';
         var ruleTxt = state.custom ? 'A tu medida' : (RULES[state.rule] ? RULES[state.rule].label : 'Personalizado');
-        modeTag.textContent = typeTxt + ' · ' + ruleTxt;
+        modeTag.textContent = typeTxt + ' (' + ruleTxt + ')';
 
         if (inc <= 0) {
           healthEl.textContent = 'Ingresa tu monto';

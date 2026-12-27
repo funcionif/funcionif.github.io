@@ -91,7 +91,7 @@
   }
   </script>
   <script src="../../analytics-web.js" defer></script>
-  <script src="../lumen-blog.js?v=2" defer></script>
+  <script src="../lumen-blog.js?v=8" defer></script>
   <style>
     :root {
       --white: #FFFFFF;
@@ -626,6 +626,156 @@
       .seg-btn { font-size: 0.70rem; padding: 9px 2px; }
       .nav-cta { padding: 8px 13px; font-size: 0.74rem; }
     }
+    /* === LUMEN_BLOG_MOBILE_FIX_START === */
+    @media (max-width: 680px) {
+      .field-label-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .presets {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+      }
+      .presets:has(> :nth-child(4):last-child) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .preset-btn { text-align: center; padding: 7px 6px; font-size: 0.73rem; }
+      .lth-foot-row, .lbh-status-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 8px;
+      }
+      .table-wrap { border: 0; border-radius: 0; overflow: visible; background: transparent; }
+      table.resp-table { table-layout: auto; width: 100%; }
+      .resp-table colgroup { display: none; }
+      .resp-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+      .resp-table, .resp-table tbody, .resp-table tr { display: block; width: 100%; }
+      .resp-table tr, .resp-table tbody tr, .resp-table tbody tr:nth-child(even) {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 13px 15px;
+        margin-bottom: 10px;
+      }
+      .resp-table tr:last-child, .resp-table tbody tr:last-child { margin-bottom: 0; }
+      .resp-table td,
+      .resp-table td.is-num,
+      .resp-table td.is-center,
+      .resp-table td.cell-date,
+      .resp-table td.num {
+        display: grid;
+        grid-template-columns: minmax(88px, 35%) minmax(0, 1fr);
+        align-items: baseline;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+        text-align: left;
+        white-space: normal;
+      }
+      .resp-table td > .td-val {
+        min-width: 0;
+        text-align: left;
+        line-height: 1.42;
+        word-break: normal;
+        overflow-wrap: break-word;
+      }
+      .resp-table td.is-num > .td-val,
+      .resp-table td.is-center > .td-val,
+      .resp-table td.num > .td-val {
+        text-align: right;
+        font-weight: 700;
+      }
+      .resp-table td:first-child {
+        display: block;
+        text-align: left;
+        padding-top: 2px;
+        padding-bottom: 9px;
+        margin-bottom: 3px;
+        border-bottom: 1px solid var(--line-strong);
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .resp-table td:first-child > .td-val {
+        display: block;
+        text-align: left;
+      }
+      .resp-table td:first-child::before {
+        display: block;
+        margin-bottom: 2px;
+      }
+      .resp-table td:last-child { border-bottom: 0; padding-bottom: 2px; }
+      .resp-table td::before {
+        content: attr(data-label);
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-3);
+        text-align: left;
+      }
+    }
+    /* === LUMEN_BLOG_MOBILE_FIX_END === */
+    /* === LUMEN_TOC_CSS_START === */
+    article.prose h2[id] { scroll-margin-top: 84px; }
+    .lbtoc-card { margin: 0 0 34px 0; padding: 16px 18px 18px 18px; border-radius: 22px; background: var(--surface, #F6F8FB); border: 1px solid var(--line-strong, rgba(15, 23, 42, 0.12)); }
+    .lbtoc-card.is-collapsed { padding-bottom: 16px; }
+    .lbtoc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .lbtoc-title-group { display: inline-flex; align-items: center; gap: 9px; min-width: 0; flex-wrap: wrap; }
+    .lbtoc-mark { width: 28px; height: 28px; border-radius: 9px; background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.09); color: var(--sapphire, #0033AA); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .lbtoc-eyebrow { font-size: 0.73rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink, #0B0F19); }
+    .lbtoc-count { padding: 3px 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.08); font-size: 0.69rem; font-weight: 700; color: var(--ink-3, #64748B); font-variant-numeric: tabular-nums; }
+    .lbtoc-toggle { border: 1px solid rgba(15, 23, 42, 0.10); background: #FFFFFF; color: var(--ink-2, #475569); border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; flex-shrink: 0; transition: border-color .15s ease, color .15s ease; }
+    .lbtoc-toggle:hover { border-color: var(--ink, #0B0F19); color: var(--ink, #0B0F19); }
+    .lbtoc-toggle-ico { transition: transform .2s ease; }
+    .lbtoc-card.is-collapsed .lbtoc-toggle-ico { transform: rotate(-90deg); }
+    .lbtoc-body { margin-top: 14px; }
+    .lbtoc-card.is-collapsed .lbtoc-body { display: none; }
+    .lbtoc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .lbtoc-item { margin: 0; padding: 0; min-width: 0; }
+    .lbtoc-link { height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 11px 13px; border-radius: 14px; background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.08); text-decoration: none; transition: border-color .16s ease, transform .16s ease; }
+    .lbtoc-num { min-width: 30px; height: 25px; padding: 0 6px; border-radius: 8px; background: #F0FAF7; border: 1px solid rgba(0, 196, 159, 0.25); color: #047857; font-size: 0.71rem; font-weight: 800; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; transition: background-color .16s ease, border-color .16s ease, color .16s ease; }
+    .lbtoc-text { font-size: 0.83rem; font-weight: 700; color: var(--ink, #0B0F19); line-height: 1.34; min-width: 0; }
+    .lbtoc-arrow { color: #94A3B8; flex-shrink: 0; transition: transform .16s ease, color .16s ease; }
+    .lbtoc-link:hover { border-color: rgba(0, 51, 170, 0.30); transform: translateY(-1px); }
+    .lbtoc-link:hover .lbtoc-num { background: var(--sapphire, #0033AA); border-color: var(--sapphire, #0033AA); color: #FFFFFF; }
+    .lbtoc-link:hover .lbtoc-arrow { color: var(--sapphire, #0033AA); transform: translate(2px, 2px); }
+    @media (max-width: 720px) { .lbtoc-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+    @media (max-width: 600px) {
+      .lbtoc-card { padding: 14px; }
+      .lbtoc-count { display: none; }
+      .lbtoc-link { padding: 10px 12px; gap: 10px; }
+      .lbtoc-text { font-size: 0.82rem; }
+    }
+    /* === LUMEN_TOC_CSS_END === */
+    /* === LUMEN_META_CLEAN_START === */
+    .article-meta { gap: 6px 0; }
+    .article-meta > * { padding: 0; margin: 0; border-right: 0; }
+    .article-meta > *:not(:last-child) {
+      padding-right: 13px;
+      margin-right: 13px;
+      border-right: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    @media (max-width: 680px) {
+      .article-meta { gap: 5px 0; }
+      .article-meta > .article-meta-cat,
+      .article-meta > .article-meta-pill,
+      .article-meta > time:not(:last-child) {
+        width: 100%;
+        padding-right: 0;
+        margin-right: 0;
+        border-right: 0;
+      }
+      .article-meta > .article-meta-cat,
+      .article-meta > .article-meta-pill { margin-bottom: 1px; }
+    }
+    /* === LUMEN_META_CLEAN_END === */
+    /* === LUMEN_CAPTION_STABLE_START === */
+    .mode-caption { min-height: calc(1.42em * 2); }
+    @media (max-width: 680px) {
+      .mode-caption { min-height: calc(1.42em * 3); }
+    }
+    /* === LUMEN_CAPTION_STABLE_END === */
   </style>
 </head>
 <body>
@@ -672,9 +822,7 @@
       <div class="article-meta">
         <span class="article-meta-pill">Impuestos y banca en Colombia</span>
         <time datetime="2026-12-26">Publicado el 26 de diciembre de 2026</time>
-        <span aria-hidden="true">·</span>
         <span>Por Función IF</span>
-        <span aria-hidden="true">·</span>
         <span>Lectura: 5 min</span>
       </div>
       <h1>Calculadora de 4&#215;1000 en Colombia (2026 y 2027)</h1>
@@ -805,7 +953,27 @@
     </div>
 
     <article class="wrap prose">
-      <h2>¿Cómo calcular el 4&#215;1000 paso a paso?</h2>
+      <!-- === LUMEN_TOC_START === -->
+      <nav class="lbtoc-card" aria-label="Contenido de la guía">
+        <div class="lbtoc-bar">
+          <div class="lbtoc-title-group">
+            <span class="lbtoc-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/></svg></span>
+            <span class="lbtoc-eyebrow">Contenido de la guía</span>
+            <span class="lbtoc-count">4 secciones</span>
+          </div>
+          <button type="button" class="lbtoc-toggle" aria-expanded="true"><span class="lbtoc-toggle-txt">Ocultar</span><svg class="lbtoc-toggle-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        </div>
+        <div class="lbtoc-body">
+          <ol class="lbtoc-grid">
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#como-calcular-el-4-1000-paso-a-paso"><span class="lbtoc-num">01</span><span class="lbtoc-text">&#191;C&#243;mo calcular el 4&#215;1000 paso a paso?</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#tabla-rapida-de-referencia-del-4-1000"><span class="lbtoc-num">02</span><span class="lbtoc-text">Tabla r&#225;pida de referencia del 4&#215;1000</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#topes-exentos-del-4-1000-en-colombia-2026-y-2027"><span class="lbtoc-num">03</span><span class="lbtoc-text">Topes exentos del 4&#215;1000 en Colombia (2026 y 2027)</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#preguntas-frecuentes-sobre-el-4-1000"><span class="lbtoc-num">04</span><span class="lbtoc-text">Preguntas frecuentes sobre el 4&#215;1000</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+          </ol>
+        </div>
+      </nav>
+      <!-- === LUMEN_TOC_END === -->
+      <h2 id="como-calcular-el-4-1000-paso-a-paso">¿Cómo calcular el 4&#215;1000 paso a paso?</h2>
       <p>El <strong>4&#215;1000</strong>, conocido oficialmente como <strong>Gravamen a los Movimientos Financieros (GMF)</strong>, equivale a pagar <strong>$4 pesos por cada $1.000</strong> que retiras, pagas o transfieres desde una cuenta bancaria gravada en Colombia (es decir, el <strong>0,4%</strong> de la operación).</p>
 
       <div class="formula-box">
@@ -825,7 +993,7 @@
         <li><strong>Si solo tienes $1.000.000 en la cuenta gravada y quieres vaciarla (giro inverso):</strong> divides 1.000.000 &#247; 1,004 = <strong>$996.016</strong>. Transfieres $996.016, el banco cobra $3.984 de GMF y el débito total cierra exacto en $1.000.000.</li>
       </ul>
 
-      <h2>Tabla rápida de referencia del 4&#215;1000</h2>
+      <h2 id="tabla-rapida-de-referencia-del-4-1000">Tabla rápida de referencia del 4&#215;1000</h2>
       <div class="table-wrap">
         <table class="resp-table">
           <thead>
@@ -838,46 +1006,46 @@
           </thead>
           <tbody>
             <tr>
-              <td class="num" data-label="Monto base">$ 100.000</td>
-              <td class="num" data-label="Impuesto 4×1000">$ 400</td>
-              <td class="num" data-label="Total debitado">$ 100.400</td>
-              <td class="num" data-label="Máx. giro inverso">$ 99.602</td>
+              <td class="num" data-label="Monto base"><span class="td-val">$ 100.000</span></td>
+              <td class="num" data-label="Impuesto 4×1000"><span class="td-val">$ 400</span></td>
+              <td class="num" data-label="Total debitado"><span class="td-val">$ 100.400</span></td>
+              <td class="num" data-label="Máx. giro inverso"><span class="td-val">$ 99.602</span></td>
             </tr>
             <tr>
-              <td class="num" data-label="Monto base">$ 500.000</td>
-              <td class="num" data-label="Impuesto 4×1000">$ 2.000</td>
-              <td class="num" data-label="Total debitado">$ 502.000</td>
-              <td class="num" data-label="Máx. giro inverso">$ 498.008</td>
+              <td class="num" data-label="Monto base"><span class="td-val">$ 500.000</span></td>
+              <td class="num" data-label="Impuesto 4×1000"><span class="td-val">$ 2.000</span></td>
+              <td class="num" data-label="Total debitado"><span class="td-val">$ 502.000</span></td>
+              <td class="num" data-label="Máx. giro inverso"><span class="td-val">$ 498.008</span></td>
             </tr>
             <tr>
-              <td class="num" data-label="Monto base">$ 1.000.000</td>
-              <td class="num" data-label="Impuesto 4×1000">$ 4.000</td>
-              <td class="num" data-label="Total debitado">$ 1.004.000</td>
-              <td class="num" data-label="Máx. giro inverso">$ 996.016</td>
+              <td class="num" data-label="Monto base"><span class="td-val">$ 1.000.000</span></td>
+              <td class="num" data-label="Impuesto 4×1000"><span class="td-val">$ 4.000</span></td>
+              <td class="num" data-label="Total debitado"><span class="td-val">$ 1.004.000</span></td>
+              <td class="num" data-label="Máx. giro inverso"><span class="td-val">$ 996.016</span></td>
             </tr>
             <tr>
-              <td class="num" data-label="Monto base">$ 3.000.000</td>
-              <td class="num" data-label="Impuesto 4×1000">$ 12.000</td>
-              <td class="num" data-label="Total debitado">$ 3.012.000</td>
-              <td class="num" data-label="Máx. giro inverso">$ 2.988.048</td>
+              <td class="num" data-label="Monto base"><span class="td-val">$ 3.000.000</span></td>
+              <td class="num" data-label="Impuesto 4×1000"><span class="td-val">$ 12.000</span></td>
+              <td class="num" data-label="Total debitado"><span class="td-val">$ 3.012.000</span></td>
+              <td class="num" data-label="Máx. giro inverso"><span class="td-val">$ 2.988.048</span></td>
             </tr>
             <tr>
-              <td class="num" data-label="Monto base">$ 5.000.000</td>
-              <td class="num" data-label="Impuesto 4×1000">$ 20.000</td>
-              <td class="num" data-label="Total debitado">$ 5.020.000</td>
-              <td class="num" data-label="Máx. giro inverso">$ 4.980.080</td>
+              <td class="num" data-label="Monto base"><span class="td-val">$ 5.000.000</span></td>
+              <td class="num" data-label="Impuesto 4×1000"><span class="td-val">$ 20.000</span></td>
+              <td class="num" data-label="Total debitado"><span class="td-val">$ 5.020.000</span></td>
+              <td class="num" data-label="Máx. giro inverso"><span class="td-val">$ 4.980.080</span></td>
             </tr>
             <tr>
-              <td class="num" data-label="Monto base">$ 10.000.000</td>
-              <td class="num" data-label="Impuesto 4×1000">$ 40.000</td>
-              <td class="num" data-label="Total debitado">$ 10.040.000</td>
-              <td class="num" data-label="Máx. giro inverso">$ 9.960.159</td>
+              <td class="num" data-label="Monto base"><span class="td-val">$ 10.000.000</span></td>
+              <td class="num" data-label="Impuesto 4×1000"><span class="td-val">$ 40.000</span></td>
+              <td class="num" data-label="Total debitado"><span class="td-val">$ 10.040.000</span></td>
+              <td class="num" data-label="Máx. giro inverso"><span class="td-val">$ 9.960.159</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Topes exentos del 4&#215;1000 en Colombia (2026 y 2027)</h2>
+      <h2 id="topes-exentos-del-4-1000-en-colombia-2026-y-2027">Topes exentos del 4&#215;1000 en Colombia (2026 y 2027)</h2>
       <p>Según el artículo 879 del Estatuto Tributario, las personas naturales cuentan con exenciones mensuales medidas en <strong>UVT (Unidad de Valor Tributario)</strong>. Si superas el límite dentro del mismo mes calendario, el banco empieza a cobrar el 4&#215;1000 únicamente sobre el monto excedente.</p>
 
       <div class="table-wrap">
@@ -892,16 +1060,16 @@
           </thead>
           <tbody>
             <tr>
-              <td data-label="Producto">Cuenta de ahorros marcada exenta</td>
-              <td class="num" data-label="Tope mensual">350 UVT / mes</td>
-              <td class="num" data-label="2026 (UVT $52.374)">$ 18.330.900</td>
-              <td class="num" data-label="2027* (UVT $55.673)">$ 19.485.550</td>
+              <td data-label="Producto"><span class="td-val">Cuenta de ahorros marcada exenta</span></td>
+              <td class="num" data-label="Tope mensual"><span class="td-val">350 UVT / mes</span></td>
+              <td class="num" data-label="2026 (UVT $52.374)"><span class="td-val">$ 18.330.900</span></td>
+              <td class="num" data-label="2027* (UVT $55.673)"><span class="td-val">$ 19.485.550</span></td>
             </tr>
             <tr>
-              <td data-label="Producto">Depósito de bajo monto / billetera</td>
-              <td class="num" data-label="Tope mensual">65 UVT / mes</td>
-              <td class="num" data-label="2026 (UVT $52.374)">$ 3.404.310</td>
-              <td class="num" data-label="2027* (UVT $55.673)">$ 3.618.745</td>
+              <td data-label="Producto"><span class="td-val">Depósito de bajo monto / billetera</span></td>
+              <td class="num" data-label="Tope mensual"><span class="td-val">65 UVT / mes</span></td>
+              <td class="num" data-label="2026 (UVT $52.374)"><span class="td-val">$ 3.404.310</span></td>
+              <td class="num" data-label="2027* (UVT $55.673)"><span class="td-val">$ 3.618.745</span></td>
             </tr>
           </tbody>
         </table>
@@ -912,7 +1080,7 @@
         <strong>Consejo práctico para ahorrar dinero en 4&#215;1000:</strong> marca como exenta la cuenta de ahorros desde la cual pagas tus gastos fijos y transferencias más grandes del mes, y evita mover el mismo dinero entre cuentas propias de distintos bancos si alguna está gravada.
       </div>
 
-      <h2>Preguntas frecuentes sobre el 4&#215;1000</h2>
+      <h2 id="preguntas-frecuentes-sobre-el-4-1000">Preguntas frecuentes sobre el 4&#215;1000</h2>
       <div class="faq-list">
         <details class="faq-item">
           <summary>

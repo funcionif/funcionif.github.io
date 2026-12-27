@@ -98,7 +98,7 @@
   }
   </script>
   <script src="../../analytics-web.js" defer></script>
-  <script src="../lumen-blog.js?v=2" defer></script>
+  <script src="../lumen-blog.js?v=8" defer></script>
   <style>
     :root {
       --white: #FFFFFF;
@@ -209,7 +209,7 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .lth-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .lth-kicker { font-size: 0.71rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.84); }
+    .lth-kicker { font-size: 0.67rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.84); white-space: nowrap; }
     .lth-copy-btn {
       border: 1px solid rgba(255, 255, 255, 0.30);
       background: rgba(255, 255, 255, 0.12);
@@ -271,7 +271,7 @@
     .lth-m-copy strong { display: block; font-size: 0.88rem; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     .lth-foot { display: flex; flex-direction: column; gap: 6px; font-size: 0.74rem; color: rgba(255, 255, 255, 0.86); font-variant-numeric: tabular-nums; }
-    .lth-foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+    .lth-foot-row { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; }
     .lth-foot-row strong { color: #FFFFFF; white-space: nowrap; }
     .lth-tag { color: #00E5B8; font-weight: 800; white-space: nowrap; }
     .lth-tag.is-warn { color: #FCD34D; }
@@ -670,6 +670,156 @@
       .seg-btn { font-size: 0.70rem; padding: 9px 3px; }
       .nav-cta { padding: 8px 13px; font-size: 0.74rem; }
     }
+    /* === LUMEN_BLOG_MOBILE_FIX_START === */
+    @media (max-width: 680px) {
+      .field-label-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .presets {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+      }
+      .presets:has(> :nth-child(4):last-child) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .preset-btn { text-align: center; padding: 7px 6px; font-size: 0.73rem; }
+      .lbh-status-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 8px;
+      }
+      .table-wrap { border: 0; border-radius: 0; overflow: visible; background: transparent; }
+      table.resp-table { table-layout: auto; width: 100%; }
+      .resp-table colgroup { display: none; }
+      .resp-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+      .resp-table, .resp-table tbody, .resp-table tr { display: block; width: 100%; }
+      .resp-table tr, .resp-table tbody tr, .resp-table tbody tr:nth-child(even) {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 13px 15px;
+        margin-bottom: 10px;
+      }
+      .resp-table tr:last-child, .resp-table tbody tr:last-child { margin-bottom: 0; }
+      .resp-table td,
+      .resp-table td.is-num,
+      .resp-table td.is-center,
+      .resp-table td.cell-date,
+      .resp-table td.num {
+        display: grid;
+        grid-template-columns: minmax(88px, 35%) minmax(0, 1fr);
+        align-items: baseline;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+        text-align: left;
+        white-space: normal;
+      }
+      .resp-table td > .td-val {
+        min-width: 0;
+        text-align: left;
+        line-height: 1.42;
+        word-break: normal;
+        overflow-wrap: break-word;
+      }
+      .resp-table td.is-num > .td-val,
+      .resp-table td.is-center > .td-val,
+      .resp-table td.num > .td-val {
+        text-align: right;
+        font-weight: 700;
+      }
+      .resp-table td:first-child {
+        display: block;
+        text-align: left;
+        padding-top: 2px;
+        padding-bottom: 9px;
+        margin-bottom: 3px;
+        border-bottom: 1px solid var(--line-strong);
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .resp-table td:first-child > .td-val {
+        display: block;
+        text-align: left;
+      }
+      .resp-table td:first-child::before {
+        display: block;
+        margin-bottom: 2px;
+      }
+      .resp-table td:last-child { border-bottom: 0; padding-bottom: 2px; }
+      .resp-table td::before {
+        content: attr(data-label);
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-3);
+        text-align: left;
+      }
+    }
+    /* === LUMEN_BLOG_MOBILE_FIX_END === */
+    /* === LUMEN_TOC_CSS_START === */
+    article.prose h2[id] { scroll-margin-top: 84px; }
+    .lbtoc-card { margin: 0 0 34px 0; padding: 16px 18px 18px 18px; border-radius: 22px; background: var(--surface, #F6F8FB); border: 1px solid var(--line-strong, rgba(15, 23, 42, 0.12)); }
+    .lbtoc-card.is-collapsed { padding-bottom: 16px; }
+    .lbtoc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .lbtoc-title-group { display: inline-flex; align-items: center; gap: 9px; min-width: 0; flex-wrap: wrap; }
+    .lbtoc-mark { width: 28px; height: 28px; border-radius: 9px; background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.09); color: var(--sapphire, #0033AA); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .lbtoc-eyebrow { font-size: 0.73rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink, #0B0F19); }
+    .lbtoc-count { padding: 3px 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.08); font-size: 0.69rem; font-weight: 700; color: var(--ink-3, #64748B); font-variant-numeric: tabular-nums; }
+    .lbtoc-toggle { border: 1px solid rgba(15, 23, 42, 0.10); background: #FFFFFF; color: var(--ink-2, #475569); border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; flex-shrink: 0; transition: border-color .15s ease, color .15s ease; }
+    .lbtoc-toggle:hover { border-color: var(--ink, #0B0F19); color: var(--ink, #0B0F19); }
+    .lbtoc-toggle-ico { transition: transform .2s ease; }
+    .lbtoc-card.is-collapsed .lbtoc-toggle-ico { transform: rotate(-90deg); }
+    .lbtoc-body { margin-top: 14px; }
+    .lbtoc-card.is-collapsed .lbtoc-body { display: none; }
+    .lbtoc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .lbtoc-item { margin: 0; padding: 0; min-width: 0; }
+    .lbtoc-link { height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 11px 13px; border-radius: 14px; background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.08); text-decoration: none; transition: border-color .16s ease, transform .16s ease; }
+    .lbtoc-num { min-width: 30px; height: 25px; padding: 0 6px; border-radius: 8px; background: #F0FAF7; border: 1px solid rgba(0, 196, 159, 0.25); color: #047857; font-size: 0.71rem; font-weight: 800; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; transition: background-color .16s ease, border-color .16s ease, color .16s ease; }
+    .lbtoc-text { font-size: 0.83rem; font-weight: 700; color: var(--ink, #0B0F19); line-height: 1.34; min-width: 0; }
+    .lbtoc-arrow { color: #94A3B8; flex-shrink: 0; transition: transform .16s ease, color .16s ease; }
+    .lbtoc-link:hover { border-color: rgba(0, 51, 170, 0.30); transform: translateY(-1px); }
+    .lbtoc-link:hover .lbtoc-num { background: var(--sapphire, #0033AA); border-color: var(--sapphire, #0033AA); color: #FFFFFF; }
+    .lbtoc-link:hover .lbtoc-arrow { color: var(--sapphire, #0033AA); transform: translate(2px, 2px); }
+    @media (max-width: 720px) { .lbtoc-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+    @media (max-width: 600px) {
+      .lbtoc-card { padding: 14px; }
+      .lbtoc-count { display: none; }
+      .lbtoc-link { padding: 10px 12px; gap: 10px; }
+      .lbtoc-text { font-size: 0.82rem; }
+    }
+    /* === LUMEN_TOC_CSS_END === */
+    /* === LUMEN_META_CLEAN_START === */
+    .article-meta { gap: 6px 0; }
+    .article-meta > * { padding: 0; margin: 0; border-right: 0; }
+    .article-meta > *:not(:last-child) {
+      padding-right: 13px;
+      margin-right: 13px;
+      border-right: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    @media (max-width: 680px) {
+      .article-meta { gap: 5px 0; }
+      .article-meta > .article-meta-cat,
+      .article-meta > .article-meta-pill,
+      .article-meta > time:not(:last-child) {
+        width: 100%;
+        padding-right: 0;
+        margin-right: 0;
+        border-right: 0;
+      }
+      .article-meta > .article-meta-cat,
+      .article-meta > .article-meta-pill { margin-bottom: 1px; }
+    }
+    /* === LUMEN_META_CLEAN_END === */
+    /* === LUMEN_CAPTION_STABLE_START === */
+    .mode-caption { min-height: calc(1.42em * 2); }
+    @media (max-width: 680px) {
+      .mode-caption { min-height: calc(1.42em * 3); }
+    }
+    /* === LUMEN_CAPTION_STABLE_END === */
   </style>
 </head>
 <body>
@@ -716,9 +866,7 @@
       <div class="article-meta">
         <span class="article-meta-cat">Reforma Tributaria 2027</span>
         <time datetime="2026-12-26">Publicado el 26 de diciembre de 2026</time>
-        <span aria-hidden="true">·</span>
         <span>Por Función IF</span>
-        <span aria-hidden="true">·</span>
         <span>Lectura: 8 min</span>
       </div>
       <h1>Ley 2646 de 2026 (Ley de Rescate Económico): así cambia tu bolsillo en 2027</h1>
@@ -737,7 +885,7 @@
           </div>
 
           <p class="lth-amount" id="ref-diff-main">$ 0</p>
-          <p class="lth-sub" id="ref-diff-year">Escribe tu ingreso o toca 1 SMMLV ($ 1.927.746)</p>
+          <p class="lth-sub" id="ref-diff-year">Escribe tu ingreso o toca 1u{00A0}SMMLV ($u{00A0}1.927.746)</p>
 
           <div class="lth-metrics">
             <div class="lth-metric">
@@ -758,12 +906,12 @@
 
           <div class="lth-foot">
             <div class="lth-foot-row">
-              <span>Cambio en Salud 2027: <strong id="ref-salud-dif">$ 0/mes</strong></span>
+              <span>Salud 2027: <strong id="ref-salud-dif">$ 0/mes</strong></span>
               <span class="lth-tag" id="ref-salud-rate">4% IBC</span>
             </div>
             <div class="lth-foot-row">
-              <span>Cambio en Retefuente: <strong id="ref-ret-dif">$ 0/mes</strong></span>
-              <span class="lth-tag" id="ref-renta-status">Ingresa un monto</span>
+              <span>Retefuente: <strong id="ref-ret-dif">$ 0/mes</strong></span>
+              <span class="lth-tag" id="ref-renta-status">Ingresa monto</span>
             </div>
           </div>
         </div>
@@ -772,7 +920,7 @@
         <div class="lumen-controls">
           <div class="seg-group" role="tablist" aria-label="Tipo de vinculación laboral">
             <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-mode="asalariado">Asalariado</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="independiente">Independiente / Contratista</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="independiente">Independiente</button>
           </div>
 
           <div class="lumen-amount-card">
@@ -828,7 +976,29 @@
     </div>
 
     <article class="wrap prose">
-      <h2>Qué es la Ley 2646 de 2026 y por qué importa desde enero de 2027</h2>
+      <!-- === LUMEN_TOC_START === -->
+      <nav class="lbtoc-card" aria-label="Contenido de la guía">
+        <div class="lbtoc-bar">
+          <div class="lbtoc-title-group">
+            <span class="lbtoc-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/></svg></span>
+            <span class="lbtoc-eyebrow">Contenido de la guía</span>
+            <span class="lbtoc-count">6 secciones</span>
+          </div>
+          <button type="button" class="lbtoc-toggle" aria-expanded="true"><span class="lbtoc-toggle-txt">Ocultar</span><svg class="lbtoc-toggle-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        </div>
+        <div class="lbtoc-body">
+          <ol class="lbtoc-grid">
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#que-es-la-ley-2646-de-2026-y-por-que-importa-desde-enero-de-2027"><span class="lbtoc-num">01</span><span class="lbtoc-text">Qu&#233; es la Ley 2646 de 2026 y por qu&#233; importa desde enero de 2027</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#renta-de-personas-naturales-retencion-y-topes-dian"><span class="lbtoc-num">02</span><span class="lbtoc-text">Renta de personas naturales, retenci&#243;n y topes DIAN</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#nueva-tabla-de-aporte-a-salud-2027-nomina-y-contratistas"><span class="lbtoc-num">03</span><span class="lbtoc-text">Nueva tabla de aporte a salud (2027), n&#243;mina y contratistas</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#compras-diarias-iva-y-consumo-que-sube-y-que-baja"><span class="lbtoc-num">04</span><span class="lbtoc-text">Compras diarias, IVA y consumo: qu&#233; sube y qu&#233; baja</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#empresas-alivios-dian-del-95-y-normalizacion-de-criptoactivos"><span class="lbtoc-num">05</span><span class="lbtoc-text">Empresas, alivios DIAN del 95% y normalizaci&#243;n de criptoactivos</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+            <li class="lbtoc-item"><a class="lbtoc-link" href="#preguntas-frecuentes-sobre-la-ley-2646-de-2026"><span class="lbtoc-num">06</span><span class="lbtoc-text">Preguntas frecuentes sobre la Ley 2646 de 2026</span><svg class="lbtoc-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></a></li>
+          </ol>
+        </div>
+      </nav>
+      <!-- === LUMEN_TOC_END === -->
+      <h2 id="que-es-la-ley-2646-de-2026-y-por-que-importa-desde-enero-de-2027">Qué es la Ley 2646 de 2026 y por qué importa desde enero de 2027</h2>
       <p>El <strong>24 de diciembre de 2026</strong> fue sancionada la <strong>Ley 2646 de 2026</strong>, conocida como la <strong>Ley de Rescate Económico</strong> (tramitada en el Congreso como PL 477 de 2026 Cámara y 328 de 2026 Senado, tras aprobarse la conciliación el 21 de diciembre). A diferencia de borradores previos que circularon durante el año, el texto sancionado introduce ajustes directos sobre el salario neto, la tabla de cotización a salud, la retención en la fuente, el IVA en compras cotidianas, los dividendos y las obligaciones de contratistas independientes.</p>
 
       <div class="summary-grid">
@@ -846,7 +1016,7 @@
         </div>
       </div>
 
-      <h2>1. Renta de personas naturales, retención y topes DIAN</h2>
+      <h2 id="renta-de-personas-naturales-retencion-y-topes-dian">1. Renta de personas naturales, retención y topes DIAN</h2>
       <p>El cambio con mayor alcance sobre trabajadores e independientes es la creación de un <strong>nuevo tramo del 9%</strong> tanto en la declaración anual de renta (Art. 241) como en la retención mensual en la fuente (Art. 383), combinado con menores límites para rentas exentas y deducciones.</p>
 
       <div class="table-wrap">
@@ -865,44 +1035,44 @@
           </thead>
           <tbody>
             <tr>
-              <td class="cell-key" data-label="Concepto">Inicio pago de renta anual</td>
-              <td class="cell-muted" data-label="Antes (2026)">Desde 1.090 UVT ($60,7 M) al 19%</td>
-              <td class="cell-new" data-label="Ley 2646 (2027)">Desde <strong>720 UVT ($40,1 M)</strong> al 9%</td>
+              <td class="cell-key" data-label="Concepto"><span class="td-val">Inicio pago de renta anual</span></td>
+              <td class="cell-muted" data-label="Antes (2026)"><span class="td-val">Desde 1.090 UVT ($60,7 M) al 19%</span></td>
+              <td class="cell-new" data-label="Ley 2646 (2027)"><span class="td-val">Desde <strong>720 UVT ($40,1 M)</strong> al 9%</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Concepto">Inicio retención mensual (Art. 383)</td>
-              <td class="cell-muted" data-label="Antes (2026)">Desde 95 UVT (~$5,3 M de base)</td>
-              <td class="cell-new" data-label="Ley 2646 (2027)">Desde <strong>65 UVT (~$3,6 M de base)</strong></td>
+              <td class="cell-key" data-label="Concepto"><span class="td-val">Inicio retención mensual (Art. 383)</span></td>
+              <td class="cell-muted" data-label="Antes (2026)"><span class="td-val">Desde 95 UVT (~$5,3 M de base)</span></td>
+              <td class="cell-new" data-label="Ley 2646 (2027)"><span class="td-val">Desde <strong>65 UVT (~$3,6 M de base)</strong></span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Concepto">Tope ingresos para declarar renta</td>
-              <td class="cell-muted" data-label="Antes (2026)">1.400 UVT ($77,9 M al año)</td>
-              <td class="cell-new" data-label="Ley 2646 (2027)"><strong>1.040 UVT ($57,9 M al año)</strong></td>
+              <td class="cell-key" data-label="Concepto"><span class="td-val">Tope ingresos para declarar renta</span></td>
+              <td class="cell-muted" data-label="Antes (2026)"><span class="td-val">1.400 UVT ($77,9 M al año)</span></td>
+              <td class="cell-new" data-label="Ley 2646 (2027)"><span class="td-val"><strong>1.040 UVT ($57,9 M al año)</strong></span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Concepto">Renta exenta laboral (25%)</td>
-              <td class="cell-muted" data-label="Antes (2026)">Tope 790 UVT ($44,0 M al año)</td>
-              <td class="cell-new" data-label="Ley 2646 (2027)">Tope <strong>630 UVT ($35,1 M al año)</strong></td>
+              <td class="cell-key" data-label="Concepto"><span class="td-val">Renta exenta laboral (25%)</span></td>
+              <td class="cell-muted" data-label="Antes (2026)"><span class="td-val">Tope 790 UVT ($44,0 M al año)</span></td>
+              <td class="cell-new" data-label="Ley 2646 (2027)"><span class="td-val">Tope <strong>630 UVT ($35,1 M al año)</strong></span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Concepto">Límite global exentas y deducciones</td>
-              <td class="cell-muted" data-label="Antes (2026)">40% hasta 1.340 UVT ($74,6 M)</td>
-              <td class="cell-new" data-label="Ley 2646 (2027)">40% hasta <strong>1.180 UVT ($65,7 M)</strong></td>
+              <td class="cell-key" data-label="Concepto"><span class="td-val">Límite global exentas y deducciones</span></td>
+              <td class="cell-muted" data-label="Antes (2026)"><span class="td-val">40% hasta 1.340 UVT ($74,6 M)</span></td>
+              <td class="cell-new" data-label="Ley 2646 (2027)"><span class="td-val">40% hasta <strong>1.180 UVT ($65,7 M)</strong></span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Concepto">Deducción adicional por dependientes</td>
-              <td class="cell-muted" data-label="Antes (2026)">72 UVT ($4,0 M) por dependiente</td>
-              <td class="cell-new" data-label="Ley 2646 (2027)"><strong>40 UVT ($2,2 M)</strong> hasta 4 dependientes</td>
+              <td class="cell-key" data-label="Concepto"><span class="td-val">Deducción adicional por dependientes</span></td>
+              <td class="cell-muted" data-label="Antes (2026)"><span class="td-val">72 UVT ($4,0 M) por dependiente</span></td>
+              <td class="cell-new" data-label="Ley 2646 (2027)"><span class="td-val"><strong>40 UVT ($2,2 M)</strong> hasta 4 dependientes</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Concepto">Dividendos de personas residentes</td>
-              <td class="cell-muted" data-label="Antes (2026)">Tabla general (hasta 39%) con descuento del 19%</td>
-              <td class="cell-new" data-label="Ley 2646 (2027)">Cédula propia: <strong>0% hasta $16,7 M y 10% exceso</strong></td>
+              <td class="cell-key" data-label="Concepto"><span class="td-val">Dividendos de personas residentes</span></td>
+              <td class="cell-muted" data-label="Antes (2026)"><span class="td-val">Tabla general (hasta 39%) con descuento del 19%</span></td>
+              <td class="cell-new" data-label="Ley 2646 (2027)"><span class="td-val">Cédula propia: <strong>0% hasta $16,7 M y 10% exceso</strong></span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Concepto">Impuesto anual al patrimonio</td>
-              <td class="cell-muted" data-label="Antes (2026)">Tarifas del 0,5% al 1,5% desde 72.000 UVT</td>
-              <td class="cell-new" data-label="Ley 2646 (2027)"><strong>Derogado (0%)</strong> desde 2027</td>
+              <td class="cell-key" data-label="Concepto"><span class="td-val">Impuesto anual al patrimonio</span></td>
+              <td class="cell-muted" data-label="Antes (2026)"><span class="td-val">Tarifas del 0,5% al 1,5% desde 72.000 UVT</span></td>
+              <td class="cell-new" data-label="Ley 2646 (2027)"><span class="td-val"><strong>Derogado (0%)</strong> desde 2027</span></td>
             </tr>
           </tbody>
         </table>
@@ -928,34 +1098,34 @@
           </thead>
           <tbody>
             <tr>
-              <td class="cell-key" data-label="Base gravable">$ 4.000.000</td>
-              <td class="is-num" data-label="2026">$ 0</td>
-              <td class="is-num" data-label="2027">$ 34.313</td>
-              <td class="is-num is-accent" data-label="Diferencia">+$ 34.313</td>
+              <td class="cell-key" data-label="Base gravable"><span class="td-val">$ 4.000.000</span></td>
+              <td class="is-num" data-label="2026"><span class="td-val">$ 0</span></td>
+              <td class="is-num" data-label="2027"><span class="td-val">$ 34.313</span></td>
+              <td class="is-num is-accent" data-label="Diferencia"><span class="td-val">+$ 34.313</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Base gravable">$ 5.000.000</td>
-              <td class="is-num" data-label="2026">$ 0</td>
-              <td class="is-num" data-label="2027">$ 124.313</td>
-              <td class="is-num is-accent" data-label="Diferencia">+$ 124.313</td>
+              <td class="cell-key" data-label="Base gravable"><span class="td-val">$ 5.000.000</span></td>
+              <td class="is-num" data-label="2026"><span class="td-val">$ 0</span></td>
+              <td class="is-num" data-label="2027"><span class="td-val">$ 124.313</span></td>
+              <td class="is-num is-accent" data-label="Diferencia"><span class="td-val">+$ 124.313</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Base gravable">$ 8.000.000</td>
-              <td class="is-num" data-label="2026">$ 515.102</td>
-              <td class="is-num" data-label="2027">$ 682.121</td>
-              <td class="is-num is-accent" data-label="Diferencia">+$ 167.019</td>
+              <td class="cell-key" data-label="Base gravable"><span class="td-val">$ 8.000.000</span></td>
+              <td class="is-num" data-label="2026"><span class="td-val">$ 515.102</span></td>
+              <td class="is-num" data-label="2027"><span class="td-val">$ 682.121</span></td>
+              <td class="is-num is-accent" data-label="Diferencia"><span class="td-val">+$ 167.019</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Base gravable">$ 20.000.000</td>
-              <td class="is-num" data-label="2026">$ 3.818.464</td>
-              <td class="is-num" data-label="2027">$ 3.985.483</td>
-              <td class="is-num is-accent" data-label="Diferencia">+$ 167.019</td>
+              <td class="cell-key" data-label="Base gravable"><span class="td-val">$ 20.000.000</span></td>
+              <td class="is-num" data-label="2026"><span class="td-val">$ 3.818.464</span></td>
+              <td class="is-num" data-label="2027"><span class="td-val">$ 3.985.483</span></td>
+              <td class="is-num is-accent" data-label="Diferencia"><span class="td-val">+$ 167.019</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>2. Nueva tabla de aporte a salud (2027), nómina y contratistas</h2>
+      <h2 id="nueva-tabla-de-aporte-a-salud-2027-nomina-y-contratistas">2. Nueva tabla de aporte a salud (2027), nómina y contratistas</h2>
       <p>Con la Ley 2646, la cotización a salud a cargo del trabajador deja de ser un 4% plano y pasa a una <strong>tabla progresiva por rangos de SMMLV</strong> (tope legal de 25 SMMLV). Para independientes, la tarifa también escala entre el 12,5% y el 14% según su Ingreso Base de Cotización (IBC):</p>
 
       <div class="table-wrap">
@@ -976,49 +1146,39 @@
           </thead>
           <tbody>
             <tr>
-              <td class="cell-key" data-label="Rango mensual">
-                Hasta 3 SMMLV
-                <small>Hasta $ 5.783.238</small>
-              </td>
-              <td class="is-center" data-label="Dependiente">4,0%</td>
-              <td class="is-center" data-label="Independiente">12,5%</td>
-              <td class="is-center" data-label="Cambio vs. 2026">Sin cambio</td>
+              <td class="cell-key" data-label="Rango mensual"><span class="td-val">Hasta 3 SMMLV
+                <small>Hasta $ 5.783.238</small></span></td>
+              <td class="is-center" data-label="Dependiente"><span class="td-val">4,0%</span></td>
+              <td class="is-center" data-label="Independiente"><span class="td-val">12,5%</span></td>
+              <td class="is-center" data-label="Cambio vs. 2026"><span class="td-val">Sin cambio</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Rango mensual">
-                Más de 3 a 4 SMMLV
-                <small>$ 5.783.239 a $ 7.710.984</small>
-              </td>
-              <td class="is-center is-accent" data-label="Dependiente">4,5%</td>
-              <td class="is-center is-accent" data-label="Independiente">13,0%</td>
-              <td class="is-center" data-label="Cambio vs. 2026">+0,5 pp</td>
+              <td class="cell-key" data-label="Rango mensual"><span class="td-val">Más de 3 a 4 SMMLV
+                <small>$ 5.783.239 a $ 7.710.984</small></span></td>
+              <td class="is-center is-accent" data-label="Dependiente"><span class="td-val">4,5%</span></td>
+              <td class="is-center is-accent" data-label="Independiente"><span class="td-val">13,0%</span></td>
+              <td class="is-center" data-label="Cambio vs. 2026"><span class="td-val">+0,5 pp</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Rango mensual">
-                Más de 4 a 10 SMMLV
-                <small>$ 7.710.985 a $ 19.277.460</small>
-              </td>
-              <td class="is-center is-accent" data-label="Dependiente">5,5%</td>
-              <td class="is-center is-accent" data-label="Independiente">13,5%</td>
-              <td class="is-center" data-label="Cambio vs. 2026">+1,5 pp / +1,0 pp</td>
+              <td class="cell-key" data-label="Rango mensual"><span class="td-val">Más de 4 a 10 SMMLV
+                <small>$ 7.710.985 a $ 19.277.460</small></span></td>
+              <td class="is-center is-accent" data-label="Dependiente"><span class="td-val">5,5%</span></td>
+              <td class="is-center is-accent" data-label="Independiente"><span class="td-val">13,5%</span></td>
+              <td class="is-center" data-label="Cambio vs. 2026"><span class="td-val">+1,5 pp / +1,0 pp</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Rango mensual">
-                Más de 10 a 20 SMMLV
-                <small>$ 19.277.461 a $ 38.554.920</small>
-              </td>
-              <td class="is-center is-accent" data-label="Dependiente">6,0%</td>
-              <td class="is-center is-accent" data-label="Independiente">14,0%</td>
-              <td class="is-center" data-label="Cambio vs. 2026">+2,0 pp / +1,5 pp</td>
+              <td class="cell-key" data-label="Rango mensual"><span class="td-val">Más de 10 a 20 SMMLV
+                <small>$ 19.277.461 a $ 38.554.920</small></span></td>
+              <td class="is-center is-accent" data-label="Dependiente"><span class="td-val">6,0%</span></td>
+              <td class="is-center is-accent" data-label="Independiente"><span class="td-val">14,0%</span></td>
+              <td class="is-center" data-label="Cambio vs. 2026"><span class="td-val">+2,0 pp / +1,5 pp</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Rango mensual">
-                Más de 20 a 25 SMMLV
-                <small>$ 38.554.921 a $ 48.193.650</small>
-              </td>
-              <td class="is-center is-accent" data-label="Dependiente">6,5%</td>
-              <td class="is-center is-accent" data-label="Independiente">14,0%</td>
-              <td class="is-center" data-label="Cambio vs. 2026">+2,5 pp / +1,5 pp</td>
+              <td class="cell-key" data-label="Rango mensual"><span class="td-val">Más de 20 a 25 SMMLV
+                <small>$ 38.554.921 a $ 48.193.650</small></span></td>
+              <td class="is-center is-accent" data-label="Dependiente"><span class="td-val">6,5%</span></td>
+              <td class="is-center is-accent" data-label="Independiente"><span class="td-val">14,0%</span></td>
+              <td class="is-center" data-label="Cambio vs. 2026"><span class="td-val">+2,5 pp / +1,5 pp</span></td>
             </tr>
           </tbody>
         </table>
@@ -1030,7 +1190,7 @@
         <li><strong>Contratistas personas naturales desde el 1 de abril de 2027:</strong> las personas jurídicas, consorcios, patrimonios autónomos y personas naturales obligadas a llevar contabilidad que paguen honorarios deberán <strong>retener y girar directamente vía PILA</strong> los aportes a salud, pensión y ARL del contratista (aplica también a contratos vigentes).</li>
       </ul>
 
-      <h2>3. Compras diarias, IVA y consumo: qué sube y qué baja</h2>
+      <h2 id="compras-diarias-iva-y-consumo-que-sube-y-que-baja">3. Compras diarias, IVA y consumo: qué sube y qué baja</h2>
       <p>Aunque se conservó la tarifa reducida del 5% (a diferencia del proyecto radicado en octubre que la eliminaba), varios bienes de consumo diario y compras por internet cambian de tarifa entre 2027 y 2028:</p>
 
       <div class="table-wrap">
@@ -1051,70 +1211,70 @@
           </thead>
           <tbody>
             <tr>
-              <td class="cell-key" data-label="Producto">Compras al exterior hasta USD 200</td>
-              <td class="cell-muted" data-label="Antes">Sin IVA (excluido)</td>
-              <td class="cell-new" data-label="Ley 2646"><strong>IVA 19%</strong></td>
-              <td class="cell-date" data-label="Vigencia">1 ene 2027</td>
+              <td class="cell-key" data-label="Producto"><span class="td-val">Compras al exterior hasta USD 200</span></td>
+              <td class="cell-muted" data-label="Antes"><span class="td-val">Sin IVA (excluido)</span></td>
+              <td class="cell-new" data-label="Ley 2646"><span class="td-val"><strong>IVA 19%</strong></span></td>
+              <td class="cell-date" data-label="Vigencia"><span class="td-val">1 ene 2027</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Producto">Celulares (hasta $1,2 M) y PC (hasta $2,8 M)</td>
-              <td class="cell-muted" data-label="Antes">Excluido</td>
-              <td class="cell-new" data-label="Ley 2646"><strong>IVA 19%</strong></td>
-              <td class="cell-date" data-label="Vigencia">1 ene 2027</td>
+              <td class="cell-key" data-label="Producto"><span class="td-val">Celulares (hasta $1,2 M) y PC (hasta $2,8 M)</span></td>
+              <td class="cell-muted" data-label="Antes"><span class="td-val">Excluido</span></td>
+              <td class="cell-new" data-label="Ley 2646"><span class="td-val"><strong>IVA 19%</strong></span></td>
+              <td class="cell-date" data-label="Vigencia"><span class="td-val">1 ene 2027</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Producto">Gasolina vs. ACPM (ingreso al productor)</td>
-              <td class="cell-muted" data-label="Antes">Ambos al 5%</td>
-              <td class="cell-new" data-label="Ley 2646"><strong>Gasolina 19%</strong> · ACPM sigue en 5%</td>
-              <td class="cell-date" data-label="Vigencia">1 ene 2027</td>
+              <td class="cell-key" data-label="Producto"><span class="td-val">Gasolina vs. ACPM (ingreso al productor)</span></td>
+              <td class="cell-muted" data-label="Antes"><span class="td-val">Ambos al 5%</span></td>
+              <td class="cell-new" data-label="Ley 2646"><span class="td-val"><strong>Gasolina 19%</strong> (ACPM sigue en 5%)</span></td>
+              <td class="cell-date" data-label="Vigencia"><span class="td-val">1 ene 2027</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Producto">Licores, vinos y aperitivos</td>
-              <td class="cell-muted" data-label="Antes">IVA 5%</td>
-              <td class="cell-new" data-label="Ley 2646"><strong>IVA 19%</strong> (consumo sin cambios)</td>
-              <td class="cell-date" data-label="Vigencia">4 meses tras ley</td>
+              <td class="cell-key" data-label="Producto"><span class="td-val">Licores, vinos y aperitivos</span></td>
+              <td class="cell-muted" data-label="Antes"><span class="td-val">IVA 5%</span></td>
+              <td class="cell-new" data-label="Ley 2646"><span class="td-val"><strong>IVA 19%</strong> (consumo sin cambios)</span></td>
+              <td class="cell-date" data-label="Vigencia"><span class="td-val">4 meses tras ley</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Producto">Cerveza y refajos</td>
-              <td class="cell-muted" data-label="Antes">48% consumo</td>
-              <td class="cell-new" data-label="Ley 2646">48% + <strong>$40/grado</strong> (por 330 ml)</td>
-              <td class="cell-date" data-label="Vigencia">Mayo 2027</td>
+              <td class="cell-key" data-label="Producto"><span class="td-val">Cerveza y refajos</span></td>
+              <td class="cell-muted" data-label="Antes"><span class="td-val">48% consumo</span></td>
+              <td class="cell-new" data-label="Ley 2646"><span class="td-val">48% + <strong>$40/grado</strong> (por 330 ml)</span></td>
+              <td class="cell-date" data-label="Vigencia"><span class="td-val">Mayo 2027</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Producto">Cigarrillos y vapeadores</td>
-              <td class="cell-muted" data-label="Antes">$4.446 cajetilla · vape sin esp.</td>
-              <td class="cell-new" data-label="Ley 2646"><strong>$9.500</strong> cajetilla · <strong>$2.000/ml</strong> vape</td>
-              <td class="cell-date" data-label="Vigencia">1 jul 2027</td>
+              <td class="cell-key" data-label="Producto"><span class="td-val">Cigarrillos y vapeadores</span></td>
+              <td class="cell-muted" data-label="Antes"><span class="td-val">$4.446 cajetilla / vape sin esp.</span></td>
+              <td class="cell-new" data-label="Ley 2646"><span class="td-val"><strong>$9.500</strong> cajetilla / <strong>$2.000/ml</strong> vape</span></td>
+              <td class="cell-date" data-label="Vigencia"><span class="td-val">1 jul 2027</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Producto">Alojamiento en plataformas (INCAT)</td>
-              <td class="cell-muted" data-label="Antes">Sin impuesto al consumo</td>
-              <td class="cell-new" data-label="Ley 2646"><strong>16% consumo</strong> (si anfitrión no resp. IVA)</td>
-              <td class="cell-date" data-label="Vigencia">1 jul 2027</td>
+              <td class="cell-key" data-label="Producto"><span class="td-val">Alojamiento en plataformas (INCAT)</span></td>
+              <td class="cell-muted" data-label="Antes"><span class="td-val">Sin impuesto al consumo</span></td>
+              <td class="cell-new" data-label="Ley 2646"><span class="td-val"><strong>16% consumo</strong> (si anfitrión no resp. IVA)</span></td>
+              <td class="cell-date" data-label="Vigencia"><span class="td-val">1 jul 2027</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Producto">Vehículos y motos (&gt;200 c.c.)</td>
-              <td class="cell-muted" data-label="Antes">INC 8% y 16%</td>
-              <td class="cell-new" data-label="Ley 2646"><strong>INC 10% y 18%</strong></td>
-              <td class="cell-date" data-label="Vigencia">1 ene 2027</td>
+              <td class="cell-key" data-label="Producto"><span class="td-val">Vehículos y motos (&gt;200 c.c.)</span></td>
+              <td class="cell-muted" data-label="Antes"><span class="td-val">INC 8% y 16%</span></td>
+              <td class="cell-new" data-label="Ley 2646"><span class="td-val"><strong>INC 10% y 18%</strong></span></td>
+              <td class="cell-date" data-label="Vigencia"><span class="td-val">1 ene 2027</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Producto">Eléctricos e híbridos particulares</td>
-              <td class="cell-muted" data-label="Antes">IVA 5%</td>
-              <td class="cell-new" data-label="Ley 2646"><strong>IVA 19%</strong> (100% eléc. &le;$80,2M al 5% en 2028)</td>
-              <td class="cell-date" data-label="Vigencia">1 ene 2028</td>
+              <td class="cell-key" data-label="Producto"><span class="td-val">Eléctricos e híbridos particulares</span></td>
+              <td class="cell-muted" data-label="Antes"><span class="td-val">IVA 5%</span></td>
+              <td class="cell-new" data-label="Ley 2646"><span class="td-val"><strong>IVA 19%</strong> (100% eléc. &le;$80,2M al 5% en 2028)</span></td>
+              <td class="cell-date" data-label="Vigencia"><span class="td-val">1 ene 2028</span></td>
             </tr>
             <tr>
-              <td class="cell-key" data-label="Producto">Servicios veterinarios (perros y gatos)</td>
-              <td class="cell-muted" data-label="Antes">IVA 19%</td>
-              <td class="cell-new" data-label="Ley 2646"><strong>Excluido (0%)</strong></td>
-              <td class="cell-date" data-label="Vigencia">Al regir la ley</td>
+              <td class="cell-key" data-label="Producto"><span class="td-val">Servicios veterinarios (perros y gatos)</span></td>
+              <td class="cell-muted" data-label="Antes"><span class="td-val">IVA 19%</span></td>
+              <td class="cell-new" data-label="Ley 2646"><span class="td-val"><strong>Excluido (0%)</strong></span></td>
+              <td class="cell-date" data-label="Vigencia"><span class="td-val">Al regir la ley</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>4. Empresas, alivios DIAN del 95% y normalización de criptoactivos</h2>
+      <h2 id="empresas-alivios-dian-del-95-y-normalizacion-de-criptoactivos">4. Empresas, alivios DIAN del 95% y normalización de criptoactivos</h2>
       <ul>
         <li><strong>Empresas y Régimen SIMPLE:</strong> la tarifa general sigue en 35%, pero las compañías con renta líquida gravable desde <strong>38.000 UVT ($2.116 millones)</strong> liquidan 5 puntos adicionales (<strong>40%</strong>) en 2027 y 2028 (en 2029 y 2030 varía entre 35% y 40% según el PIB). En compensación, pueden descontar directamente el <strong>50% del ICA y el 50% del 4×1000</strong> del impuesto de renta (excepto sector financiero). En el <strong>SIMPLE</strong>, el tope sube a <strong>130.000 UVT ($7.237 millones)</strong>.</li>
         <li><strong>Alivios de sanciones DIAN hasta el 30 de junio de 2027:</strong> quienes tengan deudas o declaraciones pendientes con corte al 30 de septiembre de 2026 pueden ponerse al día pagando el 100% del impuesto con <strong>95% de descuento en sanciones</strong> (pagan solo el 5%) e interés moratorio del 5% anual.</li>
@@ -1129,7 +1289,7 @@
         <strong>Cómo preparar tus finanzas para enero de 2027:</strong> revisa si tu ingreso neto cae en los nuevos escalones de retención (65 UVT) o salud progresiva (desde 3 SMMLV) y ajusta desde ya tu presupuesto mensual para que el recorte del desprendible de enero no te tome por sorpresa. Si eres contratista, recuerda que desde abril de 2027 tu pagador descontará directamente tu PILA.
       </div>
 
-      <h2>Preguntas frecuentes sobre la Ley 2646 de 2026</h2>
+      <h2 id="preguntas-frecuentes-sobre-la-ley-2646-de-2026">Preguntas frecuentes sobre la Ley 2646 de 2026</h2>
       <div class="faq-list">
         <details class="faq-item">
           <summary>
@@ -1275,13 +1435,13 @@
 
       function fmtCop(num) {
         var sign = num < 0 ? '-' : '';
-        return sign + '$ ' + Math.abs(Math.round(num)).toLocaleString('es-CO');
+        return sign + '$u{00A0}' + Math.abs(Math.round(num)).toLocaleString('es-CO');
       }
 
       function fmtSigned(num) {
-        if (Math.round(num) === 0) return '$ 0';
+        if (Math.round(num) === 0) return '$u{00A0}0';
         var sign = num > 0 ? '+' : '-';
-        return sign + '$ ' + Math.abs(Math.round(num)).toLocaleString('es-CO');
+        return sign + '$u{00A0}' + Math.abs(Math.round(num)).toLocaleString('es-CO');
       }
 
       function ret2026(base) {
@@ -1385,13 +1545,13 @@
         if (gross <= 0) {
           diffMain.textContent = '$ 0';
           diffMain.classList.remove('is-impact');
-          diffYear.textContent = 'Escribe tu ingreso o toca 1 SMMLV ($ 1.927.746)';
+          diffYear.textContent = 'Escribe tu ingreso o toca 1u{00A0}SMMLV ($u{00A0}1.927.746)';
           net26El.textContent = '$ 0';
           net27El.textContent = '$ 0';
           saludDifEl.textContent = '$ 0/mes';
           saludRateEl.textContent = isInd ? '12,5% IBC' : '4% IBC';
           retDifEl.textContent = '$ 0/mes';
-          rentaStatusEl.textContent = 'Ingresa un monto';
+          rentaStatusEl.textContent = 'Ingresa monto';
           rentaStatusEl.className = 'lth-tag';
           ibcInfo.textContent = 'IBC: $ 0';
           scSalud.textContent = '$ 0';
@@ -1427,7 +1587,7 @@
         saludRateEl.textContent = r27.saludR.toLocaleString('es-CO', { maximumFractionDigits: 1 }) + '% IBC';
         retDifEl.textContent = fmtSigned(retDif) + '/mes';
 
-        rentaStatusEl.textContent = decl2027 ? 'Declara 2027' : 'Bajo tope 1.040 UVT';
+        rentaStatusEl.textContent = decl2027 ? 'Declara 2027' : 'Bajo 1.040 UVT';
         rentaStatusEl.className = 'lth-tag' + (decl2027 ? ' is-warn' : '');
 
         ibcInfo.textContent = 'IBC: ' + fmtCop(r27.ibc);
@@ -1472,7 +1632,7 @@
           });
           if (state.mode === 'independiente') {
             salLabel.textContent = 'Honorarios mensuales brutos (COP)';
-            modeCap.textContent = 'Calcula sobre IBC del 40% (mín. 1 SMMLV), ARL Riesgo I (0,522%) y Retefuente Art. 383 sin costos. Desde abril 2027 el contratante retiene tu PILA.';
+            modeCap.textContent = 'Calcula con IBC del 40% (mín. 1 SMMLV), ARL Riesgo I (0,522%) y Art. 383 sin costos. Desde abril 2027 el pagador retiene PILA.';
           } else {
             salLabel.textContent = 'Salario mensual bruto (COP)';
             modeCap.textContent = 'Compara tu nómina con Ley 2277 (2026) frente a Ley 2646 (2027) usando la misma base UVT 2027 ($55.673) y SMMLV 2027 ($1.927.746).';
