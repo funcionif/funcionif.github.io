@@ -51,7 +51,7 @@
       },
       {
         "@type": "WebApplication",
-        "name": "Calculadora de 4x1000 Colombia — Lumen",
+        "name": "Calculadora de 4x1000 Colombia | Lumen",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Web",
         "url": "https://www.funcionif.co/lumen/blog/calculadora-4x1000/",
@@ -105,98 +105,307 @@
       --line-strong: rgba(15, 23, 42, 0.16);
       --mint: #00C49F;
       --sapphire: #0033AA;
+      --lumen-hero: #0834A6;
       --radius-xl: 28px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; overflow-x: clip; }
-    body { margin: 0; font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--white); color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
     a { color: inherit; }
     button, input { font-family: inherit; }
-    .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 22px; }
+    .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 22px; }
 
-    .topbar { position: sticky; top: 0; z-index: 80; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
-    .topbar-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+    /* Cabecera fija adaptable */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
     .brand-name { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.04em; }
     .nav { display: flex; align-items: center; gap: 22px; }
     .nav a { text-decoration: none; font-size: 0.81rem; font-weight: 600; color: var(--ink-2); }
     .nav a:hover, .nav a.is-current { color: var(--sapphire); font-weight: 700; }
-    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-mob-link { display: none; font-size: 0.78rem; font-weight: 700; text-decoration: none; padding: 7px 11px; border-radius: 999px; color: var(--ink-2); }
     .nav-demo { font-size: 0.79rem; font-weight: 600; text-decoration: none; padding: 8px 12px; border-radius: 999px; color: var(--ink-2); }
     .nav-demo:hover { background: var(--surface); color: var(--ink); }
-    .nav-cta { display: inline-flex; padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 0.78rem; font-weight: 800; text-decoration: none; }
+    .nav-cta { display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 0.78rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
 
-    .article-hero { background: var(--sapphire); color: var(--white); padding: 44px 0 86px 0; }
+    /* Hero */
+    .article-hero { background: var(--sapphire); color: var(--white); padding: 44px 0 84px 0; }
     .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 0.75rem; font-weight: 600; color: rgba(255, 255, 255, 0.76); margin-bottom: 14px; }
     .breadcrumb a { text-decoration: none; }
     .breadcrumb a:hover { color: var(--white); text-decoration: underline; }
-    .article-hero h1 { margin: 0 0 12px 0; font-size: clamp(1.85rem, 3.8vw, 2.7rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.09; max-width: 780px; }
-    .article-hero p { margin: 0; max-width: 680px; font-size: 0.94rem; color: rgba(255, 255, 255, 0.84); }
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      margin: 0 0 14px 0;
+      padding-top: 2px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .article-meta-pill {
+      padding: 0 12px 0 0;
+      border-radius: 0;
+      background: none;
+      border: 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.28);
+      color: #00E5B8;
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 600px) {
+      .article-meta-pill {
+        width: 100%;
+        padding: 0;
+        border-right: 0;
+      }
+    }
+    .article-hero h1 { margin: 0 0 12px 0; font-size: clamp(1.72rem, 3.8vw, 2.7rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.09; max-width: 780px; }
+    .article-hero p { margin: 0; max-width: 680px; font-size: clamp(0.88rem, 2vw, 0.95rem); color: rgba(255, 255, 255, 0.84); }
 
-    .calc-shell { margin-top: -54px; margin-bottom: 46px; }
-    .calc-card { background: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius-xl); box-shadow: 0 24px 60px rgba(8, 12, 20, 0.12); padding: 28px; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 24px; align-items: start; }
-    .field-label-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .field-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); }
+    /* Contenedor del Simulador (blindado contra desborde horizontal) */
+    .calc-shell { margin-top: -52px; margin-bottom: 48px; }
+    .calc-card {
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 24px 60px rgba(8, 12, 20, 0.10);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+      gap: 24px;
+      align-items: start;
+      max-width: 100%;
+    }
+    .calc-card > * { min-width: 0; max-width: 100%; }
+
+    /* Tarjeta Azul Institucional Real de Lumen */
+    .lumen-gmf-hero {
+      background: var(--lumen-hero);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .lgh-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .lgh-kicker { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.84); }
+    .lgh-copy-btn {
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.15s ease;
+    }
+    .lgh-copy-btn:hover { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.50); }
+    .lgh-copy-btn:active { transform: scale(0.97); }
+    .lgh-amount {
+      margin: -4px 0 0 0;
+      font-size: clamp(1.62rem, 5.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .lgh-dec { font-size: 0.62em; color: rgba(255, 255, 255, 0.64); font-weight: 800; }
+    .lgh-deduct {
+      margin: -6px 0 2px 0;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #00E5B8;
+      line-height: 1.38;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lgh-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 15px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .lgh-metric { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .lgh-m-copy { min-width: 0; }
+    .lgh-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .lgh-ico.is-mint { color: #00E5B8; }
+    .lgh-ico.is-rose { color: #FCA5A5; }
+    .lgh-m-copy small { display: block; font-size: 0.71rem; color: rgba(255, 255, 255, 0.76); line-height: 1.25; }
+    .lgh-m-copy strong { display: block; font-size: 0.90rem; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Barra UVT ordenada en cualquier ancho */
+    .lgh-uvt-bar { display: flex; flex-direction: column; gap: 7px; font-size: 0.74rem; color: rgba(255, 255, 255, 0.84); font-variant-numeric: tabular-nums; }
+    .lgh-uvt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+    .lgh-uvt-head > span { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.74); }
+    .lgh-uvt-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+    .lgh-uvt-row strong { color: #FFFFFF; white-space: nowrap; }
+    .lgh-uvt-pill { color: #00E5B8; font-weight: 800; font-size: 0.73rem; white-space: nowrap; }
+    .lgh-uvt-pill.is-over { color: #FCD34D; }
+    .year-pills { display: inline-flex; gap: 4px; flex-shrink: 0; }
+    .year-pill { border: 1px solid rgba(255, 255, 255, 0.24); background: transparent; color: rgba(255, 255, 255, 0.84); padding: 2px 9px; border-radius: 999px; font-size: 0.67rem; font-weight: 700; cursor: pointer; }
+    .year-pill.is-active { background: #00E5B8; border-color: #00E5B8; color: var(--obsidian); }
+
+    /* Controles reales del Simulador Lumen */
+    .lumen-gmf-controls { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .lumen-amount-card {
+      background: #EEF2F7;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 18px;
+      padding: 15px 17px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .lumen-amount-card:focus-within { border-color: var(--mint); background: #F5F8FC; }
+    .field-label-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .field-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); }
     .presets { display: flex; flex-wrap: wrap; gap: 5px; }
-    .preset-btn { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); padding: 4px 9px; border-radius: 999px; font-size: 0.70rem; font-weight: 700; cursor: pointer; }
-    .preset-btn:hover { border-color: var(--sapphire); color: var(--sapphire); }
-    .money-box { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 16px; border: 2px solid var(--line-strong); background: var(--surface); margin-bottom: 16px; }
-    .money-box:focus-within { border-color: var(--sapphire); background: var(--white); }
-    .money-sign { font-size: 1.35rem; font-weight: 800; color: var(--ink-3); }
-    .money-input { width: 100%; border: 0; background: transparent; font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); outline: none; font-variant-numeric: tabular-nums; }
+    .preset-btn {
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: var(--white);
+      color: var(--ink);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.14s ease;
+    }
+    .preset-btn:hover { border-color: var(--mint); color: var(--sapphire); }
+    .preset-btn:active { transform: scale(0.96); }
+    .money-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .money-sign { font-size: clamp(1.3rem, 4vw, 1.55rem); font-weight: 800; color: var(--ink-3); flex-shrink: 0; }
+    .money-input { min-width: 0; width: 100%; border: 0; background: transparent; font-size: clamp(1.42rem, 5vw, 1.76rem); font-weight: 800; letter-spacing: -0.035em; color: var(--ink); outline: none; font-variant-numeric: tabular-nums; }
 
-    .seg-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 8px; }
-    .seg-group.cols-4 { grid-template-columns: repeat(4, 1fr); margin-top: 14px; margin-bottom: 14px; }
-    .seg-btn { border: 0; background: transparent; padding: 9px 6px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; color: var(--ink-2); cursor: pointer; }
-    .seg-btn.is-active { background: var(--ink); color: var(--white); }
-    .mode-caption { display: block; font-size: 0.76rem; color: var(--ink-2); min-height: 2.3em; }
-    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); cursor: pointer; }
-    .toggle-row strong { display: block; font-size: 0.80rem; }
-    .toggle-row small { display: block; font-size: 0.71rem; color: var(--ink-3); }
-    .toggle-row input { width: 18px; height: 18px; accent-color: var(--sapphire); cursor: pointer; }
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 15px;
+      background: #EEF2F7;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .seg-group.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .seg-btn {
+      min-width: 0;
+      border: 1.5px solid transparent;
+      background: transparent;
+      padding: 10px 4px;
+      border-radius: 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.is-active {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--mint);
+      box-shadow: 0 3px 10px rgba(0, 196, 159, 0.14);
+    }
+    .mode-caption { display: block; margin-top: -6px; font-size: 0.75rem; color: var(--ink-2); line-height: 1.4; }
 
-    .result-panel { background: var(--obsidian); color: var(--white); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
-    .res-kicker { font-size: 0.70rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mint); }
-    .res-main { font-size: clamp(1.85rem, 3.2vw, 2.35rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; font-variant-numeric: tabular-nums; margin: 4px 0 0 0; }
-    .res-sub { font-size: 0.77rem; color: rgba(248, 250, 252, 0.72); margin: 4px 0 0 0; }
-    .res-breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
-    .res-metric { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 11px 12px; }
-    .res-metric small { display: block; font-size: 0.67rem; color: rgba(248, 250, 252, 0.68); }
-    .res-metric strong { display: block; margin-top: 3px; font-size: 0.98rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .res-metric strong.is-tax { color: #FCA5A5; }
-    .res-metric strong.is-mint { color: var(--mint); }
+    /* Interruptor tipo pill nativo de Lumen */
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 2px; cursor: pointer; }
+    .toggle-row > div { min-width: 0; }
+    .toggle-row strong { display: block; font-size: 0.83rem; color: var(--ink); }
+    .toggle-row small { display: block; font-size: 0.73rem; color: var(--ink-3); line-height: 1.35; }
+    .lumen-switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
+    .lumen-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .lumen-switch-track { position: absolute; inset: 0; border-radius: 999px; background: #E2E8F0; transition: background-color 0.2s var(--ease); }
+    .lumen-switch-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--white); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18); transition: transform 0.2s var(--ease); }
+    .lumen-switch input:checked + .lumen-switch-track { background: var(--mint); }
+    .lumen-switch input:checked + .lumen-switch-track::after { transform: translateX(20px); }
 
-    .uvt-box { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 14px; padding: 12px 14px; font-size: 0.74rem; }
-    .uvt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .uvt-head strong { font-size: 0.73rem; }
-    .year-pills { display: inline-flex; gap: 4px; }
-    .year-pill { border: 1px solid rgba(255, 255, 255, 0.22); background: transparent; color: rgba(255, 255, 255, 0.80); padding: 2px 8px; border-radius: 999px; font-size: 0.67rem; font-weight: 700; cursor: pointer; }
-    .year-pill.is-active { background: var(--mint); border-color: var(--mint); color: var(--obsidian); }
-    .uvt-line { display: flex; justify-content: space-between; gap: 8px; color: rgba(248, 250, 252, 0.78); margin-top: 5px; font-variant-numeric: tabular-nums; }
-    .uvt-status { font-weight: 700; }
-    .uvt-status.is-ok { color: #6EE7B7; }
-    .uvt-status.is-over { color: #FCD34D; }
-    .copy-btn { width: 100%; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.08); color: var(--white); padding: 10px 14px; border-radius: 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    /* Comparativa por tarifa 1x1000..4x1000 */
+    .comp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+    .comp-head small { font-size: 0.71rem; font-weight: 600; color: var(--ink-3); }
+    .comp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .comp-card {
+      min-width: 0;
+      border: 1.5px solid var(--line);
+      background: var(--white);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+    }
+    .comp-card:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+    .comp-card.is-active { border-color: var(--mint); background: #F0FAF7; }
+    .comp-rate { font-size: 0.72rem; font-weight: 800; color: var(--ink); }
+    .comp-card.is-active .comp-rate { color: #009B7D; }
+    .comp-tax { font-size: 0.74rem; font-weight: 800; color: #DC2626; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .comp-res { font-size: 0.67rem; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+    /* Contenido editorial */
     .prose { max-width: 780px; margin: 0 auto 56px auto; }
-    .prose h2 { margin: 38px 0 12px 0; font-size: clamp(1.35rem, 2.4vw, 1.72rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.18; }
+    .prose h2 { margin: 38px 0 12px 0; font-size: clamp(1.3rem, 2.4vw, 1.72rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.18; }
     .prose h3 { margin: 22px 0 8px 0; font-size: 1.04rem; font-weight: 800; }
     .prose p { margin: 0 0 14px 0; font-size: 0.94rem; color: var(--ink-2); }
     .prose ul { margin: 0 0 18px 0; padding-left: 20px; color: var(--ink-2); font-size: 0.93rem; }
     .prose li { margin-bottom: 8px; }
     .prose strong { color: var(--ink); }
 
-    .formula-box { margin: 18px 0 22px 0; padding: 18px 20px; border-radius: 16px; background: var(--surface-blue); border: 1px solid rgba(0, 51, 170, 0.12); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .formula-box { margin: 18px 0 22px 0; padding: 18px 20px; border-radius: 16px; background: var(--surface-blue); border: 1px solid rgba(0, 51, 170, 0.12); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .formula-item small { display: block; font-size: 0.70rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sapphire); margin-bottom: 4px; }
-    .formula-item code { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+    .formula-item code { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; font-weight: 700; color: var(--ink); }
 
+    /* Tablas financieras adaptables (tabla en escritorio/tablet, tarjetas Bento en celular) */
     .table-wrap { overflow-x: auto; margin: 18px 0 22px 0; border: 1px solid var(--line); border-radius: 16px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
-    th { background: var(--surface); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3); }
-    tr:last-child td { border-bottom: 0; }
+    table.resp-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    .resp-table th, .resp-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .resp-table th { background: var(--surface); font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3); }
+    .resp-table td.num { white-space: nowrap; font-weight: 600; color: var(--ink); }
+    .resp-table tr:last-child td { border-bottom: 0; }
+
     .note-box { margin: 18px 0; padding: 16px 18px; border-radius: 14px; background: var(--surface-mint); border: 1px solid rgba(0, 196, 159, 0.25); font-size: 0.87rem; color: var(--ink); }
 
     .faq-list { border-top: 1px solid var(--line); margin-top: 16px; }
@@ -208,16 +417,17 @@
     .faq-ans { padding: 0 2px 18px 2px; font-size: 0.88rem; color: var(--ink-2); }
 
     .lumen-cta { margin-top: 42px; padding: 30px; border-radius: var(--radius-xl); background: var(--obsidian); color: var(--white); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-    .lumen-cta h2 { margin: 0 0 6px 0; font-size: 1.32rem; color: var(--white); }
+    .lumen-cta h2 { margin: 0 0 6px 0; font-size: clamp(1.18rem, 2.3vw, 1.35rem); color: var(--white); }
     .lumen-cta p { margin: 0; font-size: 0.87rem; color: rgba(248, 250, 252, 0.78); max-width: 500px; }
     .lumen-cta strong { color: var(--white); }
     .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn-mint { display: inline-flex; padding: 11px 20px; border-radius: 999px; background: var(--mint); color: var(--obsidian); font-size: 0.83rem; font-weight: 800; text-decoration: none; }
-    .btn-outline-light { display: inline-flex; padding: 11px 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.34); color: var(--white); font-size: 0.83rem; font-weight: 700; text-decoration: none; }
+    .btn-mint, .btn-outline-light { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 999px; font-size: 0.83rem; text-decoration: none; text-align: center; }
+    .btn-mint { background: var(--mint); color: var(--obsidian); font-weight: 800; }
+    .btn-outline-light { border: 1px solid rgba(255, 255, 255, 0.34); color: var(--white); font-weight: 700; }
 
     .footer { border-top: 1px solid var(--line); padding: 30px 0; }
     .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; font-size: 0.79rem; color: var(--ink-3); }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; }
     .footer-links a, .footer-link-btn { text-decoration: none; font-size: 0.79rem; font-weight: 600; color: var(--ink-2); background: none; border: 0; padding: 0; cursor: pointer; }
     .footer-links a:hover, .footer-link-btn:hover { color: var(--sapphire); }
 
@@ -230,13 +440,93 @@
     .cookie-btn-ghost { background: transparent; border: 1px solid rgba(255, 255, 255, 0.24); color: rgba(255, 255, 255, 0.88); }
     .cookie-btn-accept { background: var(--mint); border: 1px solid var(--mint); color: var(--obsidian); font-weight: 800; }
 
-    @media (max-width: 860px) {
+    /* ================= RESPONSIVE MULTIPANTALLA ================= */
+    @media (max-width: 940px) {
+      .calc-card { grid-template-columns: minmax(0, 1fr); padding: 22px; gap: 20px; }
+    }
+
+    @media (max-width: 900px) {
       .nav, .nav-demo { display: none; }
-      .calc-card { grid-template-columns: 1fr; padding: 20px; }
-      .formula-box { grid-template-columns: 1fr; }
-      .lumen-cta { padding: 24px 20px; }
-      .cookie-banner { flex-direction: column; align-items: stretch; }
+      .nav-mob-link { display: inline-flex; align-items: center; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .topbar-inner { height: 56px; }
+      .article-hero { padding: 34px 0 68px 0; }
+      .calc-shell { margin-top: -38px; margin-bottom: 36px; }
+      .calc-card { padding: 16px; border-radius: 22px; gap: 18px; }
+      .lumen-gmf-hero { padding: 18px 16px; border-radius: 18px; gap: 12px; }
+
+      /* Valor base e Impuesto 4x1000 en 2 filas limpias alineadas izquierda-derecha */
+      .lgh-metrics { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px 0; }
+      .lgh-m-copy { flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .lgh-m-copy strong { font-size: 0.88rem; }
+
+      /* Comparativa 2x2 en móvil: cero desborde y montos en 1 sola línea */
+      .comp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .comp-card { padding: 11px 8px; }
+      .comp-tax { font-size: 0.78rem; }
+      .comp-res { font-size: 0.72rem; }
+
+      .formula-box { grid-template-columns: minmax(0, 1fr); padding: 15px 16px; }
+
+      /* Tablas convertidas en tarjetas Bento limpias sin scroll horizontal ni cortes */
+      .table-wrap { border: 0; border-radius: 0; overflow: visible; }
+      .resp-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+      .resp-table, .resp-table tbody, .resp-table tr { display: block; width: 100%; }
+      .resp-table tr {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .resp-table tr:last-child { margin-bottom: 0; }
+      .resp-table td {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 0;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+        text-align: right;
+      }
+      .resp-table td:first-child {
+        padding-top: 2px;
+        padding-bottom: 9px;
+        margin-bottom: 3px;
+        border-bottom: 1px solid var(--line-strong);
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .resp-table td:last-child { border-bottom: 0; padding-bottom: 2px; }
+      .resp-table td::before {
+        content: attr(data-label);
+        font-size: 0.70rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-3);
+        text-align: left;
+        flex-shrink: 0;
+      }
+
+      .lumen-cta { padding: 22px 18px; border-radius: 22px; }
+      .cta-actions { width: 100%; }
+      .btn-mint, .btn-outline-light { flex: 1 1 100%; }
+
+      .cookie-banner { bottom: 12px; width: calc(100% - 24px); flex-direction: column; align-items: stretch; gap: 12px; padding: 15px 16px; }
       .cookie-actions { display: grid; grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 375px) {
+      .wrap { padding: 0 10px; }
+      .calc-card { padding: 12px; }
+      .lumen-gmf-hero { padding: 16px 13px; }
+      .lumen-amount-card { padding: 13px 14px; }
+      .seg-btn { font-size: 0.70rem; padding: 9px 2px; }
+      .nav-cta { padding: 8px 13px; font-size: 0.74rem; }
     }
   </style>
 </head>
@@ -265,6 +555,7 @@
       </nav>
 
       <div class="topbar-actions">
+        <a href="../" class="nav-mob-link">Blog</a>
         <a href="https://www.funcionif.co/lumen-demo/" class="nav-demo">Demo web</a>
         <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="nav-cta" data-track="blog_4x1000_nav_play">Google Play</a>
       </div>
@@ -278,146 +569,221 @@
         <span aria-hidden="true">/</span>
         <a href="../">Blog</a>
         <span aria-hidden="true">/</span>
-        <span>Calculadora de 4×1000</span>
+        <span>Calculadora de 4&#215;1000</span>
       </nav>
-      <h1>Calculadora de 4×1000 en Colombia (2026 y 2027)</h1>
+      <div class="article-meta">
+        <span class="article-meta-pill">Impuestos y banca en Colombia</span>
+        <time datetime="2026-12-26">Publicado el 26 de diciembre de 2026</time>
+        <span aria-hidden="true">·</span>
+        <span>Por Función IF</span>
+        <span aria-hidden="true">·</span>
+        <span>Lectura: 5 min</span>
+      </div>
+      <h1>Calculadora de 4&#215;1000 en Colombia (2026 y 2027)</h1>
       <p>Calcula al instante cuánto te cuesta una transferencia, pago o retiro por GMF, descubre el monto máximo en giro inverso y revisa los topes exentos de 350 y 65 UVT.</p>
     </div>
   </section>
 
   <main>
     <div class="wrap calc-shell">
-      <section class="calc-card" aria-label="Calculadora interactiva de 4x1000">
-        <div>
-          <div class="field-label-row">
-            <label for="gmf-amount" class="field-label">Monto en pesos (COP)</label>
-            <div class="presets">
-              <button type="button" class="preset-btn" data-preset="200000">$200k</button>
-              <button type="button" class="preset-btn" data-preset="500000">$500k</button>
-              <button type="button" class="preset-btn" data-preset="1000000">$1M</button>
-              <button type="button" class="preset-btn" data-preset="5000000">$5M</button>
-              <button type="button" class="preset-btn" id="gmf-clear">Limpiar</button>
+      <section class="calc-card" aria-label="Simulador interactivo de 4x1000 estilo Lumen">
+        <!-- TARJETA AZUL INSTITUCIONAL REAL DE LUMEN -->
+        <div class="lumen-gmf-hero" aria-live="polite">
+          <div class="lgh-top">
+            <span class="lgh-kicker" id="res-label">TOTAL REAL A DEBITAR</span>
+            <button type="button" class="lgh-copy-btn" id="gmf-copy">Copiar</button>
+          </div>
+
+          <p class="lgh-amount" id="res-main">$ 1.004.000<span class="lgh-dec">,00</span></p>
+          <p class="lgh-deduct" id="res-deduct">50 % deducible en Renta: $ 2.000,00 (Art. 115 E.T.)</p>
+
+          <div class="lgh-metrics">
+            <div class="lgh-metric">
+              <span class="lgh-ico is-mint" aria-hidden="true">&#8599;</span>
+              <div class="lgh-m-copy">
+                <small id="res-base-lbl">Valor base</small>
+                <strong id="res-base">$ 1.000.000,00</strong>
+              </div>
+            </div>
+            <div class="lgh-metric">
+              <span class="lgh-ico is-rose" aria-hidden="true">&#8600;</span>
+              <div class="lgh-m-copy">
+                <small id="res-tax-lbl">Impuesto 4&#215;1000</small>
+                <strong id="res-tax">+$ 4.000,00</strong>
+              </div>
             </div>
           </div>
 
-          <div class="money-box">
-            <span class="money-sign">$</span>
-            <input type="text" id="gmf-amount" class="money-input" inputmode="decimal" autocomplete="off" value="1.000.000" aria-label="Monto en pesos colombianos">
-          </div>
-
-          <span class="field-label" style="display:block; margin-bottom:6px;">Modalidad de cálculo</span>
-          <div class="seg-group" role="tablist" aria-label="Modalidad de cálculo del 4x1000">
-            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-mode="add">Sumar aparte</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="deduct">Descontar</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="included">Ya incluido</button>
-          </div>
-          <small class="mode-caption" id="gmf-caption">Giras o pagas este monto y el banco debita el 4×1000 adicional.</small>
-
-          <div class="seg-group cols-4" role="group" aria-label="Tarifa por mil">
-            <button type="button" class="seg-btn" data-rate="1">1×1000</button>
-            <button type="button" class="seg-btn" data-rate="2">2×1000</button>
-            <button type="button" class="seg-btn" data-rate="3">3×1000</button>
-            <button type="button" class="seg-btn is-active" data-rate="4">4×1000</button>
-          </div>
-
-          <label class="toggle-row">
-            <div>
-              <strong>Redondear al peso entero</strong>
-              <small>Estándar bancario en Colombia (sin centavos)</small>
-            </div>
-            <input type="checkbox" id="gmf-round" checked>
-          </label>
-        </div>
-
-        <div class="result-panel" aria-live="polite">
-          <div>
-            <span class="res-kicker" id="res-label">Total que sale de tu cuenta</span>
-            <p class="res-main" id="res-main">$ 1.004.000</p>
-            <p class="res-sub" id="res-sub">Tarifa aplicada: 4×1000 (0,4%)</p>
-          </div>
-
-          <div class="res-breakdown">
-            <div class="res-metric">
-              <small id="res-base-lbl">Monto que llega</small>
-              <strong class="is-mint" id="res-base">$ 1.000.000</strong>
-            </div>
-            <div class="res-metric">
-              <small>Impuesto GMF</small>
-              <strong class="is-tax" id="res-tax">$ 4.000</strong>
-            </div>
-          </div>
-
-          <div class="uvt-box">
-            <div class="uvt-head">
-              <strong>Referencia de topes mensuales</strong>
+          <div class="lgh-uvt-bar">
+            <div class="lgh-uvt-head">
+              <span>Topes exentos (<span id="uvt-year-lbl">2026</span>)</span>
               <div class="year-pills" role="group" aria-label="Año UVT">
                 <button type="button" class="year-pill is-active" data-uvt-year="2026">2026</button>
                 <button type="button" class="year-pill" data-uvt-year="2027">2027*</button>
               </div>
             </div>
-            <div class="uvt-line">
-              <span>Cuenta exenta (350 UVT): <strong id="cap-350">$ 18.330.900</strong></span>
-              <span class="uvt-status is-ok" id="status-350">Dentro</span>
+            <div class="lgh-uvt-row">
+              <span>Ahorros (350 UVT): <strong id="cap-350">$ 18.330.900</strong></span>
+              <span class="lgh-uvt-pill" id="status-350">350 UVT/mes</span>
             </div>
-            <div class="uvt-line">
+            <div class="lgh-uvt-row">
               <span>Bajo monto (65 UVT): <strong id="cap-65">$ 3.404.310</strong></span>
-              <span class="uvt-status is-ok" id="status-65">Dentro</span>
+              <span class="lgh-uvt-pill" id="status-65">Dentro</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTROLES REALES DEL SIMULADOR LUMEN -->
+        <div class="lumen-gmf-controls">
+          <div class="lumen-amount-card">
+            <div class="field-label-row">
+              <label for="gmf-amount" class="field-label">Monto a calcular</label>
+              <div class="presets">
+                <button type="button" class="preset-btn" data-preset="200000">$200k</button>
+                <button type="button" class="preset-btn" data-preset="500000">$500k</button>
+                <button type="button" class="preset-btn" data-preset="1000000">$1M</button>
+                <button type="button" class="preset-btn" id="gmf-clear">Limpiar</button>
+              </div>
+            </div>
+            <div class="money-row">
+              <span class="money-sign">$</span>
+              <input type="text" id="gmf-amount" class="money-input" inputmode="decimal" autocomplete="off" value="1.000.000" aria-label="Monto en pesos colombianos">
             </div>
           </div>
 
-          <button type="button" class="copy-btn" id="gmf-copy">Copiar resultado</button>
+          <div class="seg-group" role="tablist" aria-label="Modalidad de cálculo del 4x1000">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-mode="add">Sumar aparte</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="deduct">Descontar</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="included">Ya incluido</button>
+          </div>
+          <small class="mode-caption" id="gmf-caption">Pagas o giras este monto y el banco cobra el impuesto por aparte.</small>
+
+          <div class="seg-group cols-4" role="group" aria-label="Tarifa por mil">
+            <button type="button" class="seg-btn" data-rate="1">1&#215;1000</button>
+            <button type="button" class="seg-btn" data-rate="2">2&#215;1000</button>
+            <button type="button" class="seg-btn" data-rate="3">3&#215;1000</button>
+            <button type="button" class="seg-btn is-active" data-rate="4">4&#215;1000</button>
+          </div>
+
+          <label class="toggle-row">
+            <div>
+              <strong>Redondear al peso entero</strong>
+              <small>Estándar bancario en Colombia (ej. $ 852,80 &#8594; $ 853)</small>
+            </div>
+            <span class="lumen-switch">
+              <input type="checkbox" id="gmf-round">
+              <span class="lumen-switch-track" aria-hidden="true"></span>
+            </span>
+          </label>
+
+          <div class="comp-head">
+            <span class="field-label">Comparativa por tarifa</span>
+            <small>Impuesto / Resultado</small>
+          </div>
+          <div class="comp-grid" id="gmf-comp-grid">
+            <button type="button" class="comp-card" data-comp-rate="1">
+              <span class="comp-rate">1&#215;1000</span>
+              <strong class="comp-tax" id="comp-tax-1">$ 1.000,00</strong>
+              <small class="comp-res" id="comp-res-1">$ 1.001.000,00</small>
+            </button>
+            <button type="button" class="comp-card" data-comp-rate="2">
+              <span class="comp-rate">2&#215;1000</span>
+              <strong class="comp-tax" id="comp-tax-2">$ 2.000,00</strong>
+              <small class="comp-res" id="comp-res-2">$ 1.002.000,00</small>
+            </button>
+            <button type="button" class="comp-card" data-comp-rate="3">
+              <span class="comp-rate">3&#215;1000</span>
+              <strong class="comp-tax" id="comp-tax-3">$ 3.000,00</strong>
+              <small class="comp-res" id="comp-res-3">$ 1.003.000,00</small>
+            </button>
+            <button type="button" class="comp-card is-active" data-comp-rate="4">
+              <span class="comp-rate">4&#215;1000</span>
+              <strong class="comp-tax" id="comp-tax-4">$ 4.000,00</strong>
+              <small class="comp-res" id="comp-res-4">$ 1.004.000,00</small>
+            </button>
+          </div>
         </div>
       </section>
     </div>
 
     <article class="wrap prose">
-      <h2>¿Cómo calcular el 4×1000 paso a paso?</h2>
-      <p>El <strong>4×1000</strong> —oficialmente llamado <strong>Gravamen a los Movimientos Financieros (GMF)</strong>— equivale a pagar <strong>$4 pesos por cada $1.000</strong> que retiras, pagas o transfieres desde una cuenta bancaria gravada en Colombia (es decir, el <strong>0,4%</strong> de la operación).</p>
+      <h2>¿Cómo calcular el 4&#215;1000 paso a paso?</h2>
+      <p>El <strong>4&#215;1000</strong>, conocido oficialmente como <strong>Gravamen a los Movimientos Financieros (GMF)</strong>, equivale a pagar <strong>$4 pesos por cada $1.000</strong> que retiras, pagas o transfieres desde una cuenta bancaria gravada en Colombia (es decir, el <strong>0,4%</strong> de la operación).</p>
 
       <div class="formula-box">
         <div class="formula-item">
           <small>Cálculo normal (sumar aparte)</small>
-          <code>4×1000 = Monto × 0,004</code>
+          <code>4&#215;1000 = Monto &#215; 0,004</code>
         </div>
         <div class="formula-item">
-          <small>Giro inverso (4×1000 ya incluido)</small>
-          <code>Monto máximo = Saldo ÷ 1,004</code>
+          <small>Giro inverso (4&#215;1000 ya incluido)</small>
+          <code>Monto máximo = Saldo &#247; 1,004</code>
         </div>
       </div>
 
       <h3>Ejemplo práctico con $1.000.000 COP</h3>
       <ul>
-        <li><strong>Si necesitas que a la otra persona le llegue $1.000.000 exacto:</strong> multiplicas 1.000.000 × 0,004 = <strong>$4.000</strong> de impuesto. Debes tener <strong>$1.004.000</strong> en tu cuenta para que el banco no rechace la operación.</li>
-        <li><strong>Si solo tienes $1.000.000 en la cuenta gravada y quieres vaciarla (giro inverso):</strong> divides 1.000.000 ÷ 1,004 = <strong>$996.016</strong>. Transfieres $996.016, el banco cobra $3.984 de GMF y el débito total cierra exacto en $1.000.000.</li>
+        <li><strong>Si necesitas que a la otra persona le llegue $1.000.000 exacto:</strong> multiplicas 1.000.000 &#215; 0,004 = <strong>$4.000</strong> de impuesto. Debes tener <strong>$1.004.000</strong> en tu cuenta para que el banco no rechace la operación.</li>
+        <li><strong>Si solo tienes $1.000.000 en la cuenta gravada y quieres vaciarla (giro inverso):</strong> divides 1.000.000 &#247; 1,004 = <strong>$996.016</strong>. Transfieres $996.016, el banco cobra $3.984 de GMF y el débito total cierra exacto en $1.000.000.</li>
       </ul>
 
-      <h2>Tabla rápida de referencia del 4×1000</h2>
+      <h2>Tabla rápida de referencia del 4&#215;1000</h2>
       <div class="table-wrap">
-        <table>
+        <table class="resp-table">
           <thead>
             <tr>
               <th>Monto base</th>
-              <th>Impuesto 4×1000</th>
+              <th>Impuesto 4&#215;1000</th>
               <th>Total debitado</th>
               <th>Máximo en giro inverso</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>$ 100.000</td><td>$ 400</td><td>$ 100.400</td><td>$ 99.602</td></tr>
-            <tr><td>$ 500.000</td><td>$ 2.000</td><td>$ 502.000</td><td>$ 498.008</td></tr>
-            <tr><td>$ 1.000.000</td><td>$ 4.000</td><td>$ 1.004.000</td><td>$ 996.016</td></tr>
-            <tr><td>$ 3.000.000</td><td>$ 12.000</td><td>$ 3.012.000</td><td>$ 2.988.048</td></tr>
-            <tr><td>$ 5.000.000</td><td>$ 20.000</td><td>$ 5.020.000</td><td>$ 4.980.080</td></tr>
-            <tr><td>$ 10.000.000</td><td>$ 40.000</td><td>$ 10.040.000</td><td>$ 9.960.159</td></tr>
+            <tr>
+              <td class="num" data-label="Monto base">$ 100.000</td>
+              <td class="num" data-label="Impuesto 4×1000">$ 400</td>
+              <td class="num" data-label="Total debitado">$ 100.400</td>
+              <td class="num" data-label="Máx. giro inverso">$ 99.602</td>
+            </tr>
+            <tr>
+              <td class="num" data-label="Monto base">$ 500.000</td>
+              <td class="num" data-label="Impuesto 4×1000">$ 2.000</td>
+              <td class="num" data-label="Total debitado">$ 502.000</td>
+              <td class="num" data-label="Máx. giro inverso">$ 498.008</td>
+            </tr>
+            <tr>
+              <td class="num" data-label="Monto base">$ 1.000.000</td>
+              <td class="num" data-label="Impuesto 4×1000">$ 4.000</td>
+              <td class="num" data-label="Total debitado">$ 1.004.000</td>
+              <td class="num" data-label="Máx. giro inverso">$ 996.016</td>
+            </tr>
+            <tr>
+              <td class="num" data-label="Monto base">$ 3.000.000</td>
+              <td class="num" data-label="Impuesto 4×1000">$ 12.000</td>
+              <td class="num" data-label="Total debitado">$ 3.012.000</td>
+              <td class="num" data-label="Máx. giro inverso">$ 2.988.048</td>
+            </tr>
+            <tr>
+              <td class="num" data-label="Monto base">$ 5.000.000</td>
+              <td class="num" data-label="Impuesto 4×1000">$ 20.000</td>
+              <td class="num" data-label="Total debitado">$ 5.020.000</td>
+              <td class="num" data-label="Máx. giro inverso">$ 4.980.080</td>
+            </tr>
+            <tr>
+              <td class="num" data-label="Monto base">$ 10.000.000</td>
+              <td class="num" data-label="Impuesto 4×1000">$ 40.000</td>
+              <td class="num" data-label="Total debitado">$ 10.040.000</td>
+              <td class="num" data-label="Máx. giro inverso">$ 9.960.159</td>
+            </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Topes exentos del 4×1000 en Colombia (2026 y 2027)</h2>
-      <p>Según el artículo 879 del Estatuto Tributario, las personas naturales cuentan con exenciones mensuales medidas en <strong>UVT (Unidad de Valor Tributario)</strong>. Si superas el límite dentro del mismo mes calendario, el banco empieza a cobrar el 4×1000 únicamente sobre el monto excedente.</p>
+      <h2>Topes exentos del 4&#215;1000 en Colombia (2026 y 2027)</h2>
+      <p>Según el artículo 879 del Estatuto Tributario, las personas naturales cuentan con exenciones mensuales medidas en <strong>UVT (Unidad de Valor Tributario)</strong>. Si superas el límite dentro del mismo mes calendario, el banco empieza a cobrar el 4&#215;1000 únicamente sobre el monto excedente.</p>
 
       <div class="table-wrap">
-        <table>
+        <table class="resp-table">
           <thead>
             <tr>
               <th>Tipo de producto</th>
@@ -428,16 +794,16 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Cuenta de ahorros marcada exenta</strong></td>
-              <td>350 UVT / mes</td>
-              <td>$ 18.330.900</td>
-              <td>$ 19.485.550</td>
+              <td data-label="Producto">Cuenta de ahorros marcada exenta</td>
+              <td class="num" data-label="Tope mensual">350 UVT / mes</td>
+              <td class="num" data-label="2026 (UVT $52.374)">$ 18.330.900</td>
+              <td class="num" data-label="2027* (UVT $55.673)">$ 19.485.550</td>
             </tr>
             <tr>
-              <td><strong>Depósito de bajo monto / billetera digital</strong></td>
-              <td>65 UVT / mes</td>
-              <td>$ 3.404.310</td>
-              <td>$ 3.618.745</td>
+              <td data-label="Producto">Depósito de bajo monto / billetera</td>
+              <td class="num" data-label="Tope mensual">65 UVT / mes</td>
+              <td class="num" data-label="2026 (UVT $52.374)">$ 3.404.310</td>
+              <td class="num" data-label="2027* (UVT $55.673)">$ 3.618.745</td>
             </tr>
           </tbody>
         </table>
@@ -445,10 +811,10 @@
       <p style="font-size:0.79rem; color:var(--ink-3);">*UVT 2026 oficial fijada mediante Resolución DIAN 000238 de 2025 ($52.374). UVT 2027 ($55.673) basada en el proyecto de resolución publicado por la DIAN en noviembre de 2026.</p>
 
       <div class="note-box">
-        <strong>Consejo práctico para ahorrar dinero en 4×1000:</strong> marca como exenta la cuenta de ahorros desde la cual pagas tus gastos fijos y transferencias más grandes del mes, y evita mover el mismo dinero entre cuentas propias de distintos bancos si alguna está gravada.
+        <strong>Consejo práctico para ahorrar dinero en 4&#215;1000:</strong> marca como exenta la cuenta de ahorros desde la cual pagas tus gastos fijos y transferencias más grandes del mes, y evita mover el mismo dinero entre cuentas propias de distintos bancos si alguna está gravada.
       </div>
 
-      <h2>Preguntas frecuentes sobre el 4×1000</h2>
+      <h2>Preguntas frecuentes sobre el 4&#215;1000</h2>
       <div class="faq-list">
         <details class="faq-item">
           <summary>
@@ -494,7 +860,7 @@
       <section class="lumen-cta" aria-label="Controla tu 4x1000 automáticamente con Lumen">
         <div>
           <h2>Controla tu tope de 350 y 65 UVT automáticamente en Lumen</h2>
-          <p>En <strong>Lumen</strong> marcas tu cuenta exenta y tus billeteras una sola vez: la app calcula tu consumo mensual de 4×1000, te avisa antes de cruzar el tope y ajusta transferencias en giro inverso con un toque — 100% sin internet y sin claves bancarias.</p>
+          <p>En <strong>Lumen</strong> marcas tu cuenta exenta y tus billeteras una sola vez: la app calcula tu consumo mensual de 4&#215;1000, te avisa antes de cruzar el tope y ajusta transferencias en giro inverso con un toque, 100% sin internet y sin claves bancarias.</p>
         </div>
         <div class="cta-actions">
           <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="btn-mint" data-track="blog_4x1000_cta_play">Descargar en Google Play</a>
@@ -531,16 +897,18 @@
   <script>
     (function () {
       var UVT = { 2026: 52374, 2027: 55673 };
-      var state = { mode: 'add', rate: 4, round: true, year: 2026 };
+      var state = { mode: 'add', rate: 4, round: false, year: 2026 };
 
       var inp = document.getElementById('gmf-amount');
       var captionEl = document.getElementById('gmf-caption');
       var resLabel = document.getElementById('res-label');
       var resMain = document.getElementById('res-main');
-      var resSub = document.getElementById('res-sub');
+      var resDeduct = document.getElementById('res-deduct');
       var resBaseLbl = document.getElementById('res-base-lbl');
       var resBase = document.getElementById('res-base');
+      var resTaxLbl = document.getElementById('res-tax-lbl');
       var resTax = document.getElementById('res-tax');
+      var uvtYearLbl = document.getElementById('uvt-year-lbl');
       var cap350El = document.getElementById('cap-350');
       var cap65El = document.getElementById('cap-65');
       var st350El = document.getElementById('status-350');
@@ -568,30 +936,23 @@
         });
       }
 
-      function update() {
-        var amt = parseCop(inp.value);
-        var factor = state.rate / 1000;
+      function compute(amt, rate, mode, roundPeso) {
+        var factor = rate / 1000;
         var base = amt;
         var tax = 0;
         var mainVal = 0;
 
-        if (state.mode === 'add') {
-          tax = amt * factor;
-          if (state.round) tax = Math.round(tax);
+        if (mode === 'add') {
+          tax = roundPeso ? Math.round(amt * factor) : (amt * factor);
           mainVal = amt + tax;
-          captionEl.textContent = 'Giras o pagas este monto y el banco debita el ' + state.rate + '×1000 adicional.';
-          resLabel.textContent = 'Total que sale de tu cuenta';
-          resBaseLbl.textContent = 'Monto que llega';
-        } else if (state.mode === 'deduct') {
-          tax = amt * factor;
-          if (state.round) tax = Math.round(tax);
+          base = amt;
+        } else if (mode === 'deduct') {
+          tax = roundPeso ? Math.round(amt * factor) : (amt * factor);
           mainVal = Math.max(0, amt - tax);
-          captionEl.textContent = 'Restas el ' + state.rate + '×1000 directamente sobre el valor ingresado para saber cuánto te queda libre.';
-          resLabel.textContent = 'Valor libre tras descontar GMF';
-          resBaseLbl.textContent = 'Monto ingresado';
+          base = amt;
         } else {
           var rawBase = amt / (1 + factor);
-          if (state.round) {
+          if (roundPeso) {
             var sendAmt = Math.round(rawBase);
             if (sendAmt + Math.round(sendAmt * factor) > amt && sendAmt > 0) {
               sendAmt -= 1;
@@ -604,32 +965,80 @@
             tax = amt - rawBase;
             base = amt;
           }
-          captionEl.textContent = 'Giro inverso: monto máximo que puedes enviar para que el total debitado no supere tu saldo.';
-          resLabel.textContent = 'Monto máximo a enviar';
+        }
+        return { mainVal: mainVal, base: base, tax: tax };
+      }
+
+      function renderHeroAmount(num) {
+        if (state.round) {
+          resMain.textContent = fmtCop(num, 0);
+          return;
+        }
+        var formatted = fmtCop(num, 2);
+        var parts = formatted.split(',');
+        resMain.innerHTML = parts[0] + '<span class="lgh-dec">,' + (parts[1] || '00') + '</span>';
+      }
+
+      function syncRateUI() {
+        document.querySelectorAll('[data-rate]').forEach(function (b) {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-rate')) === state.rate);
+        });
+        document.querySelectorAll('[data-comp-rate]').forEach(function (c) {
+          c.classList.toggle('is-active', Number(c.getAttribute('data-comp-rate')) === state.rate);
+        });
+      }
+
+      function update() {
+        var amt = parseCop(inp.value);
+        var dec = state.round ? 0 : 2;
+        var res = compute(amt, state.rate, state.mode, state.round);
+        var taxSign = state.mode === 'add' ? '+' : '-';
+
+        if (state.mode === 'add') {
+          captionEl.textContent = 'Pagas o giras este monto y el banco cobra el impuesto por aparte.';
+          resLabel.textContent = 'TOTAL REAL A DEBITAR';
+          resBaseLbl.textContent = 'Valor base';
+        } else if (state.mode === 'deduct') {
+          captionEl.textContent = 'Restas el ' + state.rate + '×1000 sobre el monto ingresado para ver cuánto queda libre.';
+          resLabel.textContent = 'VALOR LIBRE TRAS GMF';
+          resBaseLbl.textContent = 'Monto ingresado';
+        } else {
+          captionEl.textContent = 'Giro inverso: monto máximo a enviar para que el total debitado no supere tu saldo.';
+          resLabel.textContent = 'MONTO MÁXIMO A ENVIAR';
           resBaseLbl.textContent = 'Total debitado';
         }
 
-        var dec = state.round ? 0 : 2;
-        resMain.textContent = fmtCop(mainVal, dec);
-        resBase.textContent = fmtCop(base, dec);
-        resTax.textContent = fmtCop(tax, dec);
-        resSub.textContent = 'Tarifa aplicada: ' + state.rate + '×1000 (' + (state.rate / 10).toLocaleString('es-CO') + '%)';
+        renderHeroAmount(res.mainVal);
+        var ded50 = state.round ? Math.round(res.tax * 0.5) : (res.tax * 0.5);
+        resDeduct.textContent = '50 % deducible en Renta: ' + fmtCop(ded50, dec) + ' (Art. 115 E.T.)';
+        resBase.textContent = fmtCop(res.base, dec);
+        resTaxLbl.textContent = 'Impuesto ' + state.rate + '×1000';
+        resTax.textContent = taxSign + fmtCop(res.tax, dec);
+
+        [1, 2, 3, 4].forEach(function (r) {
+          var c = compute(amt, r, state.mode, state.round);
+          var taxEl = document.getElementById('comp-tax-' + r);
+          var resEl = document.getElementById('comp-res-' + r);
+          if (taxEl) taxEl.textContent = fmtCop(c.tax, dec);
+          if (resEl) resEl.textContent = fmtCop(c.mainVal, dec);
+        });
 
         var uvtVal = UVT[state.year] || 52374;
         var c350 = 350 * uvtVal;
         var c65 = 65 * uvtVal;
+        uvtYearLbl.textContent = String(state.year);
         cap350El.textContent = fmtCop(c350, 0);
         cap65El.textContent = fmtCop(c65, 0);
 
-        var checkAmt = state.mode === 'included' ? mainVal : amt;
+        var checkAmt = state.mode === 'included' ? res.mainVal : amt;
         var over350 = checkAmt > c350;
         var over65 = checkAmt > c65;
-        st350El.textContent = over350 ? 'Excede +' + fmtCop(checkAmt - c350, 0) : 'Dentro';
-        st350El.className = 'uvt-status ' + (over350 ? 'is-over' : 'is-ok');
-        st65El.textContent = over65 ? 'Excede +' + fmtCop(checkAmt - c65, 0) : 'Dentro';
-        st65El.className = 'uvt-status ' + (over65 ? 'is-over' : 'is-ok');
+        st350El.textContent = over350 ? 'Excede 350 UVT' : '350 UVT/mes';
+        st350El.className = 'lgh-uvt-pill' + (over350 ? ' is-over' : '');
+        st65El.textContent = over65 ? 'Excede 65 UVT' : 'Dentro';
+        st65El.className = 'lgh-uvt-pill' + (over65 ? ' is-over' : '');
 
-        lastSummary = 'Calculadora ' + state.rate + 'x1000 (Lumen) | ' + resLabel.textContent + ': ' + resMain.textContent + ' | Impuesto GMF: ' + resTax.textContent + ' | Base: ' + resBase.textContent;
+        lastSummary = 'Simulador ' + state.rate + 'x1000 (Lumen) | ' + resLabel.textContent + ': ' + fmtCop(res.mainVal, dec) + ' | Valor base: ' + fmtCop(res.base, dec) + ' | Impuesto: ' + fmtCop(res.tax, dec) + ' | 50% deducible Renta: ' + fmtCop(ded50, dec);
       }
 
       inp.addEventListener('input', function () {
@@ -666,12 +1075,10 @@
         });
       });
 
-      document.querySelectorAll('[data-rate]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.rate = Number(btn.getAttribute('data-rate')) || 4;
-          document.querySelectorAll('[data-rate]').forEach(function (b) {
-            b.classList.toggle('is-active', b === btn);
-          });
+      document.querySelectorAll('[data-rate], [data-comp-rate]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          state.rate = Number(el.getAttribute('data-rate') || el.getAttribute('data-comp-rate')) || 4;
+          syncRateUI();
           update();
         });
       });
@@ -694,11 +1101,12 @@
       copyBtn.addEventListener('click', function () {
         if (!navigator.clipboard) return;
         navigator.clipboard.writeText(lastSummary).then(function () {
-          copyBtn.textContent = 'Copiado al portapapeles';
-          setTimeout(function () { copyBtn.textContent = 'Copiar resultado'; }, 1800);
+          copyBtn.textContent = 'Copiado';
+          setTimeout(function () { copyBtn.textContent = 'Copiar'; }, 1600);
         }).catch(function () {});
       });
 
+      syncRateUI();
       update();
     })();
   </script>
