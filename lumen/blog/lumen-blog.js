@@ -1,15 +1,12 @@
 (function () {
     'use strict';
 
-    // URL de tu Web App de Google Apps Script (terminada en /exec)
     var SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyMzOIn-D3m9UTY8Ir6WRzmX6dWnVqS-EaX0zPnaeywMMETrBv4bGJAWCNDeyQcbIqy/exec';
 
-    // Configuracion editorial de contadores publicos
-    var SHOW_DISLIKE_COUNT = false;      // Cambia a true si deseas mostrar tambien el numero de "Falta algo"
-    var MIN_VOTES_TO_SHOW = 1;           // Muestra cifras desde este minimo (evita mostrar "0")
-    var SHOW_ZERO_HINT_ON_INDEX = true;  // Muestra invitacion discreta en portada cuando aun va en 0 votos
-    var COUNTS_CACHE_KEY = 'lumen_blog_counts_cache_v1';
-    var COUNTS_CACHE_TTL_MS = 45000;
+    var SHOW_DISLIKE_COUNT = false;
+    var MIN_VOTES_TO_SHOW = 1;
+    var SHOW_ZERO_HINT_ON_INDEX = true;
+    var COUNTS_CACHE_KEY = 'lumen_blog_counts_cache_v2';
 
     var mount = document.getElementById('lumen-blog-feedback');
     var indexCards = document.querySelectorAll('.featured-card[href]');
@@ -60,7 +57,7 @@
 
     function readCountsCache() {
         try {
-            var raw = sessionStorage.getItem(COUNTS_CACHE_KEY);
+            var raw = localStorage.getItem(COUNTS_CACHE_KEY);
             if (!raw) return null;
             var parsed = JSON.parse(raw);
             if (!parsed || typeof parsed.counts !== 'object') return null;
@@ -72,7 +69,7 @@
 
     function writeCountsCache(countsMap) {
         try {
-            sessionStorage.setItem(COUNTS_CACHE_KEY, JSON.stringify({
+            localStorage.setItem(COUNTS_CACHE_KEY, JSON.stringify({
                 at: Date.now(),
                 counts: countsMap || {}
             }));
@@ -89,27 +86,57 @@
         return map;
     }
 
+    function fetchCountsViaJsonp(onDone) {
+        if (!SHEETS_WEBHOOK_URL || SHEETS_WEBHOOK_URL.indexOf('https://script.google.com/') !== 0) return;
+        var cbName = '__lumenBlogCb_' + Date.now() + Math.floor(Math.random() * 1000);
+        var scriptEl = document.createElement('script');
+        var timer = setTimeout(cleanup, 8000);
+
+        function cleanup() {
+            clearTimeout(timer);
+            try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+            if (scriptEl && scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+        }
+
+        window[cbName] = function (res) {
+            cleanup();
+            if (res && res.ok && res.counts && typeof res.counts === 'object') {
+                writeCountsCache(res.counts);
+                onDone(res.counts, false);
+            }
+        };
+
+        var sep = SHEETS_WEBHOOK_URL.indexOf('?') === -1 ? '?' : '&';
+        scriptEl.src = SHEETS_WEBHOOK_URL + sep + 'action=counts&callback=' + cbName + '&_t=' + Date.now();
+        scriptEl.async = true;
+        scriptEl.onerror = cleanup;
+        document.head.appendChild(scriptEl);
+    }
+
     function fetchLiveCounts(onDone) {
         var cached = readCountsCache();
         if (cached && cached.counts) {
             onDone(cached.counts, true);
-            if ((Date.now() - (Number(cached.at) || 0)) < COUNTS_CACHE_TTL_MS) {
-                return;
-            }
         }
         if (!SHEETS_WEBHOOK_URL || SHEETS_WEBHOOK_URL.indexOf('https://script.google.com/') !== 0) {
             return;
         }
         var sep = SHEETS_WEBHOOK_URL.indexOf('?') === -1 ? '?' : '&';
-        fetch(SHEETS_WEBHOOK_URL + sep + 'action=counts', { method: 'GET' })
-            .then(function (r) { return r.json(); })
+        var url = SHEETS_WEBHOOK_URL + sep + 'action=counts&_t=' + Date.now();
+        fetch(url, { method: 'GET', cache: 'no-store' })
+            .then(function (r) {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            })
             .then(function (res) {
                 if (res && res.ok && res.counts && typeof res.counts === 'object') {
                     writeCountsCache(res.counts);
                     onDone(res.counts, false);
                 }
             })
-            .catch(function () {});
+            .catch(function () {
+                fetchCountsViaJsonp(onDone);
+            });
     }
 
     function extractSlugFromHref(href) {
@@ -201,6 +228,17 @@
 
     injectSharedStyles();
     var registeredCards = initIndexCards();
+
+    window.addEventListener('storage', function (ev) {
+        if (ev && ev.key === COUNTS_CACHE_KEY && ev.newValue) {
+            try {
+                var parsed = JSON.parse(ev.newValue);
+                if (parsed && parsed.counts) {
+                    renderIndexCardsCounts(registeredCards, parsed.counts);
+                }
+            } catch (_) {}
+        }
+    });
 
     if (!mount) {
         fetchLiveCounts(function (countsMap) {
