@@ -135,7 +135,7 @@
         }
 
         if (getAssetEnv() === 'blog_web') {
-            var toolBtn = e.target.closest('[data-mode], [data-rate], [data-comp-rate], [data-uvt-year], [data-btype], [data-rule], #gmf-copy, #bud-copy, #gmf-clear');
+            var toolBtn = e.target.closest('[data-mode], [data-rate], [data-comp-rate], [data-uvt-year], [data-btype], [data-rule], #gmf-copy, #bud-copy, #gmf-clear, #ref-copy, #ref-clear');
             if (toolBtn) {
                 var action = toolBtn.id ||
                     (toolBtn.hasAttribute('data-mode') ? 'mode_' + toolBtn.getAttribute('data-mode') :
