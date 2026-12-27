@@ -48,6 +48,13 @@
         "blogPost": [
           {
             "@type": "BlogPosting",
+            "headline": "Ley 2646 de 2026 (Ley de Rescate Económico): así cambia tu bolsillo en 2027",
+            "url": "https://www.funcionif.co/lumen/blog/ley-2646-reforma-tributaria-2027/",
+            "datePublished": "2026-12-26",
+            "dateModified": "2026-12-26"
+          },
+          {
+            "@type": "BlogPosting",
             "headline": "Calculadora de 4x1000 en Colombia (2026 y 2027): cómo calcularlo y topes exentos",
             "url": "https://www.funcionif.co/lumen/blog/calculadora-4x1000/",
             "datePublished": "2026-12-26",
@@ -163,6 +170,19 @@
     }
     .featured-card > * { min-width: 0; }
     .featured-card:hover { transform: translateY(-3px); box-shadow: 0 22px 48px rgba(11, 15, 25, 0.08); }
+    .featured-card.is-pinned {
+      border-color: rgba(0, 196, 159, 0.45);
+      border-left: 4px solid var(--mint);
+    }
+    .pin-label {
+      padding: 0 10px 0 0;
+      border-right: 1px solid rgba(0, 51, 170, 0.22);
+      color: var(--sapphire);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
     .card-kicker {
       display: flex;
       flex-wrap: wrap;
@@ -433,12 +453,60 @@
     <div class="wrap">
       <div class="filter-bar" role="tablist" aria-label="Filtrar artículos por tema">
         <button type="button" class="filter-btn is-active" data-filter="all" aria-selected="true">Todos</button>
+        <button type="button" class="filter-btn" data-filter="reforma" aria-selected="false">Reforma 2027</button>
         <button type="button" class="filter-btn" data-filter="calculadoras" aria-selected="false">Calculadoras Colombia</button>
         <button type="button" class="filter-btn" data-filter="presupuesto" aria-selected="false">Presupuesto y Ahorro</button>
         <button type="button" class="filter-btn" data-filter="deudas" aria-selected="false">Deudas y Nómina</button>
       </div>
 
       <div class="published-stack">
+        <!-- ARTÍCULO FIJADO #1: LEY 2646 DE 2026 (REFORMA TRIBUTARIA) -->
+        <a href="./ley-2646-reforma-tributaria-2027/" class="featured-card is-pinned" data-cat="reforma" data-pinned="true">
+          <div class="featured-copy">
+            <div class="card-kicker">
+              <span class="pin-label">Fijado</span>
+              <span class="pill-live">Simulador 2026 vs. 2027</span>
+              <span>Reforma Tributaria Colombia</span>
+            </div>
+            <h2>Ley 2646 de 2026 (Ley de Rescate Económico): así cambia tu bolsillo en 2027</h2>
+            <p>Guía clara sobre la reforma sancionada el 24 de diciembre de 2026 con simulador de salario neto, salud progresiva (4% a 6,5%), retefuente desde 65 UVT, contratistas, compras hasta USD 200 y fin del impuesto al patrimonio.</p>
+            <div class="meta-row">
+              <time datetime="2026-12-26">Publicado: 26 dic 2026</time>
+              <span>Lectura: 8 min</span>
+              <span class="read-cta">Abrir guía y simulador &#8594;</span>
+            </div>
+          </div>
+
+          <div class="featured-preview" aria-hidden="true">
+            <div class="fp-top">
+              <span class="fp-label">Ejemplo salario $ 8.000.000</span>
+              <span class="fp-pill">Simular &#8599;</span>
+            </div>
+            <p class="fp-num">-$ 269.919<span class="fp-dec">/mes</span></p>
+            <p class="fp-deduct">Salud 5,5% (+$ 120.000) y Retefuente (+$ 149.919)</p>
+            <div class="fp-metrics">
+              <div class="fp-m">
+                <span class="fp-ico is-blue">&#8599;</span>
+                <div class="fp-m-copy">
+                  <small>Neto 2026</small>
+                  <strong>$ 7.247.498</strong>
+                </div>
+              </div>
+              <div class="fp-m">
+                <span class="fp-ico is-mint">&#8600;</span>
+                <div class="fp-m-copy">
+                  <small>Neto 2027</small>
+                  <strong>$ 6.977.579</strong>
+                </div>
+              </div>
+            </div>
+            <div class="fp-foot">
+              <span>Patrimonio 2027: <strong>0% (Derogado)</strong></span>
+              <span class="fp-uvt">Ley 2646</span>
+            </div>
+          </div>
+        </a>
+
         <!-- ARTÍCULO 1: CALCULADORA 4X1000 -->
         <a href="./calculadora-4x1000/" class="featured-card" data-cat="calculadoras">
           <div class="featured-copy">

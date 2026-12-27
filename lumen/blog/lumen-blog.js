@@ -41,9 +41,11 @@
             '.lbf-sub{margin:3px 0 0 0;font-size:0.80rem;color:var(--ink-2,#475569);}',
             '.lbf-votes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}',
             '.lbf-vote-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:12px;border:1.5px solid var(--line-strong,rgba(15,23,42,0.16));background:var(--white,#FFFFFF);color:var(--ink,#0B0F19);font-size:0.81rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:border-color 0.16s ease,background-color 0.16s ease,color 0.16s ease;}',
-            '.lbf-vote-btn:hover{border-color:var(--ink,#0B0F19);}',
+            '.lbf-vote-btn:not(:disabled):hover{border-color:var(--ink,#0B0F19);}',
             '.lbf-vote-btn.is-up{border-color:#00C49F;background:#F0FAF7;color:#047857;}',
             '.lbf-vote-btn.is-down{border-color:#0033AA;background:#F2F6FC;color:#0033AA;}',
+            '.lbf-vote-btn:disabled{cursor:default;opacity:0.42;}',
+            '.lbf-vote-btn.is-up:disabled,.lbf-vote-btn.is-down:disabled{opacity:1;}',
             '.lbf-vote-btn svg{width:16px;height:16px;flex-shrink:0;}',
             '.lbf-form{margin-top:16px;padding-top:16px;border-top:1px solid var(--line,rgba(15,23,42,0.09));display:none;flex-direction:column;gap:10px;}',
             '.lbf-form.is-open{display:flex;}',
@@ -138,16 +140,21 @@
     function renderVoteUI() {
         var isUp = saved.vote === 'up';
         var isDown = saved.vote === 'down';
+        var hasVoted = Boolean(saved.vote);
+
         btnUp.classList.toggle('is-up', isUp);
         btnUp.setAttribute('aria-pressed', isUp ? 'true' : 'false');
+        btnUp.disabled = hasVoted;
+
         btnDown.classList.toggle('is-down', isDown);
         btnDown.setAttribute('aria-pressed', isDown ? 'true' : 'false');
+        btnDown.disabled = hasVoted;
 
         if (saved.commented) {
             formEl.classList.remove('is-open');
             statusEl.textContent = 'Gracias por tu opinión. La leemos directamente para mejorar el blog.';
             statusEl.classList.add('is-visible');
-        } else if (saved.vote) {
+        } else if (hasVoted) {
             promptEl.textContent = isDown
                 ? '¿Qué faltó o qué podríamos explicar mejor? (opcional)'
                 : '¡Gracias! Si quieres, déjanos una sugerencia o qué otra calculadora te serviría (opcional):';
@@ -157,8 +164,8 @@
 
     [btnUp, btnDown].forEach(function (btn) {
         btn.addEventListener('click', function () {
+            if (saved.vote) return;
             var v = btn.getAttribute('data-lbf-vote');
-            if (saved.vote === v) return;
             saved.vote = v;
             persistState();
             renderVoteUI();

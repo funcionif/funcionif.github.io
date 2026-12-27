@@ -387,7 +387,7 @@
     .comp-res { font-size: 0.67rem; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     /* Contenido editorial */
-    .prose { max-width: 780px; margin: 0 auto 56px auto; }
+    .prose { margin: 0 auto 56px auto; }
     .prose h2 { margin: 38px 0 12px 0; font-size: clamp(1.3rem, 2.4vw, 1.72rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.18; }
     .prose h3 { margin: 22px 0 8px 0; font-size: 1.04rem; font-weight: 800; }
     .prose p { margin: 0 0 14px 0; font-size: 0.94rem; color: var(--ink-2); }
@@ -417,11 +417,108 @@
     .faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--sapphire); }
     .faq-ans { padding: 0 2px 18px 2px; font-size: 0.88rem; color: var(--ink-2); }
 
-    .lumen-cta { margin-top: 42px; padding: 30px; border-radius: var(--radius-xl); background: var(--obsidian); color: var(--white); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-    .lumen-cta h2 { margin: 0 0 6px 0; font-size: clamp(1.18rem, 2.3vw, 1.35rem); color: var(--white); }
-    .lumen-cta p { margin: 0; font-size: 0.87rem; color: rgba(248, 250, 252, 0.78); max-width: 500px; }
+    /* === LUMEN_CTA_3D_START === */
+    .lumen-cta {
+      margin: 56px 0 54px 0;
+      padding: 32px 84px 32px 40px;
+      border-radius: var(--radius-xl);
+      background: var(--obsidian);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 224px;
+      align-items: center;
+      gap: 32px;
+      position: relative;
+      overflow: visible;
+    }
+    .lumen-cta-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+    .lumen-cta h2 { margin: 0 0 8px 0; font-size: clamp(1.18rem, 2.3vw, 1.42rem); color: var(--white); line-height: 1.2; }
+    .lumen-cta p { margin: 0; font-size: 0.88rem; color: rgba(248, 250, 252, 0.78); max-width: 590px; line-height: 1.6; }
     .lumen-cta strong { color: var(--white); }
-    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .lumen-cta-visual {
+      position: relative;
+      align-self: stretch;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .lumen-cta-visual::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin-top: 150px;
+      width: 154px;
+      height: 24px;
+      transform: translateX(-58%) rotate(5deg);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.32) 0%, rgba(15, 23, 42, 0.13) 48%, rgba(15, 23, 42, 0) 76%);
+      filter: blur(4px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .lumen-device-generic {
+      position: relative;
+      z-index: 2;
+      margin: -96px 0 -100px 0;
+      width: 156px;
+      padding: 4.5px;
+      border-radius: 25px;
+      background: #090B10;
+      border: 1.5px solid #8E939A;
+      transform: perspective(940px) rotateY(-22deg) rotateX(9deg) rotateZ(7.5deg);
+      box-shadow:
+        1px 0.5px 0 #7C8087,
+        2px 1px 0 #9CA0A7,
+        3px 1.5px 0 #B4B8BF,
+        4px 2px 0 #A7ABB2,
+        5px 2.5px 0 #8E9299,
+        6px 3px 0 #6D7178,
+        7px 3.8px 0 #464A51,
+        12px 18px 26px rgba(0, 0, 0, 0.36);
+      transition: transform 0.34s var(--ease), box-shadow 0.34s var(--ease);
+      flex-shrink: 0;
+    }
+    .lumen-device-generic::before {
+      content: "";
+      position: absolute;
+      inset: 4.5px;
+      border-radius: 20px;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(255, 255, 255, 0) 38%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .lumen-cta:hover .lumen-device-generic {
+      transform: perspective(940px) rotateY(-18deg) rotateX(7deg) rotateZ(6deg) translateY(-4px);
+    }
+    .lumen-device-generic img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      background: var(--white);
+    }
+    @media (max-width: 860px) {
+      .lumen-cta {
+        margin: 38px 0 12px 0;
+        padding: 28px 22px 32px 22px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+      }
+      .lumen-cta-visual::after { display: none; }
+      .lumen-device-generic {
+        margin: 4px auto 0 auto;
+        width: min(168px, 60vw);
+        transform: perspective(940px) rotateY(-16deg) rotateX(6deg) rotateZ(4deg);
+      }
+      .lumen-cta:hover .lumen-device-generic {
+        transform: perspective(940px) rotateY(-16deg) rotateX(6deg) rotateZ(4deg);
+      }
+    }
+    /* === LUMEN_CTA_3D_END === */
     .btn-mint, .btn-outline-light { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 999px; font-size: 0.83rem; text-decoration: none; text-align: center; }
     .btn-mint { background: var(--mint); color: var(--obsidian); font-weight: 800; }
     .btn-outline-light { border: 1px solid rgba(255, 255, 255, 0.34); color: var(--white); font-weight: 700; }
@@ -861,13 +958,18 @@
       <div id="lumen-blog-feedback" data-article="calculadora-4x1000"></div>
 
       <section class="lumen-cta" aria-label="Controla tu 4x1000 automáticamente con Lumen">
-        <div>
+        <div class="lumen-cta-copy">
           <h2>Controla tu tope de 350 y 65 UVT automáticamente en Lumen</h2>
           <p>En <strong>Lumen</strong> marcas tu cuenta exenta y tus billeteras una sola vez: la app calcula tu consumo mensual de 4&#215;1000, te avisa antes de cruzar el tope y ajusta transferencias en giro inverso con un toque, 100% sin internet y sin claves bancarias.</p>
-        </div>
-        <div class="cta-actions">
-          <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="btn-mint" data-track="blog_4x1000_cta_play">Descargar en Google Play</a>
+          <div class="cta-actions">
+            <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="btn-mint" data-track="blog_4x1000_cta_play">Descargar en Google Play</a>
           <a href="https://www.funcionif.co/lumen-demo/" class="btn-outline-light" data-track="blog_4x1000_cta_demo">Probar demo web</a>
+          </div>
+        </div>
+        <div class="lumen-cta-visual">
+          <figure class="lumen-device-generic">
+            <img src="../../img/blog-4x1000.jpg" alt="Simulador nativo de 4x1000 y tope de 350 UVT dentro de la app Lumen" width="502" height="1024" loading="lazy" decoding="async">
+          </figure>
         </div>
       </section>
     </article>
