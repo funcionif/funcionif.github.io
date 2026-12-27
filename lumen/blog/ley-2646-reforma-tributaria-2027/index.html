@@ -879,6 +879,159 @@
       .lumen-opt-pill { font-size: 0.67rem; padding: 7px 6px; gap: 5px; }
     }
     /* === LUMEN_SIM_PARITY_CSS_END === */
+    /* === LUMEN_PC_LAYOUT_START === */
+    .calc-card {
+      align-items: stretch;
+      row-gap: 18px;
+    }
+    .lumen-tax-hero {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .lth-head-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .lumen-controls {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+    .lumen-scales-dock {
+      grid-column: 1 / -1;
+      padding-top: 16px;
+      border-top: 1px solid var(--line, rgba(15, 23, 42, 0.09));
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+    }
+    .lumen-scales-dock .scales-head {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .lumen-scales-dock #ref-ibc-info {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface, #F6F8FB);
+      border: 1px solid var(--line, rgba(15, 23, 42, 0.09));
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-2, #475569);
+    }
+    .lumen-scales-dock .scales-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .lumen-scales-dock .scale-card {
+      padding: 13px 15px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 7px;
+      text-align: left;
+    }
+    .lumen-scales-dock .scale-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .lumen-scales-dock .scale-sub {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--white, #FFFFFF);
+      border: 1px solid var(--line, rgba(15, 23, 42, 0.09));
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-2, #475569);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .lumen-scales-dock .scale-card.is-highlight .scale-sub {
+      background: rgba(0, 196, 159, 0.14);
+      border-color: rgba(0, 196, 159, 0.28);
+      color: #047857;
+    }
+    .lumen-scales-dock .scale-val {
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .lumen-scales-dock .sim-disclaimer {
+      margin: 2px 0 0 0;
+      padding: 9px 13px;
+      border-radius: 11px;
+      background: #F2F6FC;
+      border: 1px solid rgba(0, 51, 170, 0.10);
+      border-left: 3px solid var(--sapphire, #0033AA);
+      color: var(--ink-2, #475569);
+      font-size: 0.73rem;
+      line-height: 1.45;
+    }
+    @media (min-width: 901px) {
+      .calc-card {
+        grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr);
+      }
+      .lth-sub { min-height: calc(1.35em * 2); }
+      .lumen-amount-card {
+        flex: 1 0 auto;
+        justify-content: center;
+        padding: 16px 18px;
+      }
+      .lumen-opt-pill { padding: 8px 10px; }
+    }
+    @media (max-width: 900px) {
+      .calc-card {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 14px;
+      }
+      .lumen-scales-dock { padding-top: 12px; }
+      .lumen-scales-dock .scales-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+    @media (max-width: 560px) {
+      .lumen-scales-dock .scales-grid { gap: 8px; }
+      .lumen-scales-dock .scale-card {
+        padding: 11px 12px;
+        gap: 3px;
+        text-align: center;
+        align-items: center;
+      }
+      .lumen-scales-dock .scale-head-row { display: contents; }
+      .lumen-scales-dock .scale-lbl { order: 1; }
+      .lumen-scales-dock .scale-val { order: 2; font-size: 0.96rem; }
+      .lumen-scales-dock .scale-sub {
+        order: 3;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        font-size: 0.69rem;
+        color: var(--ink-3, #64748B);
+      }
+      .lumen-scales-dock .scale-card.is-highlight .scale-sub {
+        background: transparent;
+        border: 0;
+        color: #047857;
+      }
+      .lumen-scales-dock .sim-disclaimer {
+        padding: 9px 11px;
+        font-size: 0.71rem;
+      }
+    }
+    /* === LUMEN_PC_LAYOUT_END === */
   </style>
 </head>
 <body>
@@ -938,13 +1091,15 @@
       <section class="calc-card" aria-label="Simulador de impacto salarial Ley 2646 de 2026">
         <!-- TARJETA AZUL INSTITUCIONAL REAL DE LUMEN -->
         <div class="lumen-tax-hero" aria-live="polite">
-          <div class="lth-top">
-            <span class="lth-kicker" id="ref-kicker">IMPACTO MENSUAL (2027 VS. 2026)</span>
-            <button type="button" class="lth-copy-btn" id="ref-copy">Copiar</button>
-          </div>
+          <div class="lth-head-group">
+            <div class="lth-top">
+              <span class="lth-kicker" id="ref-kicker">IMPACTO MENSUAL (2027 VS. 2026)</span>
+              <button type="button" class="lth-copy-btn" id="ref-copy">Copiar</button>
+            </div>
 
-          <p class="lth-amount" id="ref-diff-main">$&nbsp;0</p>
-          <p class="lth-sub" id="ref-diff-year">Escribe tu ingreso o toca 1&nbsp;SMMLV ($&nbsp;1.927.746)</p>
+            <p class="lth-amount" id="ref-diff-main">$&nbsp;0</p>
+            <p class="lth-sub" id="ref-diff-year">Escribe tu ingreso o toca 1&nbsp;SMMLV ($&nbsp;1.927.746)</p>
+          </div>
 
           <div class="lth-metrics">
             <div class="lth-metric">
@@ -979,7 +1134,7 @@
           </div>
         </div>
 
-        <!-- CONTROLES ESTILO LUMEN -->
+        <!-- CONTROLES DE ENTRADA ESTILO LUMEN -->
         <div class="lumen-controls">
           <div class="seg-group" role="tablist" aria-label="Tipo de vinculación laboral">
             <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-mode="asalariado">Asalariado</button>
@@ -1016,31 +1171,42 @@
           </div>
 
           <small class="mode-caption" id="ref-mode-caption">Compara 2026 (UVT $52.374, SMMLV $1.750.905, Aux. $249.095) vs. 2027 (UVT $55.673, SMMLV $1.927.746, Aux. $294.254) manteniendo tu mismo sueldo.</small>
+        </div>
 
+        <!-- FRANJA BENTO INFERIOR A ANCHO COMPLETO -->
+        <div class="lumen-scales-dock">
           <div class="scales-head">
-            <span class="field-label">Tus descuentos estimados 2027</span>
+            <span class="field-label">Tus descuentos y topes estimados 2027</span>
             <small id="ref-ibc-info">IBC: $&nbsp;0</small>
           </div>
           <div class="scales-grid">
             <div class="scale-card">
-              <span class="scale-lbl">Salud 2027</span>
+              <div class="scale-head-row">
+                <span class="scale-lbl">Salud 2027</span>
+                <small class="scale-sub" id="sc-salud-sub">4% IBC</small>
+              </div>
               <strong class="scale-val" id="sc-salud">$&nbsp;0</strong>
-              <small class="scale-sub" id="sc-salud-sub">4% IBC</small>
             </div>
             <div class="scale-card">
-              <span class="scale-lbl" id="sc-pen-lbl">Pensión + FSP</span>
+              <div class="scale-head-row">
+                <span class="scale-lbl" id="sc-pen-lbl">Pensión + FSP</span>
+                <small class="scale-sub" id="sc-pen-sub">4% IBC</small>
+              </div>
               <strong class="scale-val" id="sc-pen">$&nbsp;0</strong>
-              <small class="scale-sub" id="sc-pen-sub">4% IBC</small>
             </div>
             <div class="scale-card">
-              <span class="scale-lbl">Retefuente</span>
+              <div class="scale-head-row">
+                <span class="scale-lbl">Retefuente</span>
+                <small class="scale-sub" id="sc-ret-sub">Art. 383</small>
+              </div>
               <strong class="scale-val" id="sc-ret">$&nbsp;0</strong>
-              <small class="scale-sub" id="sc-ret-sub">Art. 383</small>
             </div>
             <div class="scale-card is-highlight">
-              <span class="scale-lbl">Tope Renta</span>
+              <div class="scale-head-row">
+                <span class="scale-lbl">Tope Renta</span>
+                <small class="scale-sub">1.040 UVT</small>
+              </div>
               <strong class="scale-val" id="sc-renta">-</strong>
-              <small class="scale-sub">1.040 UVT</small>
             </div>
           </div>
 
@@ -1802,7 +1968,7 @@
           });
           if (state.mode === 'independiente') {
             salLabel.textContent = 'Honorarios mensuales brutos (COP)';
-            modeCap.textContent = 'Compara 2026 vs. 2027 con IBC del 40% (mín. 1 SMMLV de cada año), ARL Riesgo I (0,522%) y Art. 383 sin costos. Desde abril 2027 el pagador retiene PILA.';
+            modeCap.textContent = 'Compara 2026 vs. 2027 con IBC del 40% (mín. 1 SMMLV), ARL I (0,522%) y Art. 383 sin costos. Desde abril 2027 el pagador retiene tu PILA.';
           } else {
             salLabel.textContent = 'Salario mensual bruto (COP)';
             modeCap.textContent = 'Compara 2026 (UVT $52.374, SMMLV $1.750.905, Aux. $249.095) vs. 2027 (UVT $55.673, SMMLV $1.927.746, Aux. $294.254) manteniendo tu mismo sueldo.';
