@@ -859,3 +859,325 @@
         renderIndexCardsCounts(registeredCards, countsMap);
     });
 })();
+
+/* === LUMEN_BLOG_HELP_TIPS_START === */
+(function () {
+  'use strict';
+
+  function injectStyles() {
+    if (document.getElementById('lumen-blog-help-css')) return;
+    var st = document.createElement('style');
+    st.id = 'lumen-blog-help-css';
+    st.textContent = [
+      '.lbh-inline-wrap { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }',
+      '.lbh-caption-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; width: 100%; }',
+      '.lbh-caption-row > small { flex: 1 1 auto; min-width: 0; }',
+      '.lbh-btn { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(15, 23, 42, 0.24); background: #FFFFFF; color: #334155; font-family: inherit; font-size: 0.70rem; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; padding: 0; vertical-align: middle; transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease; }',
+      '.lbh-btn:hover, .lbh-btn[aria-expanded="true"] { background: #0033AA; border-color: #0033AA; color: #FFFFFF; }',
+      '.lbh-pop { display: none; position: absolute; top: 0; left: 0; width: min(320px, calc(100vw - 28px)); padding: 13px 14px; border-radius: 14px; background: #0B0F19; color: #F8FAFC; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 16px 36px rgba(11, 15, 25, 0.28); z-index: 9999; font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.76rem; line-height: 1.5; text-align: left; }',
+      '.lbh-pop.is-open { display: block; }',
+      '.lbh-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }',
+      '.lbh-pop-tag { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #00E5B8; }',
+      '.lbh-pop-close { border: 0; background: rgba(255, 255, 255, 0.12); color: #FFFFFF; width: 22px; height: 22px; border-radius: 50%; font-family: inherit; font-size: 0.84rem; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; flex-shrink: 0; }',
+      '.lbh-pop-close:hover { background: rgba(255, 255, 255, 0.24); }',
+      '.lbh-pop p { margin: 0 0 7px 0; color: rgba(248, 250, 252, 0.90); font-size: 0.76rem; line-height: 1.5; }',
+      '.lbh-pop p:last-child { margin-bottom: 0; }',
+      '.lbh-pop strong { color: #FFFFFF; }'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function norm(txt) {
+    return String(txt || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function getArticleSlug() {
+    var fb = document.getElementById('lumen-blog-feedback');
+    if (fb && fb.getAttribute('data-article')) {
+      return fb.getAttribute('data-article').trim();
+    }
+    var p = String(window.location.pathname || '').toLowerCase();
+    if (p.indexOf('ley-2646') >= 0) return 'ley-2646-reforma-tributaria-2027';
+    if (p.indexOf('4x1000') >= 0) return 'calculadora-4x1000';
+    if (p.indexOf('presupuesto-personal') >= 0) return 'presupuesto-personal';
+    if (p.indexOf('como-ahorrar-dinero') >= 0) return 'como-ahorrar-dinero';
+    return '';
+  }
+
+  var popEl = null;
+  var activeBtn = null;
+
+  function ensurePopover() {
+    if (popEl) return popEl;
+    popEl = document.createElement('div');
+    popEl.id = 'lumen-blog-help-pop';
+    popEl.className = 'lbh-pop';
+    popEl.setAttribute('role', 'dialog');
+    popEl.setAttribute('aria-modal', 'false');
+    popEl.innerHTML =
+      '<div class="lbh-pop-head">' +
+        '<span class="lbh-pop-tag" id="lbh-pop-tag"></span>' +
+        '<button type="button" class="lbh-pop-close" aria-label="Cerrar ayuda">&times;</button>' +
+      '</div>' +
+      '<p><strong>Qué es:</strong> <span id="lbh-pop-what"></span></p>' +
+      '<p><strong>De dónde sacarlo:</strong> <span id="lbh-pop-where"></span></p>';
+    popEl.addEventListener('click', function (ev) { ev.stopPropagation(); });
+    popEl.querySelector('.lbh-pop-close').addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      closePopover();
+    });
+    document.body.appendChild(popEl);
+    return popEl;
+  }
+
+  function closePopover() {
+    if (popEl) popEl.classList.remove('is-open');
+    if (activeBtn) {
+      activeBtn.setAttribute('aria-expanded', 'false');
+      activeBtn = null;
+    }
+  }
+
+  function positionPopover(btn) {
+    if (!popEl || !btn) return;
+    var rect = btn.getBoundingClientRect();
+    var vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+    var scrollX = window.pageXOffset || document.documentElement.scrollLeft || 0;
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+
+    popEl.classList.add('is-open');
+    var popW = popEl.offsetWidth || 300;
+    var popH = popEl.offsetHeight || 140;
+
+    var left = rect.left + scrollX - popW + rect.width;
+    if (left < scrollX + 14) left = rect.left + scrollX;
+    if (left + popW > scrollX + vw - 14) left = scrollX + vw - popW - 14;
+    if (left < scrollX + 14) left = scrollX + 14;
+
+    var spaceBelow = (window.innerHeight || 700) - rect.bottom;
+    var top = (spaceBelow >= popH + 14 || rect.top < popH + 14)
+      ? (rect.bottom + scrollY + 8)
+      : (rect.top + scrollY - popH - 8);
+
+    popEl.style.left = Math.round(left) + 'px';
+    popEl.style.top = Math.round(top) + 'px';
+  }
+
+  function openPopover(btn, tip) {
+    var box = ensurePopover();
+    if (activeBtn === btn && box.classList.contains('is-open')) {
+      closePopover();
+      return;
+    }
+    closePopover();
+    document.querySelectorAll('.help-pop.is-open').forEach(function (el) { el.classList.remove('is-open'); });
+    document.querySelectorAll('.help-btn[aria-expanded="true"]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+
+    document.getElementById('lbh-pop-tag').textContent = tip.tag;
+    document.getElementById('lbh-pop-what').textContent = tip.what;
+    document.getElementById('lbh-pop-where').textContent = tip.where;
+    activeBtn = btn;
+    btn.setAttribute('aria-expanded', 'true');
+    positionPopover(btn);
+  }
+
+  function attachHelp(targetEl, tip, opts) {
+    if (!targetEl || !tip || !targetEl.parentNode) return false;
+    opts = opts || {};
+    if (targetEl.dataset.lbhMounted === '1') return false;
+    if (!opts.allowMultipleInHost && targetEl.parentNode.querySelector('.lbh-btn, .help-btn')) return false;
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lbh-btn';
+    btn.textContent = '?';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'lumen-blog-help-pop');
+    btn.setAttribute('aria-label', 'Ayuda sobre ' + tip.tag);
+    btn.title = 'Ver qué es y de dónde sacar este dato';
+
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      openPopover(btn, tip);
+    });
+
+    if (opts.mode === 'captionRow') {
+      var row = document.createElement('div');
+      row.className = 'lbh-caption-row';
+      targetEl.parentNode.insertBefore(row, targetEl);
+      row.appendChild(targetEl);
+      row.appendChild(btn);
+    } else {
+      var wrap = document.createElement('span');
+      wrap.className = 'lbh-inline-wrap';
+      targetEl.parentNode.insertBefore(wrap, targetEl);
+      wrap.appendChild(targetEl);
+      wrap.appendChild(btn);
+    }
+
+    targetEl.dataset.lbhMounted = '1';
+    return true;
+  }
+
+  function mountForReforma2027() {
+    attachHelp(document.getElementById('ref-sal-label'), {
+      tag: 'Salario u honorarios brutos',
+      what: 'Tu ingreso mensual pactado antes de descuentos de salud, pensión o retención. Si eliges Independiente, escribe el valor total que facturas al mes.',
+      where: 'Búscalo como "Salario básico" o "Total devengado" en la primera línea de tu desprendible de nómina, o en la cláusula de valor mensual de tu contrato.'
+    }, { allowMultipleInHost: true });
+
+    attachHelp(document.getElementById('ref-mode-caption'), {
+      tag: 'Auxilio de transporte y Fuerza Pública',
+      what: 'El auxilio de transporte aplica a empleados que ganan hasta 2 SMMLV y no viven en el sitio de trabajo. Fuerza Pública activa la exención del tramo inicial del 9% para FF. MM. y Policía.',
+      where: 'Revisa en tu desprendible de nómina si recibes la línea "Auxilio de transporte" o si tu vinculación pertenece al régimen de Fuerza Pública.'
+    }, { mode: 'captionRow', allowMultipleInHost: true });
+
+    attachHelp(document.getElementById('ref-ibc-info'), {
+      tag: 'IBC, descuentos y topes 2027',
+      what: 'El IBC (Ingreso Base de Cotización) es la base sobre la que se liquidan tus aportes a Salud y Pensión: 100% del salario básico en asalariados y 40% del ingreso mensual en independientes (mínimo 1 SMMLV).',
+      where: 'Puedes verificarlo en tu desprendible de nómina mensual o en tu planilla PILA de seguridad social.'
+    }, { allowMultipleInHost: true });
+  }
+
+  function mountFor4x1000() {
+    attachHelp(document.querySelector('label[for="gmf-amount"]'), {
+      tag: 'Monto a calcular (GMF)',
+      what: 'El valor en pesos de la transferencia, pago o retiro desde una cuenta gravada. Si eliges "Ya incluido", escribe tu saldo disponible total para saber el máximo que puedes girar sin rechazo.',
+      where: 'Tómalo del valor exacto de la factura o giro que vas a pagar, o del saldo disponible que ves en la app de tu banco o billetera.'
+    }, { allowMultipleInHost: true });
+
+    attachHelp(document.getElementById('gmf-caption'), {
+      tag: 'Modalidades y exención 350 / 65 UVT',
+      what: '"Sumar aparte" suma el 4x1000 sobre tu pago; "Descontar" muestra cuánto queda libre; "Ya incluido" (giro inverso) calcula el tope exacto para vaciar una cuenta gravada.',
+      where: 'Para confirmar si tu cuenta está marcada como exenta hasta 350 UVT/mes (o billetera hasta 65 UVT/mes), consulta el certificado bancario o el detalle de tu cuenta en la app de tu entidad.'
+    }, { mode: 'captionRow', allowMultipleInHost: true });
+
+    attachHelp(document.querySelector('.toggle-row strong'), {
+      tag: 'Redondeo al peso entero',
+      what: 'Define si los centavos del impuesto se aproximan al peso entero más cercano (por ejemplo $ 852,80 pasa a $ 853), que es el estándar usado por la mayoría de bancos en Colombia.',
+      where: 'Compruébalo en tu último extracto bancario verificando si el cobro de GMF o 4x1000 figura sin centavos.'
+    }, { allowMultipleInHost: true });
+  }
+
+  function mountForPresupuesto() {
+    var calc = document.querySelector('.calc-card');
+    if (!calc) return;
+
+    var rules = [
+      {
+        match: /ingreso|salario|sueldo|ganas|recibes/,
+        tip: {
+          tag: 'Ingreso mensual neto',
+          what: 'El dinero real que entra a tus cuentas cada mes (después de salud, pensión y retención). En modo familiar, suma los ingresos netos de quienes aportan al hogar.',
+          where: 'Mira el "Neto a pagar" en tu último desprendible de nómina (por 2 si es quincenal) o el promedio real cobrado en los últimos 3 meses si eres independiente.'
+        }
+      },
+      {
+        match: /fijo|esencial|necesidad|obligatorio|arriendo/,
+        tip: {
+          tag: 'Gastos fijos y esenciales',
+          what: 'Los pagos obligatorios que debes cubrir cada mes: vivienda, servicios públicos, mercado básico, transporte, salud y cuotas mínimas de deudas.',
+          where: 'Suma tus recibos del último mes y los cobros repetitivos que aparecen en tu extracto bancario o historial de pagos.'
+        }
+      },
+      {
+        match: /variable|deseo|personal|gusto|ocio|libre/,
+        tip: {
+          tag: 'Gastos variables y gustos',
+          what: 'Lo que puedes ajustar mes a mes sin afectar lo básico: restaurantes, domicilios, salidas, ropa, entretenimiento y compras opcionales.',
+          where: 'Revisa tus consumos cotidianos con tarjeta débito, crédito o transferencias de las últimas 4 semanas.'
+        }
+      },
+      {
+        match: /ahorro|deuda|meta|inversion|emergencia/,
+        tip: {
+          tag: 'Ahorro y abono a deudas',
+          what: 'El monto o porcentaje mensual reservado para construir tu fondo de emergencia, metas o abonos extra que reduzcan intereses de deudas.',
+          where: 'Suma lo que transfieres a tus bolsillos de ahorro más cualquier abono adicional por encima del pago mínimo.'
+        }
+      },
+      {
+        match: /regla|metodo|distribucion|esquema|reparto/,
+        tip: {
+          tag: 'Regla de distribución mensual',
+          what: 'Proporción guía para repartir tu ingreso entre esenciales, variables y ahorro (por ejemplo 50/30/20 estándar, 60/20/20 si tus fijos son altos o 70/20/10 al comenzar).',
+          where: 'Elige la regla cuyo porcentaje de esenciales se acerque más al peso real de tu arriendo y recibos sobre tu ingreso.'
+        }
+      },
+      {
+        match: /dia|quincena|ciclo|escala|periodo/,
+        tip: {
+          tag: 'Escala y margen diario',
+          what: 'Convierte tu presupuesto mensual en un límite diario, semanal o quincenal para saber cuánto puedes gastar hoy sin descuadrar los pagos de fin de mes.',
+          where: 'Usa los días reales que faltan hasta tu próxima fecha de pago (15 si es quincenal o 30 para un mes completo).'
+        }
+      }
+    ];
+
+    var usedTags = {};
+    calc.querySelectorAll('label, .field-label').forEach(function (el) {
+      if (el.closest('button')) return;
+      var txt = norm(el.textContent);
+      if (!txt || txt.length < 4) return;
+      for (var i = 0; i < rules.length; i++) {
+        if (rules[i].match.test(txt) && !usedTags[rules[i].tip.tag]) {
+          if (attachHelp(el, rules[i].tip, { allowMultipleInHost: true })) {
+            usedTags[rules[i].tip.tag] = true;
+          }
+          break;
+        }
+      }
+    });
+  }
+
+  function mountForAhorro() {
+    attachHelp(document.querySelector('label[for="sav-income"]'), {
+      tag: 'Ingreso mensual libre',
+      what: 'El dinero neto que realmente recibes en tus cuentas al mes (ya descontando salud, pensión y retención). Sirve para calcular qué cuota puedes ahorrar sin ahogar tu gasto diario.',
+      where: 'Mira el "Neto a pagar" en tu último desprendible de nómina (por 2 si es quincenal) o el promedio real cobrado en los últimos 3 meses si eres independiente.'
+    }, { allowMultipleInHost: true });
+  }
+
+  function initBlogHelpTips() {
+    var slug = getArticleSlug();
+    if (!slug || !document.querySelector('.calc-card')) return;
+
+    injectStyles();
+
+    if (slug === 'ley-2646-reforma-tributaria-2027') {
+      mountForReforma2027();
+    } else if (slug === 'calculadora-4x1000') {
+      mountFor4x1000();
+    } else if (slug === 'presupuesto-personal') {
+      mountForPresupuesto();
+    } else if (slug === 'como-ahorrar-dinero') {
+      mountForAhorro();
+    }
+
+    document.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest('.help-btn')) closePopover();
+    }, true);
+    document.addEventListener('click', closePopover);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closePopover();
+    });
+    window.addEventListener('resize', function () {
+      if (activeBtn && popEl && popEl.classList.contains('is-open')) {
+        positionPopover(activeBtn);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBlogHelpTips);
+  } else {
+    initBlogHelpTips();
+  }
+})();
+/* === LUMEN_BLOG_HELP_TIPS_END === */
