@@ -419,10 +419,11 @@
     /* === LUMEN_BLOG_BENTO_START === */
     .filter-btn { border-radius: 10px !important; }
 
+    .bento-blog-grid, .bento-blog-grid * { box-sizing: border-box; }
     .bento-blog-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
       margin-bottom: 44px;
       align-items: stretch;
     }
@@ -431,14 +432,14 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      align-items: stretch;
+      gap: 16px;
       margin: 0 !important;
       padding: 24px 26px;
       border-radius: 22px;
       background: #FFFFFF;
       border: 1px solid rgba(15, 23, 42, 0.11);
-      box-shadow: 0 8px 26px rgba(11, 15, 25, 0.04);
+      box-shadow: 0 6px 22px rgba(11, 15, 25, 0.04);
       text-decoration: none;
       color: #0B0F19;
       min-width: 0;
@@ -446,47 +447,63 @@
     }
     .bento-blog-grid .featured-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 18px 40px rgba(11, 15, 25, 0.08);
+      box-shadow: 0 18px 40px rgba(11, 15, 25, 0.09);
       border-color: rgba(0, 51, 170, 0.30);
     }
 
+    .bento-blog-grid .featured-card.bento-span-7 { grid-column: span 7; }
+    .bento-blog-grid .featured-card.bento-span-5 { grid-column: span 5; }
     .bento-blog-grid .featured-card.bento-span-12 {
       grid-column: span 12;
-      padding: 26px 28px;
-    }
-    .bento-blog-grid .featured-card.is-pinned.bento-span-12 {
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
-      gap: 26px;
+      grid-template-columns: minmax(0, 1.06fr) minmax(320px, 0.94fr);
+      grid-template-rows: 1fr auto;
+      gap: 18px 30px;
       align-items: center;
       padding: 28px 30px;
     }
-    .bento-blog-grid .featured-card.bento-span-7 { grid-column: span 7; }
-    .bento-blog-grid .featured-card.bento-span-5 { grid-column: span 5; }
+    .bento-blog-grid .featured-card.bento-span-12 .bc-head { grid-column: 1; grid-row: 1; align-self: start; }
+    .bento-blog-grid .featured-card.bento-span-12 .bc-foot { grid-column: 1; grid-row: 2; align-self: end; margin-top: 0; }
+    .bento-blog-grid .featured-card.bento-span-12 .bc-visual { grid-column: 2; grid-row: 1 / 3; align-self: center; }
 
+    /* Fijado protagonista: Blanco puro limpio */
     .bento-blog-grid .featured-card.is-pinned {
-      background: linear-gradient(135deg, #FFFFFF 0%, #F4F9F7 100%);
-      border: 1.5px solid rgba(0, 196, 159, 0.55);
-      box-shadow: 0 14px 36px rgba(0, 51, 170, 0.07);
+      background: #FFFFFF;
+      border: 1.5px solid rgba(0, 196, 159, 0.50);
+      box-shadow: 0 14px 36px rgba(0, 51, 170, 0.06);
     }
 
+    /* Familia 1 - Simulador directo (Banca/Impuestos): Azul Zafiro Lumen */
     .bento-blog-grid .featured-card[data-template="simulador"]:not(.is-pinned) {
-      background: #FFFFFF;
-      border-top: 3px solid #0033AA;
+      background: linear-gradient(148deg, #0033AA 0%, #00237A 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 34px rgba(0, 51, 170, 0.22);
+      color: #FFFFFF;
     }
+    .bento-blog-grid .featured-card[data-template="simulador"]:not(.is-pinned):hover {
+      border-color: rgba(0, 229, 184, 0.55);
+      box-shadow: 0 20px 44px rgba(0, 51, 170, 0.30);
+    }
+
+    /* Familia 2 - Guia laboral y calendario: Blanco hielo */
     .bento-blog-grid .featured-card[data-template="laboral"] {
-      background: linear-gradient(180deg, #FFFFFF 0%, #F6F9FD 100%);
-      border-top: 3px solid #0033AA;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F2F6FC 100%);
+      border: 1px solid rgba(0, 51, 170, 0.18);
     }
+
+    /* Familia 3 - Playbook de habitos (Ahorro): Verde Menta editorial */
     .bento-blog-grid .featured-card[data-template="playbook"] {
-      background: linear-gradient(160deg, #EBFBF7 0%, #F8FCFB 100%);
-      border: 1px solid rgba(0, 196, 159, 0.36);
-      border-top: 3px solid #00C49F;
+      background: linear-gradient(155deg, #E2FAF3 0%, #F4FCF9 100%);
+      border: 1px solid rgba(0, 196, 159, 0.42);
     }
+    .bento-blog-grid .featured-card[data-template="playbook"]:hover {
+      border-color: rgba(0, 196, 159, 0.72);
+    }
+
+    /* Familia 4 - Planificador / Plantilla Excel: Obsidiana Lumen */
     .bento-blog-grid .featured-card[data-template="planificador"] {
-      background: linear-gradient(155deg, #0B0F19 0%, #111C33 100%);
+      background: linear-gradient(145deg, #0B0F19 0%, #101D38 100%);
       border: 1px solid rgba(255, 255, 255, 0.10);
-      border-top: 3px solid #00C49F;
       color: #FFFFFF;
     }
     .bento-blog-grid .featured-card[data-template="planificador"]:hover {
@@ -494,31 +511,28 @@
       box-shadow: 0 20px 44px rgba(11, 15, 25, 0.24);
     }
 
-    .bc-copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      min-width: 0;
-      height: 100%;
-    }
+    .bc-head { display: flex; flex-direction: column; gap: 9px; min-width: 0; width: 100%; }
     .bc-kicker {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 10px;
-      font-size: 0.68rem;
+      gap: 5px 10px;
+      font-size: 0.67rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: #0033AA;
     }
-    .bc-kicker .bc-tag { padding-right: 10px; border-right: 1.5px solid rgba(15, 23, 42, 0.18); }
+    .bc-kicker .bc-tag { padding-right: 10px; border-right: 1.5px solid rgba(15, 23, 42, 0.16); }
     .bc-kicker .bc-tag:last-child { border-right: 0; padding-right: 0; }
     .bc-kicker .bc-pin, .bc-kicker .bc-accent { color: #047857; }
-    .featured-card[data-template="planificador"] .bc-kicker { color: rgba(248, 250, 252, 0.78); }
-    .featured-card[data-template="planificador"] .bc-kicker .bc-tag { border-right-color: rgba(255, 255, 255, 0.22); }
-    .featured-card[data-template="planificador"] .bc-kicker .bc-accent { color: #00E5B8; }
+
+    .featured-card[data-template="planificador"] .bc-kicker,
+    .featured-card[data-template="simulador"]:not(.is-pinned) .bc-kicker { color: rgba(248, 250, 252, 0.80); }
+    .featured-card[data-template="planificador"] .bc-kicker .bc-tag,
+    .featured-card[data-template="simulador"]:not(.is-pinned) .bc-kicker .bc-tag { border-right-color: rgba(255, 255, 255, 0.24); }
+    .featured-card[data-template="planificador"] .bc-kicker .bc-accent,
+    .featured-card[data-template="simulador"]:not(.is-pinned) .bc-kicker .bc-accent { color: #00E5B8; }
 
     .bento-blog-grid .featured-card h2 {
       margin: 0;
@@ -528,52 +542,57 @@
       letter-spacing: -0.025em;
       color: #0B0F19;
     }
-    .bento-blog-grid .featured-card.bento-span-12 h2 { font-size: clamp(1.42rem, 2.2vw, 1.72rem); }
-    .bento-blog-grid .featured-card[data-template="planificador"] h2 { color: #FFFFFF; }
-    .bento-blog-grid .featured-card p.bc-desc { margin: 0; font-size: 0.86rem; line-height: 1.56; color: #475569; }
-    .bento-blog-grid .featured-card[data-template="planificador"] p.bc-desc { color: rgba(248, 250, 252, 0.78); }
+    .bento-blog-grid .featured-card.bento-span-12 h2 { font-size: clamp(1.38rem, 2.1vw, 1.66rem); }
+    .bento-blog-grid .featured-card[data-template="planificador"] h2,
+    .bento-blog-grid .featured-card[data-template="simulador"]:not(.is-pinned) h2 { color: #FFFFFF; }
 
+    .bento-blog-grid .featured-card p.bc-desc { margin: 0; font-size: 0.85rem; line-height: 1.56; color: #475569; }
+    .bento-blog-grid .featured-card[data-template="planificador"] p.bc-desc,
+    .bento-blog-grid .featured-card[data-template="simulador"]:not(.is-pinned) p.bc-desc { color: rgba(248, 250, 252, 0.84); }
+
+    .bc-visual { min-width: 0; width: 100%; }
     .bc-foot {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      padding-top: 13px;
+      border-top: 1px solid rgba(15, 23, 42, 0.09);
       font-size: 0.74rem;
       font-weight: 600;
       color: #64748B;
       margin-top: auto;
+      width: 100%;
     }
     .bc-foot-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; }
     .bc-cta { font-weight: 800; color: #0033AA; white-space: nowrap; }
     .featured-card[data-template="playbook"] .bc-cta { color: #047857; }
-    .featured-card[data-template="planificador"] .bc-foot { border-top-color: rgba(255, 255, 255, 0.12); color: rgba(248, 250, 252, 0.68); }
-    .featured-card[data-template="planificador"] .bc-cta { color: #00E5B8; }
-
-    .bc-visual { min-width: 0; }
+    .featured-card[data-template="planificador"] .bc-foot,
+    .featured-card[data-template="simulador"]:not(.is-pinned) .bc-foot { border-top-color: rgba(255, 255, 255, 0.16); color: rgba(248, 250, 252, 0.76); }
+    .featured-card[data-template="planificador"] .bc-cta,
+    .featured-card[data-template="simulador"]:not(.is-pinned) .bc-cta { color: #00E5B8; }
 
     /* Widget 1: Simulador Azul (Fijado) */
     .bento-sim-box {
       background: #0033AA;
       color: #FFFFFF;
       border-radius: 18px;
-      padding: 20px;
+      padding: 20px 22px;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 14px 30px rgba(0, 51, 170, 0.18);
+      box-shadow: 0 14px 30px rgba(0, 51, 170, 0.16);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
     .bsb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .bsb-kicker { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(255, 255, 255, 0.80); }
     .bsb-act { font-size: 0.68rem; font-weight: 800; color: #00E5B8; text-transform: uppercase; letter-spacing: 0.05em; }
-    .bsb-num { margin: 0; font-size: 1.68rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; font-variant-numeric: tabular-nums; }
-    .bsb-sub { margin: -6px 0 0 0; font-size: 0.74rem; font-weight: 700; color: #00E5B8; line-height: 1.35; }
-    .bsb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+    .bsb-num { margin: 0; font-size: 1.66rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; font-variant-numeric: tabular-nums; }
+    .bsb-sub { margin: -5px 0 0 0; font-size: 0.74rem; font-weight: 700; color: #00E5B8; line-height: 1.35; }
+    .bsb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 11px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
     .bsb-cell small { display: block; font-size: 0.64rem; color: rgba(255, 255, 255, 0.74); margin-bottom: 2px; }
-    .bsb-cell strong { display: block; font-size: 0.82rem; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .bsb-cell strong { display: block; font-size: 0.83rem; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums; }
     .bsb-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 0.70rem; color: rgba(255, 255, 255, 0.84); }
     .bsb-foot strong { color: #00E5B8; }
 
@@ -589,38 +608,52 @@
     .bcal-txt strong { display: block; font-size: 0.79rem; color: #0B0F19; line-height: 1.25; }
     .bcal-txt small { display: block; font-size: 0.70rem; color: #64748B; margin-top: 2px; line-height: 1.3; }
 
-    /* Widget 3: Escalera Playbook (Ahorro) */
-    .bento-steps-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .bstep-tile { padding: 11px 10px; border-radius: 12px; background: #FFFFFF; border: 1px solid rgba(0, 196, 159, 0.28); text-align: left; }
-    .bstep-tile.is-hl { background: #0033AA; border-color: #0033AA; color: #FFFFFF; }
+    /* Widget 3: Escalera Playbook (Ahorro - paleta verde menta/esmeralda) */
+    .bento-steps-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .bstep-tile { padding: 12px 12px; border-radius: 13px; background: #FFFFFF; border: 1px solid rgba(0, 196, 159, 0.32); text-align: left; }
+    .bstep-tile.is-hl { background: #047857; border-color: #047857; color: #FFFFFF; }
     .bstep-tile small { display: block; font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #047857; margin-bottom: 3px; }
-    .bstep-tile.is-hl small { color: #00E5B8; }
-    .bstep-tile strong { display: block; font-size: 0.84rem; font-weight: 800; color: #0B0F19; line-height: 1.2; }
+    .bstep-tile.is-hl small { color: #A7F3D0; }
+    .bstep-tile strong { display: block; font-size: 0.88rem; font-weight: 800; color: #0B0F19; line-height: 1.2; }
     .bstep-tile.is-hl strong { color: #FFFFFF; }
-    .bstep-tile span { display: block; font-size: 0.67rem; color: #64748B; margin-top: 2px; }
-    .bstep-tile.is-hl span { color: rgba(255, 255, 255, 0.80); }
+    .bstep-tile span { display: block; font-size: 0.69rem; color: #64748B; margin-top: 2px; }
+    .bstep-tile.is-hl span { color: rgba(255, 255, 255, 0.84); }
 
-    /* Widget 4: Planificador Oscuro (Presupuesto) */
+    /* Widget 4: Planificador Oscuro (Presupuesto + Excel) */
+    .bento-plan-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bpb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .bpb-head small { font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: rgba(248, 250, 252, 0.72); }
+    .bpb-head strong { font-size: 0.70rem; font-weight: 800; color: #00E5B8; }
     .bento-plan-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-    .bplan-cell { padding: 12px 13px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
-    .bplan-cell.is-mint { background: rgba(0, 196, 159, 0.14); border-color: rgba(0, 229, 184, 0.34); }
-    .bplan-cell small { display: block; font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #00E5B8; margin-bottom: 3px; }
-    .bplan-cell strong { display: block; font-size: 0.86rem; font-weight: 800; color: #FFFFFF; line-height: 1.25; }
-    .bplan-cell span { display: block; font-size: 0.69rem; color: rgba(248, 250, 252, 0.72); margin-top: 2px; }
+    .bplan-cell { padding: 12px 11px; border-radius: 11px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.10); }
+    .bplan-cell.is-mint { background: rgba(0, 196, 159, 0.14); border-color: rgba(0, 229, 184, 0.36); }
+    .bplan-cell small { display: block; font-size: 0.61rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #00E5B8; margin-bottom: 3px; }
+    .bplan-cell strong { display: block; font-size: 0.84rem; font-weight: 800; color: #FFFFFF; line-height: 1.24; }
+    .bplan-cell span { display: block; font-size: 0.68rem; color: rgba(248, 250, 252, 0.72); margin-top: 2px; }
 
-    /* Widget 5: Compacto 4x1000 */
-    .bento-gmf-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    .bgmf-cell { padding: 12px 13px; border-radius: 12px; background: #F3F6FA; border: 1px solid rgba(15, 23, 42, 0.09); }
-    .bgmf-cell.is-blue { background: #0033AA; border-color: #0033AA; color: #FFFFFF; }
-    .bgmf-cell small { display: block; font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #0033AA; margin-bottom: 3px; }
-    .bgmf-cell.is-blue small { color: #00E5B8; }
-    .bgmf-cell strong { display: block; font-size: 0.90rem; font-weight: 800; color: #0B0F19; font-variant-numeric: tabular-nums; }
-    .bgmf-cell.is-blue strong { color: #FFFFFF; }
-    .bgmf-cell span { display: block; font-size: 0.69rem; color: #64748B; margin-top: 2px; }
-    .bgmf-cell.is-blue span { color: rgba(255, 255, 255, 0.80); }
+    /* Widget 5: Simulador 4x1000 sobre fondo Azul Zafiro */
+    .bento-gmf-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .bgmf-cell { padding: 13px 14px; border-radius: 13px; background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.18); color: #FFFFFF; }
+    .bgmf-cell.is-blue { background: rgba(0, 229, 184, 0.14); border-color: rgba(0, 229, 184, 0.42); color: #FFFFFF; }
+    .bgmf-cell small { display: block; font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #00E5B8; margin-bottom: 3px; }
+    .bgmf-cell strong { display: block; font-size: 0.92rem; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .bgmf-cell span { display: block; font-size: 0.70rem; color: rgba(255, 255, 255, 0.82); margin-top: 2px; }
 
     @media (max-width: 960px) {
-      .bento-blog-grid .featured-card.bento-span-12 { grid-template-columns: minmax(0, 1fr); padding: 22px; }
+      .bento-blog-grid .featured-card.bento-span-12 {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 22px;
+      }
       .bento-blog-grid .featured-card.bento-span-7,
       .bento-blog-grid .featured-card.bento-span-5 { grid-column: span 6; }
       .bento-cal-strip, .bento-plan-strip { grid-template-columns: minmax(0, 1fr); }
@@ -694,25 +727,16 @@
       <div class="published-stack">
         <!-- ARTÍCULO FIJADO #1: LEY 2646 DE 2026 (REFORMA TRIBUTARIA) -->
       <div class="bento-blog-grid" id="bento-blog-grid">
-        <!-- 1. FIJADO (12 COL - PLANTILLA SIMULADOR) -->
+        <!-- 1. FIJADO (12 COL HORIZONTAL) -->
         <a href="./ley-2646-reforma-tributaria-2027/" class="featured-card is-pinned bento-span-12" data-cat="reforma" data-article="ley-2646-reforma-tributaria-2027" data-template="simulador" data-pinned="true" data-date="2026-12-26">
-          <div class="bc-copy">
-            <div>
-              <div class="bc-kicker">
-                <span class="bc-tag bc-pin">FIJADO</span>
-                <span class="bc-tag">SIMULADOR 2026 VS. 2027</span>
-                <span class="bc-tag">REFORMA TRIBUTARIA</span>
-              </div>
-              <h2 style="margin-top:10px;">Ley 2646 de 2026 (Ley de Rescate Económico): así cambia tu bolsillo en 2027</h2>
-              <p class="bc-desc" style="margin-top:10px;">Guía clara sobre la reforma sancionada el 24 de diciembre de 2026 con simulador de salario neto, salud progresiva (4% a 6,5%), retefuente desde 65 UVT, contratistas y fin del impuesto al patrimonio.</p>
+          <div class="bc-head">
+            <div class="bc-kicker">
+              <span class="bc-tag bc-pin">FIJADO</span>
+              <span class="bc-tag">SIMULADOR 2026 VS. 2027</span>
+              <span class="bc-tag">REFORMA TRIBUTARIA</span>
             </div>
-            <div class="bc-foot">
-              <div class="bc-foot-meta">
-                <span>Publicado: 26 dic 2026</span>
-                <span>Lectura: 8 min</span>
-              </div>
-              <span class="bc-cta">Abrir guía y simulador &#8594;</span>
-            </div>
+            <h2>Ley 2646 de 2026 (Ley de Rescate Económico): así cambia tu bolsillo en 2027</h2>
+            <p class="bc-desc">Guía clara sobre la reforma sancionada el 24 de diciembre de 2026 con simulador de salario neto, salud progresiva (4% a 6,5%), retefuente desde 65 UVT, contratistas y fin del impuesto al patrimonio.</p>
           </div>
           <div class="bc-visual" aria-hidden="true">
             <div class="bento-sim-box">
@@ -732,123 +756,127 @@
               </div>
             </div>
           </div>
+          <div class="bc-foot">
+            <div class="bc-foot-meta">
+              <span>Publicado: 26 dic 2026</span>
+              <span>Lectura: 8 min</span>
+            </div>
+            <span class="bc-cta">Abrir guía y simulador &#8594;</span>
+          </div>
         </a>
 
-        <!-- 2. GUIA LABORAL Y CALENDARIO (7 COL - PLANTILLA LABORAL) -->
         <!-- PROGRAMADO_CESANTIAS_15ENE_START
         <a href="./calculadora-cesantias/" class="featured-card bento-span-7" data-cat="deudas" data-article="calculadora-cesantias" data-template="laboral" data-date="2027-01-15">
-          <div class="bc-copy">
-            <div>
-              <div class="bc-kicker">
-                <span class="bc-tag bc-accent">GUÍA LABORAL</span>
-                <span class="bc-tag">DEUDAS Y NÓMINA</span>
-              </div>
-              <h2 style="margin-top:9px;">Calculadora de cesantías e intereses en Colombia (2026 y 2027)</h2>
-              <p class="bc-desc" style="margin-top:8px;">Liquida automáticamente desde tu fecha de ingreso tus cesantías, el 12% de intereses, el auxilio de transporte hasta 2 SMMLV y el descuento por retiros parciales.</p>
+          <div class="bc-head">
+            <div class="bc-kicker">
+              <span class="bc-tag bc-accent">GUÍA LABORAL</span>
+              <span class="bc-tag">DEUDAS Y NÓMINA</span>
             </div>
-            <div class="bc-visual" aria-hidden="true">
-              <div class="bento-cal-strip">
-                <div class="bcal-item">
-                  <div class="bcal-date is-mint"><strong>31</strong><span>ENE</span></div>
-                  <div class="bcal-txt"><strong>Intereses 12%</strong><small>Pago directo a tu cuenta</small></div>
-                </div>
-                <div class="bcal-item">
-                  <div class="bcal-date is-blue"><strong>14</strong><span>FEB</span></div>
-                  <div class="bcal-txt"><strong>Consignación</strong><small>Saldo al fondo elegido</small></div>
-                </div>
+            <h2>Calculadora de cesantías e intereses en Colombia (2026 y 2027)</h2>
+            <p class="bc-desc">Liquida automáticamente desde tu fecha de ingreso tus cesantías, el 12% de intereses, el auxilio de transporte hasta 2 SMMLV y el descuento por retiros parciales.</p>
+          </div>
+          <div class="bc-visual" aria-hidden="true">
+            <div class="bento-cal-strip">
+              <div class="bcal-item">
+                <div class="bcal-date is-mint"><strong>31</strong><span>ENE</span></div>
+                <div class="bcal-txt"><strong>Intereses 12%</strong><small>Pago directo a tu cuenta</small></div>
+              </div>
+              <div class="bcal-item">
+                <div class="bcal-date is-blue"><strong>14</strong><span>FEB</span></div>
+                <div class="bcal-txt"><strong>Consignación</strong><small>Saldo al fondo elegido</small></div>
               </div>
             </div>
-            <div class="bc-foot">
-              <div class="bc-foot-meta">
-                <span>Publicado: 15 ene 2027</span>
-                <span>Lectura: 6 min</span>
-              </div>
-              <span class="bc-cta">Abrir calculadora &#8594;</span>
+          </div>
+          <div class="bc-foot">
+            <div class="bc-foot-meta">
+              <span>Publicado: 15 ene 2027</span>
+              <span>Lectura: 6 min</span>
             </div>
+            <span class="bc-cta">Abrir calculadora &#8594;</span>
           </div>
         </a>
         PROGRAMADO_CESANTIAS_15ENE_END -->
 
-        <!-- 3. PLAYBOOK DE HABITOS (5 COL - PLANTILLA PLAYBOOK MENTA) -->
-        <a href="./como-ahorrar-dinero/" class="featured-card bento-span-5" data-cat="" data-article="como-ahorrar-dinero" data-template="playbook" data-date="2026-12-28">
-          <div class="bc-copy">
-            <div>
-              <div class="bc-kicker">
-                <span class="bc-tag bc-accent">PLAYBOOK + CHECKLIST</span>
-                <span class="bc-tag">AHORRO</span>
-              </div>
-              <h2 style="margin-top:9px;">Cómo ahorrar dinero en Colombia y armar tu fondo de emergencia</h2>
-              <p class="bc-desc" style="margin-top:8px;">Estrategias sin fórmulas irreales, simulador de escalera y checklist interactivo de 10 pasos para tapar fugas invisibles.</p>
+        <!-- 2. PLAYBOOK DE HABITOS (7 COL HOY) -->
+        <a href="./como-ahorrar-dinero/" class="featured-card bento-span-7" data-cat="" data-article="como-ahorrar-dinero" data-template="playbook" data-date="2026-12-28">
+          <div class="bc-head">
+            <div class="bc-kicker">
+              <span class="bc-tag bc-accent">PLAYBOOK + CHECKLIST</span>
+              <span class="bc-tag">PRESUPUESTO Y AHORRO</span>
             </div>
-            <div class="bc-visual" aria-hidden="true">
-              <div class="bento-steps-strip">
-                <div class="bstep-tile"><small>Paso 1</small><strong>1 mes</strong><span>Escudo rápido</span></div>
-                <div class="bstep-tile is-hl"><small>Paso 2</small><strong>3 meses</strong><span>Asalariado</span></div>
-                <div class="bstep-tile"><small>Paso 3</small><strong>6 meses</strong><span>Independiente</span></div>
-              </div>
+            <h2>Cómo ahorrar dinero en Colombia y armar tu fondo de emergencia</h2>
+            <p class="bc-desc">Estrategias aterrizadas al bolsillo colombiano para liberar plata sin recortar calidad de vida, calcular tu escalera de respaldo y aplicar el checklist de 10 pasos.</p>
+          </div>
+          <div class="bc-visual" aria-hidden="true">
+            <div class="bento-steps-strip">
+              <div class="bstep-tile"><small>Escalón 1</small><strong>1 mes</strong><span>Escudo rápido</span></div>
+              <div class="bstep-tile is-hl"><small>Escalón 2</small><strong>3 meses</strong><span>Asalariado</span></div>
+              <div class="bstep-tile"><small>Escalón 3</small><strong>6 meses</strong><span>Independiente</span></div>
             </div>
-            <div class="bc-foot">
-              <div class="bc-foot-meta">
-                <span>Publicado: 28 dic 2026</span>
-                <span>7 min</span>
-              </div>
-              <span class="bc-cta">Leer guía &#8594;</span>
+          </div>
+          <div class="bc-foot">
+            <div class="bc-foot-meta">
+              <span>Publicado: 28 dic 2026</span>
+              <span>Lectura: 7 min</span>
             </div>
+            <span class="bc-cta">Leer guía y simular &#8594;</span>
           </div>
         </a>
 
-        <!-- 4. SIMULADOR DIRECTO (5 COL - PLANTILLA SIMULADOR AZUL) -->
+        <!-- 3. SIMULADOR DIRECTO (5 COL HOY) -->
         <a href="./calculadora-4x1000/" class="featured-card bento-span-5" data-cat="calculadoras" data-article="calculadora-4x1000" data-template="simulador" data-date="2026-12-26">
-          <div class="bc-copy">
-            <div>
-              <div class="bc-kicker">
-                <span class="bc-tag bc-accent">CALCULADORA GMF</span>
-                <span class="bc-tag">BANCA COLOMBIA</span>
-              </div>
-              <h2 style="margin-top:9px;">Calculadora de 4x1000 en Colombia (2026 y 2027)</h2>
-              <p class="bc-desc" style="margin-top:8px;">Calcula cuánto cobra el banco aparte, cuánto queda neto o el tope exacto en giro inverso con el 4x1000 ya incluido.</p>
+          <div class="bc-head">
+            <div class="bc-kicker">
+              <span class="bc-tag bc-accent">CALCULADORA GMF</span>
+              <span class="bc-tag">BANCA COLOMBIA</span>
             </div>
-            <div class="bc-visual" aria-hidden="true">
-              <div class="bento-gmf-strip">
-                <div class="bgmf-cell is-blue"><small>Cuenta exenta</small><strong>350 UVT/mes</strong><span>$&#160;18.330.900 (2026)</span></div>
-                <div class="bgmf-cell"><small>Bajo monto</small><strong>65 UVT/mes</strong><span>Giro inverso exacto</span></div>
-              </div>
+            <h2>Calculadora de 4x1000 en Colombia (2026 y 2027)</h2>
+            <p class="bc-desc">Calcula cuánto cobra el banco aparte, cuánto queda neto o el tope exacto en giro inverso con el 4x1000 incluido.</p>
+          </div>
+          <div class="bc-visual" aria-hidden="true">
+            <div class="bento-gmf-strip">
+              <div class="bgmf-cell is-blue"><small>Cuenta exenta</small><strong>350 UVT/mes</strong><span>$&#160;18.330.900</span></div>
+              <div class="bgmf-cell"><small>Bajo monto</small><strong>65 UVT/mes</strong><span>Giro inverso</span></div>
             </div>
-            <div class="bc-foot">
-              <div class="bc-foot-meta">
-                <span>Publicado: 26 dic 2026</span>
-                <span>5 min</span>
-              </div>
-              <span class="bc-cta">Calcular ahora &#8594;</span>
+          </div>
+          <div class="bc-foot">
+            <div class="bc-foot-meta">
+              <span>Publicado: 26 dic 2026</span>
+              <span>5 min</span>
             </div>
+            <span class="bc-cta">Calcular ahora &#8594;</span>
           </div>
         </a>
 
-        <!-- 5. PLANIFICADOR / EXCEL (7 COL - PLANTILLA PLANIFICADOR OBSIDIANA) -->
-        <a href="./presupuesto-personal/" class="featured-card bento-span-7" data-cat="" data-article="presupuesto-personal" data-template="planificador" data-date="2026-12-26">
-          <div class="bc-copy">
-            <div>
-              <div class="bc-kicker">
-                <span class="bc-tag bc-accent">PLANIFICADOR + EXCEL</span>
-                <span class="bc-tag">PRESUPUESTO Y AHORRO</span>
-              </div>
-              <h2 style="margin-top:9px;">Cómo hacer un presupuesto personal y familiar mensual (Calculadora y plantilla)</h2>
-              <p class="bc-desc" style="margin-top:8px;">Organiza tus ingresos netos, pagos fijos y meta de ahorro con reglas reales, calcula tu margen diario seguro y descarga tu plantilla lista para Excel.</p>
+        <!-- 4. PLANIFICADOR / EXCEL (12 COL HORIZONTAL HOY -> 7 COL CUANDO ENTRE CESANTIAS) -->
+        <a href="./presupuesto-personal/" class="featured-card bento-span-12" data-cat="" data-article="presupuesto-personal" data-template="planificador" data-date="2026-12-26">
+          <div class="bc-head">
+            <div class="bc-kicker">
+              <span class="bc-tag bc-accent">PLANIFICADOR + EXCEL</span>
+              <span class="bc-tag">PRESUPUESTO Y AHORRO</span>
             </div>
-            <div class="bc-visual" aria-hidden="true">
+            <h2>Cómo hacer un presupuesto personal y familiar mensual (Calculadora y plantilla)</h2>
+            <p class="bc-desc">Organiza tus ingresos netos, pagos fijos y meta de ahorro con reglas reales, calcula tu margen diario seguro y descarga tu plantilla lista para abrir en Excel.</p>
+          </div>
+          <div class="bc-visual" aria-hidden="true">
+            <div class="bento-plan-box">
+              <div class="bpb-head">
+                <small>Planificador interactivo</small>
+                <strong>Descarga .CSV gratis</strong>
+              </div>
               <div class="bento-plan-strip">
-                <div class="bplan-cell"><small>Reglas</small><strong>50/30/20</strong><span>60/25/15 o libre</span></div>
-                <div class="bplan-cell"><small>Control</small><strong>Libre hoy</strong><span>Margen por día</span></div>
-                <div class="bplan-cell is-mint"><small>Descarga</small><strong>Plantilla .CSV</strong><span>Lista para Excel</span></div>
+                <div class="bplan-cell"><small>Reglas</small><strong>50/30/20</strong><span>o a tu medida</span></div>
+                <div class="bplan-cell"><small>Control</small><strong>Libre hoy</strong><span>Margen diario</span></div>
+                <div class="bplan-cell is-mint"><small>Excel</small><strong>Plantilla</strong><span>Lista para usar</span></div>
               </div>
             </div>
-            <div class="bc-foot">
-              <div class="bc-foot-meta">
-                <span>Publicado: 26 dic 2026</span>
-                <span>Lectura: 6 min</span>
-              </div>
-              <span class="bc-cta">Armar presupuesto &#8594;</span>
+          </div>
+          <div class="bc-foot">
+            <div class="bc-foot-meta">
+              <span>Publicado: 26 dic 2026</span>
+              <span>Lectura: 6 min</span>
             </div>
+            <span class="bc-cta">Armar presupuesto &#8594;</span>
           </div>
         </a>
       </div>
@@ -937,6 +965,63 @@
             card.classList.toggle('is-hidden', !show);
           });
         });
+      });
+    })();
+  </script>
+  <script id="lumen-bento-layout">
+    (function () {
+      'use strict';
+
+      function isVisible(el) {
+        if (!el || el.hidden || el.classList.contains('is-hidden')) return false;
+        var st = window.getComputedStyle ? window.getComputedStyle(el) : el.style;
+        return st.display !== 'none';
+      }
+
+      function isPinned(el) {
+        return el.getAttribute('data-pinned') === 'true' || el.classList.contains('is-pinned');
+      }
+
+      function reflowBento() {
+        var grid = document.getElementById('bento-blog-grid');
+        if (!grid) return;
+        var cards = Array.prototype.slice.call(grid.querySelectorAll('.featured-card'));
+        var regular = [];
+
+        cards.forEach(function (c) {
+          c.classList.remove('bento-span-12', 'bento-span-7', 'bento-span-5');
+          if (!isVisible(c)) return;
+          if (isPinned(c)) {
+            c.classList.add('bento-span-12');
+          } else {
+            regular.push(c);
+          }
+        });
+
+        for (var i = 0; i < regular.length; i += 2) {
+          var rowIdx = Math.floor(i / 2);
+          if (i + 1 >= regular.length) {
+            regular[i].classList.add('bento-span-12');
+          } else if (rowIdx % 2 === 0) {
+            regular[i].classList.add('bento-span-7');
+            regular[i + 1].classList.add('bento-span-5');
+          } else {
+            regular[i].classList.add('bento-span-5');
+            regular[i + 1].classList.add('bento-span-7');
+          }
+        }
+      }
+
+      window.lumenReflowBento = reflowBento;
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', reflowBento);
+      } else {
+        reflowBento();
+      }
+      document.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.closest('.filter-btn, [data-filter], [data-cat-btn]')) {
+          setTimeout(reflowBento, 0);
+        }
       });
     })();
   </script>
