@@ -990,7 +990,7 @@
     if (!targetEl || !tip || !targetEl.parentNode) return false;
     opts = opts || {};
     if (targetEl.dataset.lbhMounted === '1') return false;
-    if (!opts.allowMultipleInHost && targetEl.parentNode.querySelector('.lbh-btn, .help-btn')) return false;
+    if (targetEl.parentNode.querySelector('.help-btn')) return false; if (!opts.allowMultipleInHost && targetEl.parentNode.querySelector('.lbh-btn')) return false;
 
     var btn = document.createElement('button');
     btn.type = 'button';
@@ -1220,9 +1220,49 @@
     return false;
   }
 
+  function isCardVisible(card) {
+    if (card.hidden || card.classList.contains('is-hidden')) return false;
+    var st = window.getComputedStyle ? window.getComputedStyle(card) : card.style;
+    return st.display !== 'none';
+  }
+
+  function applyBentoSpans() {
+    var grid = document.getElementById('bento-blog-grid');
+    if (!grid) return;
+    var allCards = Array.prototype.slice.call(grid.querySelectorAll('.featured-card'));
+    var visibleRegular = [];
+
+    allCards.forEach(function (card) {
+      card.classList.remove('bento-span-12', 'bento-span-7', 'bento-span-5');
+      if (!isCardVisible(card)) return;
+      if (isCardPinned(card)) {
+        card.classList.add('bento-span-12');
+      } else {
+        visibleRegular.push(card);
+      }
+    });
+
+    var total = visibleRegular.length;
+    for (var i = 0; i < total; i += 2) {
+      var rowIdx = Math.floor(i / 2);
+      if (i + 1 >= total) {
+        visibleRegular[i].classList.add('bento-span-12');
+      } else if (rowIdx % 2 === 0) {
+        visibleRegular[i].classList.add('bento-span-7');
+        visibleRegular[i + 1].classList.add('bento-span-5');
+      } else {
+        visibleRegular[i].classList.add('bento-span-5');
+        visibleRegular[i + 1].classList.add('bento-span-7');
+      }
+    }
+  }
+
   function sortBlogHubCards() {
     var cards = Array.prototype.slice.call(document.querySelectorAll('.featured-card'));
-    if (cards.length < 2) return;
+    if (cards.length < 2) {
+      applyBentoSpans();
+      return;
+    }
 
     var groups = new Map();
     cards.forEach(function (card, idx) {
@@ -1253,12 +1293,23 @@
       });
       parent.removeChild(marker);
     });
+
+    applyBentoSpans();
+  }
+
+  function initHubBento() {
+    sortBlogHubCards();
+    document.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest('.filter-btn, [data-filter], [data-cat-btn]')) {
+        setTimeout(applyBentoSpans, 0);
+      }
+    });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', sortBlogHubCards);
+    document.addEventListener('DOMContentLoaded', initHubBento);
   } else {
-    sortBlogHubCards();
+    initHubBento();
   }
 })();
 /* === LUMEN_BLOG_AUTOSORT_END === */
