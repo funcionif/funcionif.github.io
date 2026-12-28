@@ -841,6 +841,58 @@
       .mode-caption { min-height: calc(1.42em * 3); }
     }
     /* === LUMEN_CAPTION_STABLE_END === */
+    /* === LUMEN_TPL4_PLANNER_START === */
+    html, body { overflow-x: clip; max-width: 100%; }
+    .article-hero {
+      background:
+        radial-gradient(640px 360px at 88% 12%, rgba(0, 196, 159, 0.18) 0%, rgba(0, 196, 159, 0) 72%),
+        linear-gradient(155deg, #0B0F19 0%, #111C33 65%, #0F2347 100%);
+      border-top: 4px solid #00C49F;
+      padding: 40px 0 64px 0;
+    }
+    .article-meta-pill { color: #00E5B8; }
+    .planner-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .planner-step {
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+    }
+    .planner-step small {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #00E5B8;
+      margin-bottom: 4px;
+    }
+    .planner-step strong {
+      display: block;
+      font-size: 0.84rem;
+      color: #FFFFFF;
+      line-height: 1.32;
+    }
+    .calc-shell { margin-top: -32px; }
+    .calc-card {
+      border-top: 3px solid #00C49F;
+      border-radius: 22px;
+      box-shadow: 0 18px 44px rgba(11, 15, 25, 0.09);
+    }
+    .lumen-budget-hero {
+      background: #0033AA;
+      border: 1px solid rgba(0, 196, 159, 0.24);
+    }
+    @media (max-width: 720px) {
+      .planner-strip { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .article-hero { padding: 30px 0 50px 0; }
+    }
+    /* === LUMEN_TPL4_PLANNER_END === */
   </style>
 </head>
 <body>
@@ -892,6 +944,20 @@
       </div>
       <h1>Cómo hacer un presupuesto personal y familiar mensual (Calculadora y plantilla)</h1>
       <p>Organiza tus ingresos y gastos en menos de dos minutos: calcula tu margen diario seguro para gastar sin culpa, compara reglas reales y descarga tu plantilla lista para Excel.</p>
+          <div class="planner-strip" aria-label="Pasos del planificador mensual">
+        <div class="planner-step">
+          <small>Paso 01</small>
+          <strong>Elige 50/30/20, 60/20/20 o porcentajes propios</strong>
+        </div>
+        <div class="planner-step">
+          <small>Paso 02</small>
+          <strong>Calcula tu margen diario seguro sin descuadrar fijos</strong>
+        </div>
+        <div class="planner-step">
+          <small>Paso 03</small>
+          <strong>Descarga tu plantilla lista para abrir en Excel (.CSV)</strong>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cómo ahorrar dinero en Colombia y armar tu fondo de emergencia (Calculadora + Checklist) | Lumen</title>
-  <meta name="description" content="Guía práctica para ahorrar dinero en Colombia sin fórmulas irreales: calcula tu fondo de emergencia de 1, 3 y 6 meses, elige tu ritmo mensual y aplica el checklist anti-fugas.">
+  <title>Cómo ahorrar dinero en Colombia y armar tu fondo de emergencia (Guía + Checklist) | Lumen</title>
+  <meta name="description" content="Guía práctica para ahorrar dinero en Colombia sin fórmulas irreales: tapa fugas invisibles, calcula tu fondo de emergencia de 1, 3 y 6 meses y aplica el checklist interactivo.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.funcionif.co/lumen/blog/como-ahorrar-dinero/">
-  <meta name="theme-color" content="#0033AA">
+  <meta name="theme-color" content="#00C49F">
 
   <!-- Open Graph / WhatsApp -->
   <meta property="og:type" content="article">
@@ -27,8 +27,6 @@
   <meta name="twitter:title" content="Cómo ahorrar dinero en Colombia y armar tu fondo de emergencia">
   <meta name="twitter:description" content="Calcula tu escalera de respaldo de 1, 3 y 6 meses sobre tus gastos esenciales, elige tu ritmo mensual y aplica el checklist anti-fugas de 10 pasos.">
   <meta name="twitter:image" content="https://www.funcionif.co/lumen/img/og-ahorro.jpg?v=5">
-
-
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='15%25' y1='10%25' x2='85%25' y2='90%25'%3E%3Cstop offset='0%25' stop-color='%2300C49F'/%3E%3Cstop offset='50%25' stop-color='%230033AA'/%3E%3Cstop offset='100%25' stop-color='%2300C49F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%23FFFFFF'/%3E%3Cpath d='M 48 74 L 48 24 A 10 10 0 0 0 28 24 L 28 54 A 12 12 0 0 0 40 66 L 76 66 A 10 10 0 0 1 76 86 L 60 86 A 12 12 0 0 1 48 74 Z' fill='none' stroke='url(%23g)' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +50,7 @@
         "description": "Guía práctica con simulador de escalera de ahorro (1, 3 y 6 meses) y checklist interactivo para empezar a ahorrar dinero en Colombia sin descuadrar el mes.",
         "inLanguage": "es-CO",
         "datePublished": "2026-12-28T08:00:00-05:00",
-        "dateModified": "2026-12-28T14:50:00-05:00",
+        "dateModified": "2026-12-28T15:30:00-05:00",
         "author": {
           "@type": "Organization",
           "name": "Función IF",
@@ -125,159 +123,183 @@
       --sapphire: #0033AA;
       --sapphire-dark: #00237A;
       --mint: #00C49F;
+      --mint-deep: #047857;
       --mint-soft: #EBFBF7;
       --obsidian: #0B0F19;
       --ink: #0B0F19;
       --ink-2: #334155;
       --ink-3: #64748B;
       --bg: #F8FAFC;
-      --surface: #F3F6FA;
+      --surface: #F1F5F9;
       --white: #FFFFFF;
       --line: rgba(15, 23, 42, 0.09);
       --line-strong: rgba(15, 23, 42, 0.15);
-      --radius-xl: 26px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 11px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
-    body { margin: 0; width: 100%; max-width: 100%; overflow-x: clip; font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.62; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; width: 100%; max-width: 100%; overflow-x: clip; font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
-    .wrap { width: 100%; max-width: 1080px; padding: 0 20px; margin: 0 auto; }
+    .wrap { width: 100%; max-width: 1020px; padding: 0 20px; margin: 0 auto; }
 
     /* CABECERA */
     .topbar { position: sticky; top: 0; z-index: 40; width: 100%; background: rgba(248, 250, 252, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.16rem; letter-spacing: -0.03em; color: var(--ink); flex-shrink: 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.14rem; letter-spacing: -0.03em; color: var(--ink); flex-shrink: 0; }
     .brand svg { width: 28px; height: 28px; flex-shrink: 0; }
     .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.84rem; font-weight: 700; color: var(--ink-2); }
     .nav-links a { text-decoration: none; transition: color 0.18s ease; }
     .nav-links a:hover { color: var(--sapphire); }
     .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .btn-ghost, .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: 999px; font-family: inherit; font-size: 0.80rem; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform 0.18s var(--ease), background-color 0.18s ease, border-color 0.18s ease; }
+    .btn-ghost, .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: 10px; font-family: inherit; font-size: 0.80rem; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform 0.18s var(--ease), background-color 0.18s ease, border-color 0.18s ease; }
     .btn-ghost { border: 1px solid var(--line-strong); background: var(--white); color: var(--ink); }
     .btn-ghost:hover { border-color: var(--sapphire); color: var(--sapphire); }
     .btn-primary { border: 1px solid var(--obsidian); background: var(--obsidian); color: var(--white); }
     .btn-primary:hover { transform: translateY(-1px); background: #182032; }
-    .btn-mint { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 20px; border-radius: 999px; border: 0; background: var(--mint); color: var(--obsidian); font-family: inherit; font-size: 0.83rem; font-weight: 800; text-decoration: none; cursor: pointer; transition: transform 0.18s var(--ease), filter 0.18s ease; }
+    .btn-mint { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 20px; border-radius: 10px; border: 0; background: var(--mint); color: var(--obsidian); font-family: inherit; font-size: 0.83rem; font-weight: 800; text-decoration: none; cursor: pointer; transition: transform 0.18s var(--ease), filter 0.18s ease; }
     .btn-mint:hover { transform: translateY(-1px); filter: brightness(1.04); }
-    .btn-outline-light { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(255, 255, 255, 0.06); color: var(--white); font-family: inherit; font-size: 0.82rem; font-weight: 700; text-decoration: none; transition: background-color 0.18s ease, border-color 0.18s ease; }
+    .btn-outline-light { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(255, 255, 255, 0.06); color: var(--white); font-family: inherit; font-size: 0.82rem; font-weight: 700; text-decoration: none; transition: background-color 0.18s ease, border-color 0.18s ease; }
     .btn-outline-light:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.45); }
 
-    /* HERO EDITORIAL */
-    .article-hero { background: var(--sapphire); color: var(--white); padding: 44px 0 88px 0; }
-    .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.76rem; font-weight: 600; color: rgba(255, 255, 255, 0.76); margin-bottom: 16px; }
-    .breadcrumb a { color: rgba(255, 255, 255, 0.86); text-decoration: none; }
-    .breadcrumb a:hover { color: #00E5B8; text-decoration: underline; }
-    .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 14px 0; padding-top: 2px; font-size: 0.76rem; font-weight: 600; color: rgba(255, 255, 255, 0.84); }
-    .article-meta-item { padding-right: 14px; border-right: 1px solid rgba(255, 255, 255, 0.24); }
+    /* PLANTILLA 3: PLAYBOOK EDITORIAL */
+    .playbook-hero { background: linear-gradient(180deg, #EBFBF7 0%, #F8FAFC 100%); border-top: 4px solid var(--mint); border-bottom: 1px solid var(--line); padding: 36px 0 38px 0; }
+    .playbook-head-inner { margin: 0 auto; }
+    .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 600; color: var(--ink-3); margin-bottom: 12px; }
+    .breadcrumb a { color: var(--ink-2); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--sapphire); text-decoration: underline; }
+    .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 12px 0; font-size: 0.75rem; font-weight: 600; color: var(--ink-3); }
+    .article-meta-cat { padding-right: 12px; border-right: 1.5px solid rgba(4, 120, 87, 0.28); color: var(--mint-deep); font-size: 0.71rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
+    .article-meta-item { padding-right: 12px; border-right: 1px solid var(--line-strong); }
     .article-meta-item:last-child { border-right: 0; padding-right: 0; }
-    .article-meta-pill { padding: 0 14px 0 0; border-right: 1px solid rgba(255, 255, 255, 0.28); color: #00E5B8; font-size: 0.71rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
-    .article-hero h1 { margin: 0 0 14px 0; font-size: clamp(1.62rem, 3.3vw, 2.46rem); font-weight: 800; line-height: 1.13; letter-spacing: -0.035em; max-width: 850px; }
-    .article-hero p { margin: 0; font-size: clamp(0.93rem, 1.4vw, 1.05rem); color: rgba(255, 255, 255, 0.88); max-width: 740px; line-height: 1.6; }
+    .playbook-hero h1 { margin: 0 0 14px 0; font-size: clamp(1.70rem, 3.3vw, 2.48rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; color: var(--ink); }
+    .playbook-hero .lead { margin: 0 0 22px 0; font-size: clamp(0.95rem, 1.35vw, 1.05rem); color: var(--ink-2); line-height: 1.62; }
 
-    /* SIMULADOR BENTO DE 2 NIVELES */
-    .calc-shell { margin-top: -54px; margin-bottom: 42px; }
-    .calc-card { background: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius-xl); padding: 24px; display: grid; grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr); gap: 18px 24px; align-items: stretch; box-shadow: 0 18px 44px rgba(11, 15, 25, 0.07); max-width: 100%; }
-    .calc-card > * { min-width: 0; }
-    .lumen-save-hero { background: var(--sapphire); color: var(--white); border-radius: var(--radius-lg); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-width: 0; }
-    .lsh-head-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .lsh-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .lsh-kicker { font-size: 0.67rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255, 255, 255, 0.84); min-width: 0; line-height: 1.3; }
-    .lsh-copy-btn { padding: 5px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.10); color: var(--white); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: background-color 0.18s ease; }
-    .lsh-copy-btn:hover { background: rgba(255, 255, 255, 0.20); }
-    .lsh-amount { margin: 4px 0 0 0; font-size: clamp(1.80rem, 3.1vw, 2.28rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
-    .lsh-sub { margin: 2px 0 0 0; font-size: 0.79rem; font-weight: 700; color: #00E5B8; line-height: 1.38; min-height: calc(1.38em * 2); }
-    .lsh-metrics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 13px 0; border-top: 1px solid rgba(255, 255, 255, 0.15); border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
-    .lsh-metric { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .lsh-ico { width: 32px; height: 32px; border-radius: 10px; background: rgba(255, 255, 255, 0.13); display: inline-flex; align-items: center; justify-content: center; font-size: 0.86rem; font-weight: 800; flex-shrink: 0; }
-    .lsh-ico.is-mint { color: #00E5B8; }
-    .lsh-ico.is-blue { color: #BFDBFE; }
-    .lsh-m-copy { min-width: 0; }
-    .lsh-m-copy small { display: block; font-size: 0.68rem; color: rgba(255, 255, 255, 0.76); margin-bottom: 2px; line-height: 1.25; }
-    .lsh-m-copy strong { display: block; font-size: 0.92rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .lsh-foot { display: flex; flex-direction: column; gap: 7px; font-size: 0.75rem; color: rgba(255, 255, 255, 0.88); }
-    .lsh-foot-row { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
-    .lsh-tag { font-weight: 800; color: #00E5B8; font-size: 0.73rem; white-space: nowrap; }
+    .pb-jump-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 24px; }
+    .pb-jump-primary { display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px; border-radius: 10px; background: var(--sapphire); color: var(--white); font-size: 0.80rem; font-weight: 800; text-decoration: none; transition: transform 0.16s var(--ease), background-color 0.16s ease; }
+    .pb-jump-primary:hover { transform: translateY(-1px); background: var(--sapphire-dark); }
+    .pb-jump-sec { display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 10px; background: var(--white); border: 1px solid var(--line-strong); color: var(--ink); font-size: 0.80rem; font-weight: 700; text-decoration: none; transition: border-color 0.16s ease, color 0.16s ease; }
+    .pb-jump-sec:hover { border-color: var(--mint-deep); color: var(--mint-deep); }
 
-    .lumen-controls { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
-    .seg-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; border-radius: var(--radius-md); background: #EEF2F7; gap: 4px; }
-    .seg-btn { min-width: 0; padding: 9px 6px; border-radius: 11px; border: 1.5px solid transparent; background: transparent; font-family: inherit; font-size: 0.77rem; font-weight: 700; color: var(--ink-2); cursor: pointer; text-align: center; transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease; }
-    .seg-btn.is-active { background: var(--white); border-color: var(--mint); color: var(--ink); }
-    .lumen-amount-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
-    .field-label-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-    .field-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
-    .presets { display: flex; flex-wrap: wrap; gap: 5px; }
-    .preset-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--white); font-family: inherit; font-size: 0.71rem; font-weight: 700; color: var(--ink); cursor: pointer; transition: border-color 0.16s ease, color 0.16s ease; }
-    .preset-btn:hover { border-color: var(--sapphire); color: var(--sapphire); }
-    .money-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
-    .money-sign { font-size: 1.32rem; font-weight: 800; color: var(--ink-3); flex-shrink: 0; }
-    .money-input { width: 100%; min-width: 0; border: 0; background: transparent; font-family: inherit; font-size: max(16px, 1.36rem); font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; outline: none; }
-    .money-input::placeholder { color: #94A3B8; font-weight: 700; }
-    .mini-money-input::placeholder { color: #94A3B8; font-weight: 600; }
-    .sub-inputs-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
-    .mini-input-card { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 11px 13px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-    .mini-money-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
-    .mini-money-row span { font-size: 0.98rem; font-weight: 800; color: var(--ink-3); flex-shrink: 0; }
-    .mini-money-input { width: 100%; min-width: 0; border: 0; background: transparent; font-family: inherit; font-size: max(16px, 1.02rem); font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; outline: none; }
-    .lumen-opts-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 8px; }
-    .lumen-opt-pill { min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid var(--line-strong); background: var(--white); font-family: inherit; font-size: 0.73rem; font-weight: 700; color: var(--ink-2); cursor: pointer; text-align: center; transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease; }
-    .lumen-opt-dot { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; flex-shrink: 0; }
-    .lumen-opt-pill.is-on { border-color: var(--mint); background: var(--mint-soft); color: #047857; }
-    .lumen-opt-pill.is-on .lumen-opt-dot { background: var(--mint); }
-    .mode-caption { display: block; font-size: 0.74rem; line-height: 1.45; color: var(--ink-2); margin: 0; }
+    .pb-keys-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .pb-key-card { background: var(--white); border: 1px solid var(--line-strong); border-radius: 14px; padding: 15px 16px; display: flex; flex-direction: column; gap: 5px; }
+    .pb-key-num { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mint-deep); }
+    .pb-key-card strong { font-size: 0.88rem; color: var(--ink); line-height: 1.3; }
+    .pb-key-card span { font-size: 0.77rem; color: var(--ink-3); line-height: 1.44; }
 
-    .lumen-rhythms-dock { grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 11px; min-width: 0; }
-    .scales-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; min-width: 0; }
-    .scales-badge { max-width: 100%; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 0.73rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-2); }
-    .rhythms-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%; min-width: 0; }
-    .rhythm-card { width: 100%; min-width: 0; padding: 13px 15px; border-radius: 16px; border: 1.5px solid var(--line-strong); background: var(--surface); display: flex; flex-direction: column; justify-content: space-between; gap: 6px; text-align: left; font-family: inherit; cursor: pointer; transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s var(--ease); }
-    .rhythm-card:hover { transform: translateY(-2px); border-color: var(--sapphire); }
-    .rhythm-card.is-active { border-color: var(--mint); background: var(--mint-soft); }
-    .rhythm-card.is-bonus { cursor: default; background: #F2F6FC; border-color: rgba(0, 51, 170, 0.22); }
-    .rhythm-card.is-bonus:hover { transform: none; }
-    .rhythm-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-    .rhythm-lbl { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); min-width: 0; }
-    .rhythm-card.is-active .rhythm-lbl { color: #047857; }
-    .rhythm-card.is-bonus .rhythm-lbl { color: var(--sapphire); }
-    .rhythm-pill { padding: 2px 8px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 0.67rem; font-weight: 700; color: var(--ink-2); white-space: nowrap; flex-shrink: 0; }
-    .rhythm-card.is-active .rhythm-pill { background: rgba(0, 196, 159, 0.16); border-color: rgba(0, 196, 159, 0.30); color: #047857; }
-    .rhythm-val { font-size: 1.06rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-    .rhythm-sub { font-size: 0.72rem; font-weight: 600; color: var(--ink-3); line-height: 1.35; font-variant-numeric: tabular-nums; }
-    .sim-disclaimer { margin: 2px 0 0 0; padding: 9px 13px; border-radius: 11px; background: #F2F6FC; border: 1px solid rgba(0, 51, 170, 0.10); border-left: 3px solid var(--sapphire); color: var(--ink-2); font-size: 0.73rem; line-height: 1.45; }
-
-    /* PROSA, TABLA Y CHECKLIST */
-    .prose { max-width: 820px; margin: 0 auto; padding-bottom: 56px; }
-    .prose h2 { margin: 42px 0 14px 0; font-size: clamp(1.24rem, 2.2vw, 1.58rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.22; color: var(--ink); }
-    .prose h3 { margin: 26px 0 10px 0; font-size: 1.06rem; font-weight: 800; color: var(--ink); }
+    /* PROSA EDITORIAL */
+    .prose { margin: 0 auto; padding: 34px 0 56px 0; }
+    .prose h2 { margin: 40px 0 14px 0; font-size: clamp(1.26rem, 2.2vw, 1.58rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.22; color: var(--ink); scroll-margin-top: 84px; }
+    .prose > h2:first-of-type { margin-top: 8px; }
+    .prose h3 { margin: 26px 0 10px 0; font-size: 1.05rem; font-weight: 800; color: var(--ink); }
     .prose p { margin: 0 0 16px 0; color: var(--ink-2); font-size: 0.95rem; }
     .prose ul, .prose ol { margin: 0 0 18px 0; padding-left: 20px; color: var(--ink-2); font-size: 0.94rem; }
     .prose li { margin-bottom: 8px; }
     .prose strong { color: var(--ink); }
-    .callout-bento { margin: 24px 0; padding: 18px 20px; border-radius: 18px; background: var(--white); border: 1px solid var(--line-strong); border-left: 4px solid var(--mint); }
+    .callout-bento { margin: 24px 0; padding: 18px 20px; border-radius: 14px; background: var(--white); border: 1px solid var(--line-strong); border-left: 4px solid var(--mint); }
     .callout-bento strong { display: block; margin-bottom: 5px; font-size: 0.92rem; }
     .callout-bento p { margin: 0; font-size: 0.88rem; }
 
-    .table-wrap { margin: 22px 0 26px 0; border-radius: 18px; border: 1px solid var(--line-strong); background: var(--white); overflow-x: auto; }
+    /* SIMULADOR INCRUSTADO EN EL DESARROLLO */
+    .inline-sim-wrap { margin: 28px 0 34px 0; scroll-margin-top: 84px; }
+    .calc-card { background: var(--white); border: 1px solid var(--line-strong); border-top: 3px solid var(--mint); border-radius: var(--radius-xl); padding: 22px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 14px 34px rgba(11, 15, 25, 0.05); max-width: 100%; }
+    .sim-head-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .sim-head-copy strong { display: block; font-size: 0.96rem; color: var(--ink); letter-spacing: -0.02em; }
+    .sim-head-copy small { display: block; font-size: 0.74rem; color: var(--ink-3); margin-top: 2px; }
+    .seg-group { display: inline-grid; grid-template-columns: repeat(3, auto); padding: 3px; border-radius: 10px; background: var(--surface); gap: 3px; }
+    .seg-btn { padding: 7px 12px; border-radius: 8px; border: 1.5px solid transparent; background: transparent; font-family: inherit; font-size: 0.75rem; font-weight: 700; color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease; }
+    .seg-btn.is-active { background: var(--white); border-color: var(--mint); color: var(--ink); }
+
+    .lumen-save-banner { background: var(--obsidian); color: var(--white); border-radius: var(--radius-lg); padding: 20px 22px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 16px 22px; align-items: center; }
+    .lsb-left { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .lsh-kicker { font-size: 0.67rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #00E5B8; }
+    .lsh-amount { margin: 2px 0 0 0; font-size: clamp(1.76rem, 3vw, 2.20rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+    .lsh-sub { margin: 2px 0 0 0; font-size: 0.78rem; font-weight: 600; color: rgba(248, 250, 252, 0.86); line-height: 1.42; }
+    .lsb-right { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-left: 1px solid rgba(255, 255, 255, 0.14); padding-left: 18px; min-width: 0; }
+    .lsb-stat { min-width: 0; }
+    .lsb-stat small { display: block; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(248, 250, 252, 0.68); margin-bottom: 2px; }
+    .lsb-stat strong { display: block; font-size: 0.96rem; font-weight: 800; color: var(--white); font-variant-numeric: tabular-nums; }
+    .lsb-stat strong.is-mint { color: #00E5B8; }
+    .lsb-foot-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.74rem; color: rgba(248, 250, 252, 0.84); font-variant-numeric: tabular-nums; }
+    .lsb-foot-items { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .lsb-foot-items strong { color: var(--white); }
+    .lsh-copy-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08); color: var(--white); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .lsh-copy-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .lumen-amount-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .field-label-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+    .label-with-help { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+    .field-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+    .presets { display: flex; flex-wrap: wrap; gap: 5px; }
+    .preset-btn { padding: 4px 9px; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--white); font-family: inherit; font-size: 0.70rem; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .preset-btn:hover { border-color: var(--sapphire); color: var(--sapphire); }
+    .money-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .money-sign { font-size: 1.24rem; font-weight: 800; color: var(--ink-3); flex-shrink: 0; }
+    .money-input { width: 100%; min-width: 0; border: 0; background: transparent; font-family: inherit; font-size: max(16px, 1.28rem); font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; outline: none; }
+    .money-input::placeholder { color: #94A3B8; font-weight: 700; }
+
+    .sub-inputs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mini-input-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 11px 13px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .mini-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; min-width: 0; }
+    .mini-card-head .field-label { line-height: 1.32; padding-top: 2px; }
+    .mini-money-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .mini-money-row span { font-size: 0.96rem; font-weight: 800; color: var(--ink-3); flex-shrink: 0; }
+    .mini-money-input { width: 100%; min-width: 0; border: 0; background: transparent; font-family: inherit; font-size: max(16px, 1.02rem); font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; outline: none; }
+    .mini-money-input::placeholder { color: #94A3B8; font-weight: 600; }
+
+    .help-btn { width: 19px; height: 19px; border-radius: 50%; border: 1.5px solid rgba(15, 23, 42, 0.24); background: var(--white); color: var(--ink-2); font-family: inherit; font-size: 0.68rem; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; padding: 0; transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease; }
+    .help-btn:hover, .help-btn[aria-expanded="true"] { background: var(--sapphire); border-color: var(--sapphire); color: var(--white); }
+    .help-pop { display: none; position: absolute; top: calc(100% + 7px); left: 0; width: min(300px, calc(100vw - 44px)); padding: 13px 14px; border-radius: 12px; background: var(--obsidian); color: #F8FAFC; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 14px 32px rgba(11, 15, 25, 0.24); z-index: 35; font-size: 0.75rem; line-height: 1.48; text-align: left; }
+    .mini-input-card:nth-child(even) .help-pop { left: auto; right: 0; }
+    .help-pop.is-open { display: block; }
+    .help-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .help-pop-tag { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #00E5B8; }
+    .help-pop-close { border: 0; background: rgba(255, 255, 255, 0.10); color: var(--white); width: 20px; height: 20px; border-radius: 50%; font-family: inherit; font-size: 0.78rem; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+    .help-pop-close:hover { background: rgba(255, 255, 255, 0.22); }
+    .help-pop p { margin: 0 0 7px 0; color: rgba(248, 250, 252, 0.90); font-size: 0.75rem; line-height: 1.48; }
+    .help-pop p:last-child { margin-bottom: 0; }
+    .help-pop strong { color: var(--white); }
+
+    .lumen-rhythms-dock { padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .scales-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .scales-badge { font-size: 0.73rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--sapphire); }
+    .rhythms-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; }
+    .rhythm-card { width: 100%; min-width: 0; padding: 12px 13px; border-radius: 13px; border: 1.5px solid var(--line-strong); background: var(--surface); display: flex; flex-direction: column; justify-content: space-between; gap: 5px; text-align: left; font-family: inherit; cursor: pointer; transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s var(--ease); }
+    .rhythm-card:hover { transform: translateY(-2px); border-color: var(--sapphire); }
+    .rhythm-card.is-active { border-color: var(--mint); background: var(--mint-soft); }
+    .rhythm-card.is-bonus { cursor: default; background: #F2F6FC; border-color: rgba(0, 51, 170, 0.22); }
+    .rhythm-card.is-bonus:hover { transform: none; }
+    .rhythm-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+    .rhythm-lbl { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); }
+    .rhythm-card.is-active .rhythm-lbl { color: var(--mint-deep); }
+    .rhythm-card.is-bonus .rhythm-lbl { color: var(--sapphire); }
+    .rhythm-meta-tag { font-size: 0.65rem; font-weight: 800; color: var(--ink-3); white-space: nowrap; }
+    .rhythm-card.is-active .rhythm-meta-tag { color: var(--mint-deep); }
+    .rhythm-val { font-size: 0.98rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .rhythm-sub { font-size: 0.71rem; font-weight: 600; color: var(--ink-3); line-height: 1.35; font-variant-numeric: tabular-nums; }
+    .sim-disclaimer { margin: 0; padding: 9px 13px; border-radius: 10px; background: #F2F6FC; border: 1px solid rgba(0, 51, 170, 0.10); border-left: 3px solid var(--sapphire); color: var(--ink-2); font-size: 0.73rem; line-height: 1.45; }
+
+    .table-wrap { margin: 22px 0 26px 0; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--white); overflow-x: auto; }
     table.lumen-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
     .lumen-table th { background: var(--surface); padding: 13px 15px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); border-bottom: 1px solid var(--line-strong); }
     .lumen-table td { padding: 13px 15px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
     .lumen-table tr:last-child td { border-bottom: 0; }
 
-    .checklist-shell { margin: 26px 0 32px 0; padding: 22px 24px; border-radius: 22px; background: var(--white); border: 1px solid var(--line-strong); box-shadow: 0 12px 30px rgba(11, 15, 25, 0.04); }
+    .checklist-shell { margin: 26px 0 32px 0; padding: 22px 24px; border-radius: 18px; background: var(--white); border: 1px solid var(--line-strong); box-shadow: 0 12px 30px rgba(11, 15, 25, 0.04); scroll-margin-top: 84px; }
     .chk-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
     .chk-title-group h3 { margin: 0; font-size: 1.08rem; }
     .chk-title-group small { color: var(--ink-3); font-size: 0.78rem; font-weight: 600; }
     .chk-actions { display: flex; align-items: center; gap: 10px; }
-    .chk-count-pill { padding: 4px 12px; border-radius: 999px; background: var(--mint-soft); color: #047857; font-size: 0.75rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .chk-reset-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--white); color: var(--ink-3); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .chk-count-tag { padding: 4px 10px; border-radius: 8px; background: var(--mint-soft); color: var(--mint-deep); font-size: 0.75rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .chk-reset-btn { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--white); color: var(--ink-3); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
     .chk-reset-btn:hover { color: var(--ink); border-color: var(--ink-3); }
-    .chk-bar-track { width: 100%; height: 8px; border-radius: 999px; background: #E2E8F0; overflow: hidden; margin-bottom: 18px; }
-    .chk-bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--sapphire) 0%, var(--mint) 100%); transition: width 0.25s var(--ease); }
+    .chk-bar-track { width: 100%; height: 8px; border-radius: 6px; background: #E2E8F0; overflow: hidden; margin-bottom: 18px; }
+    .chk-bar-fill { height: 100%; width: 0%; border-radius: 6px; background: linear-gradient(90deg, var(--sapphire) 0%, var(--mint) 100%); transition: width 0.25s var(--ease); }
     .chk-phase-title { margin: 16px 0 8px 0; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sapphire); }
     .chk-list { display: flex; flex-direction: column; gap: 8px; }
-    .chk-item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; transition: background-color 0.16s ease, border-color 0.16s ease; }
+    .chk-item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; transition: background-color 0.16s ease, border-color 0.16s ease; }
     .chk-item:hover { border-color: var(--line-strong); }
     .chk-item.is-done { background: #F4FBF9; border-color: rgba(0, 196, 159, 0.35); }
     .chk-item input { position: absolute; opacity: 0; pointer-events: none; }
@@ -291,7 +313,7 @@
     .chk-text small { display: block; margin-top: 2px; font-size: 0.78rem; color: var(--ink-3); line-height: 1.42; }
 
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 34px 0; }
-    .faq-item { border-radius: 16px; border: 1px solid var(--line-strong); background: var(--white); padding: 14px 18px; }
+    .faq-item { border-radius: 14px; border: 1px solid var(--line-strong); background: var(--white); padding: 14px 18px; }
     .faq-item summary { font-size: 0.92rem; font-weight: 800; color: var(--ink); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; line-height: 1.38; }
     .faq-item summary::-webkit-details-marker { display: none; }
     .faq-item summary::after { content: "+"; font-size: 1.15rem; font-weight: 700; color: var(--sapphire); flex-shrink: 0; }
@@ -299,11 +321,11 @@
     .faq-item p { margin: 10px 0 2px 0; font-size: 0.88rem; color: var(--ink-2); }
 
     .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0 36px 0; }
-    .related-card { padding: 16px; border-radius: 18px; border: 1px solid var(--line-strong); background: var(--white); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; transition: transform 0.18s var(--ease), border-color 0.18s ease; }
+    .related-card { padding: 16px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--white); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; transition: transform 0.18s var(--ease), border-color 0.18s ease; }
     .related-card:hover { transform: translateY(-2px); border-color: var(--sapphire); }
     .related-card small { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sapphire); }
     .related-card strong { font-size: 0.90rem; line-height: 1.35; color: var(--ink); }
-    .related-card span { font-size: 0.76rem; font-weight: 700; color: #047857; }
+    .related-card span { font-size: 0.76rem; font-weight: 700; color: var(--mint-deep); }
 
     /* === LUMEN_CTA_3D_START === */
     .lumen-cta { margin: 56px 0 54px 0; padding: 32px 84px 32px 40px; border-radius: var(--radius-xl); background: var(--obsidian); color: var(--white); display: grid; grid-template-columns: minmax(0, 1fr) 224px; align-items: center; gap: 32px; position: relative; overflow: visible; }
@@ -326,13 +348,12 @@
     .footer-links a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
     .footer-links a:hover { color: var(--sapphire); }
 
-    @media (max-width: 900px) {
-      .calc-card { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
-      .rhythms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .related-grid { grid-template-columns: minmax(0, 1fr); }
-    }
     @media (max-width: 860px) {
       .nav-links { display: none; }
+      .pb-keys-grid, .related-grid { grid-template-columns: minmax(0, 1fr); }
+      .lumen-save-banner { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .lsb-right { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 12px; }
+      .rhythms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .lumen-cta { margin: 38px 0 12px 0; padding: 28px 22px 32px 22px; grid-template-columns: minmax(0, 1fr); gap: 26px; }
       .lumen-cta-visual::after { display: none; }
       .lumen-device-generic { margin: 4px auto 0 auto; width: min(168px, 60vw); transform: perspective(940px) rotateY(-16deg) rotateX(6deg) rotateZ(4deg); }
@@ -342,7 +363,7 @@
       .table-wrap { border: 0; border-radius: 0; background: transparent; overflow: visible; margin: 18px 0 22px 0; }
       table.lumen-table, .lumen-table tbody, .lumen-table tr, .lumen-table td { display: block; width: 100%; }
       .lumen-table thead { display: none; }
-      .lumen-table tr { background: var(--white); border: 1px solid var(--line-strong); border-radius: 16px; padding: 15px 16px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(11, 15, 25, 0.03); }
+      .lumen-table tr { background: var(--white); border: 1px solid var(--line-strong); border-radius: 14px; padding: 15px 16px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(11, 15, 25, 0.03); }
       .lumen-table tr:last-child { margin-bottom: 0; }
       .lumen-table td { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.84rem; line-height: 1.48; }
       .lumen-table td:first-child { padding-top: 0; padding-bottom: 10px; margin-bottom: 2px; border-bottom: 1px solid var(--line-strong); font-size: 0.92rem; color: var(--ink); }
@@ -352,107 +373,81 @@
     @media (max-width: 600px) {
       .wrap { padding: 0 14px; }
       .topbar-inner { min-height: 60px; }
-      .article-hero { padding: 28px 0 66px 0; }
-      .article-meta { gap: 4px 12px; }
-      .article-meta-pill { width: 100%; padding: 0; border-right: 0; }
+      .playbook-hero { padding: 26px 0 28px 0; }
+      .article-meta-cat { width: 100%; padding: 0; border-right: 0; }
       .article-meta-item { padding-right: 0; border-right: 0; }
-      .calc-card { padding: 16px; border-radius: 22px; }
-      .lumen-save-hero { padding: 18px 16px; border-radius: 18px; }
-      .lsh-sub { min-height: 0; }
-      .seg-btn { font-size: 0.75rem; padding: 9px 4px; }
-      .sub-inputs-grid, .lumen-opts-row { grid-template-columns: minmax(0, 1fr); }
-      .rhythms-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
-      .rhythm-card { padding: 12px 14px; border-radius: 14px; gap: 4px; }
-      .rhythm-val { font-size: 1.02rem; }
-      .checklist-shell { padding: 18px 15px; border-radius: 18px; }
+      .calc-card { padding: 16px; border-radius: 18px; }
+      .sub-inputs-grid, .rhythms-grid { grid-template-columns: minmax(0, 1fr); }
+      .seg-group { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+      .help-pop, .mini-input-card:nth-child(even) .help-pop { position: static; width: 100%; margin-top: 8px; box-shadow: none; }
+      .checklist-shell { padding: 18px 15px; border-radius: 16px; }
       .btn-ghost { display: none; }
     }
-    @media (max-width: 400px) {
-      .lsh-metrics { gap: 8px; }
-      .lsh-ico { width: 28px; height: 28px; font-size: 0.78rem; }
-      .lsh-m-copy strong { font-size: 0.84rem; }
-    }
-    /* === LUMEN_HELP_TIPS_START === */
-    .mini-input-card { position: relative; }
-    .mini-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; min-width: 0; }
-    .mini-card-head .field-label { line-height: 1.32; padding-top: 2px; }
-    .help-btn {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(15, 23, 42, 0.22);
-      background: var(--white);
-      color: var(--ink-2);
-      font-family: inherit;
-      font-size: 0.70rem;
-      font-weight: 800;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      cursor: pointer;
-      padding: 0;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-    }
-    .help-btn:hover,
-    .help-btn[aria-expanded="true"] {
+    /* === LUMEN_SAVE_BLUE_FIX_START === */
+    .prose .lumen-save-banner {
       background: var(--sapphire);
-      border-color: var(--sapphire);
       color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 30px rgba(0, 51, 170, 0.18);
     }
-    .help-pop {
-      display: none;
-      position: absolute;
-      top: calc(100% + 7px);
-      left: 0;
-      width: min(300px, calc(100vw - 48px));
-      padding: 13px 14px;
-      border-radius: 14px;
-      background: var(--obsidian);
-      color: #F8FAFC;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 14px 32px rgba(11, 15, 25, 0.24);
-      z-index: 35;
+    .prose .lumen-save-banner .lsh-kicker {
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .prose .lumen-save-banner p.lsh-amount {
+      margin: 4px 0 0 0;
+      font-size: clamp(1.82rem, 3.1vw, 2.26rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: #FFFFFF;
+    }
+    .prose .lumen-save-banner p.lsh-sub {
+      margin: 4px 0 0 0;
+      font-size: 0.80rem;
+      font-weight: 700;
+      line-height: 1.42;
+      color: #00E5B8;
+    }
+    .prose .lumen-save-banner .lsb-right {
+      border-left-color: rgba(255, 255, 255, 0.18);
+    }
+    .prose .lumen-save-banner .lsb-stat small {
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .prose .lumen-save-banner .lsb-stat strong {
+      color: #FFFFFF;
+    }
+    .prose .lumen-save-banner .lsb-stat strong.is-mint {
+      color: #00E5B8;
+    }
+    .prose .lumen-save-banner .lsb-foot-bar {
+      border-top-color: rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .prose .lumen-save-banner .lsb-foot-items strong {
+      color: #FFFFFF;
+    }
+    .prose .help-pop p {
+      margin: 0 0 7px 0;
+      color: rgba(248, 250, 252, 0.92);
       font-size: 0.75rem;
       line-height: 1.48;
-      text-align: left;
     }
-    .mini-input-card:nth-child(even) .help-pop { left: auto; right: 0; }
-    .help-pop.is-open { display: block; }
-    .help-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .help-pop-tag { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #00E5B8; }
-    .help-pop-close {
-      border: 0;
-      background: rgba(255, 255, 255, 0.10);
-      color: var(--white);
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      line-height: 1;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
+    .prose .help-pop p:last-child { margin-bottom: 0; }
+    .prose .help-pop strong { color: #FFFFFF; }
+    .prose p.sim-disclaimer {
+      margin: 0;
+      font-size: 0.73rem;
+      line-height: 1.45;
+      color: var(--ink-2);
     }
-    .help-pop-close:hover { background: rgba(255, 255, 255, 0.20); }
-    .help-pop p { margin: 0 0 7px 0; color: rgba(248, 250, 252, 0.90); font-size: 0.75rem; line-height: 1.48; }
-    .help-pop p:last-child { margin-bottom: 0; }
-    .help-pop strong { color: var(--white); }
-    @media (max-width: 600px) {
-      .help-pop,
-      .mini-input-card:nth-child(even) .help-pop {
-        position: static;
-        width: 100%;
-        margin-top: 8px;
-        box-shadow: none;
+    @media (max-width: 860px) {
+      .prose .lumen-save-banner .lsb-right {
+        border-left: 0;
+        border-top-color: rgba(255, 255, 255, 0.18);
       }
     }
-    /* === LUMEN_HELP_TIPS_END === */
+    /* === LUMEN_SAVE_BLUE_FIX_END === */
   </style>
 </head>
 <body>
@@ -486,84 +481,129 @@
     </div>
   </header>
 
-  <section class="article-hero">
+  <section class="playbook-hero">
     <div class="wrap">
-      <nav class="breadcrumb" aria-label="Ruta de navegación">
-        <a href="../../">Lumen</a>
-        <span aria-hidden="true">/</span>
-        <a href="../">Blog</a>
-        <span aria-hidden="true">/</span>
-        <span>Cómo ahorrar dinero y fondo de emergencia</span>
-      </nav>
-      <div class="article-meta">
-        <span class="article-meta-pill">Presupuesto y Ahorro</span>
-        <time class="article-meta-item" datetime="2026-12-28">Publicado el 28 de diciembre de 2026</time>
-        <span class="article-meta-item">Por Función IF</span>
-        <span class="article-meta-item">Lectura: 7 min</span>
+      <div class="playbook-head-inner">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="../../">Lumen</a>
+          <span aria-hidden="true">/</span>
+          <a href="../">Blog</a>
+          <span aria-hidden="true">/</span>
+          <span>Cómo ahorrar dinero y fondo de emergencia</span>
+        </nav>
+        <div class="article-meta">
+          <span class="article-meta-cat">Guía práctica de ahorro</span>
+          <time class="article-meta-item" datetime="2026-12-28">28 dic 2026</time>
+          <span class="article-meta-item">Por Función IF</span>
+          <span class="article-meta-item">7 min de lectura</span>
+        </div>
+        <h1>Cómo ahorrar dinero en Colombia: estrategias reales y fondo de emergencia paso a paso</h1>
+        <p class="lead">Un plan aterrizado al bolsillo colombiano para liberar dinero sin recortar calidad de vida, calcular tu escalera de respaldo de 1, 3 y 6 meses y sostener el hábito sin llegar ahogado al día 25.</p>
+
+        <div class="pb-jump-row">
+          <a href="#simulador-fondo" class="pb-jump-primary">Ir al simulador de fondo &#8595;</a>
+          <a href="#checklist-ahorro" class="pb-jump-sec">Ver checklist de 10 pasos &#8595;</a>
+        </div>
+
+        <div class="pb-keys-grid">
+          <div class="pb-key-card">
+            <span class="pb-key-num">Clave 01</span>
+            <strong>Rescata fugas primero</strong>
+            <span>4x1000, cuotas de manejo e intereses de tarjeta suelen liberar $&#160;80k a $&#160;180k al mes.</span>
+          </div>
+          <div class="pb-key-card">
+            <span class="pb-key-num">Clave 02</span>
+            <strong>Meta sobre gastos fijos</strong>
+            <span>Tu fondo se calcula sobre lo esencial (1, 3 o 6 meses), nunca sobre todo tu sueldo.</span>
+          </div>
+          <div class="pb-key-card">
+            <span class="pb-key-num">Clave 03</span>
+            <strong>Liquidez + rendimiento</strong>
+            <span>1 a 3 meses en bolsillo remunerado con Fogafín; excedentes en CDT corto escalonado.</span>
+          </div>
+        </div>
       </div>
-      <h1>Cómo ahorrar dinero en Colombia: estrategias reales y fondo de emergencia paso a paso</h1>
-      <p>Calcula cuánto necesitas en tu escalera de respaldo (1, 3 y 6 meses), elige una cuota mensual que no ahogue tu margen diario y aplica el checklist práctico para rescatar dinero de fugas invisibles.</p>
     </div>
   </section>
 
   <main>
-    <div class="wrap calc-shell">
-      <section class="calc-card" aria-label="Simulador de escalera de fondo de emergencia y ahorro mensual">
-        <!-- TARJETA AZUL INSTITUCIONAL DE LUMEN (ESTADO INICIAL EN CERO) -->
-        <div class="lumen-save-hero" aria-live="polite">
-          <div class="lsh-head-group">
-            <div class="lsh-top">
-              <span class="lsh-kicker" id="sav-kicker">FONDO DE EMERGENCIA (META 3 MESES)</span>
-              <button type="button" class="lsh-copy-btn" id="sav-copy">Copiar plan</button>
+    <article class="wrap prose">
+      <h2>Por qué ahorrar lo que sobre a fin de mes casi nunca funciona</h2>
+      <p>El error más común al buscar <strong>cómo ahorrar dinero en Colombia</strong> es tratar el ahorro como el residuo del mes: pagar recibos, mercar, salir el fin de semana y esperar que el día 29 quede algo vivo en la cuenta. Cuando el saldo está mezclado en el mismo bolsillo del gasto diario, cualquier antojo, domicilio o imprevisto parece financiable.</p>
+      <p>Las personas que logran construir patrimonio sin ganar sueldos gigantes aplican el orden inverso en dos movimientos simples:</p>
+      <ul>
+        <li><strong>Apartan primero una cuota realista el mismo día que reciben su pago</strong> (aunque al principio sean $&#160;100.000 o $&#160;200.000 COP) hacia un bolsillo separado que no se toca con la tarjeta débito diaria.</li>
+        <li><strong>Miden su margen diario libre</strong> (lo que queda después de arriendo, servicios, cuotas y esa meta de ahorro dividido entre los días que faltan para la próxima quincena o nómina). Si sabes exactamente cuánto tienes libre hoy, gastas con tranquilidad sin romper tu ahorro.</li>
+      </ul>
+
+      <div class="callout-bento">
+        <strong>Regla práctica para no abandonar al segundo mes</strong>
+        <p>Si nunca has tenido hábito constante, arranca en <strong>Ritmo Suave (20% de tu flujo libre)</strong> durante tus primeras dos quincenas. Es preferible sostener $&#160;200.000 todos los meses durante un año ($&#160;2.400.000 más intereses) que prometerte $&#160;700.000 en enero y tener que sacarlos el 20 de febrero para cubrir el mercado.</p>
+      </div>
+
+      <h2>Paso 1: Libera plata sin desmejorar tu vida (fugas de fricción cero)</h2>
+      <p>Antes de recortar salidas o café, revisa el dinero que hoy se pierde en cobros bancarios y financieros que no te dan ningún bienestar. En Colombia, cuatro ajustes suelen liberar entre <strong>$&#160;80.000 y $&#160;180.000 COP mensuales</strong> ($&#160;960.000 a $&#160;2.160.000 al año):</p>
+      <ol>
+        <li><strong>Marca tu cuenta exenta del 4x1000 y vigila tus billeteras:</strong> la ley permite tener una cuenta de ahorros exenta hasta 350 UVT mensuales y billeteras digitales de bajo monto exentas hasta 65 UVT al mes. Mover tu nómina sin esa marca te cuesta $&#160;4.000 por cada millón que sale. Puedes verificar tus topes exactos en nuestra <a href="../calculadora-4x1000/">calculadora de 4x1000 en Colombia</a>.</li>
+        <li><strong>Elimina intereses innecesarios en tarjeta de crédito:</strong> en la mayoría de bancos colombianos, comprar a <strong>1 sola cuota</strong> justo después de tu fecha de corte te da hasta 40 o 45 días a <strong>0% de interés corriente</strong>; en cambio, diferir mercado o gasolina a 3 o 6 cuotas activa tasas cercanas al 24% - 28% E.A. desde el primer día.</li>
+        <li><strong>Audita cuotas de manejo y seguros silenciosos:</strong> revisa el extracto PDF completo (no solo los últimos movimientos). Muchas tarjetas exoneran la cuota de manejo por hacer cierto número de compras al mes o por recibir tu nómina, pero cobran entre $&#160;22.000 y $&#160;42.000 si no activas el convenio.</li>
+        <li><strong>Anualiza tus gastos hormiga y suscripciones:</strong> un cobro recurrente de $&#160;29.900 que ya no usas más tres domicilios extra por semana de $&#160;18.000 parecen pequeños, pero multiplicados por 12 meses superan <strong>$&#160;3.100.000 COP al año</strong>: más de medio fondo de emergencia.</li>
+      </ol>
+
+      <h2>Paso 2: Calcula tu fondo de emergencia en escalera (1, 3 y 6 meses)</h2>
+      <p>Ver de golpe una meta de seis meses de sueldo desanima a cualquiera. Por eso el método más efectivo divide el fondo de emergencia en <strong>tres escalones calculados sobre tu Piso Vital</strong> (vivienda, servicios, alimentación base, salud, transporte y cuotas mínimas de deuda):</p>
+      <ul>
+        <li><strong>Escalón 1 (1 mes - Escudo anti-tarjetazo):</strong> prioridad inmediata para cubrir urgencias médicas o del hogar sin acudir a cupo rotativo ni crédito caro.</li>
+        <li><strong>Escalón 2 (3 meses - Estándar asalariado):</strong> margen sólido para personas con contrato laboral fijo que además acumulan cesantías.</li>
+        <li><strong>Escalón 3 (6 meses - Blindaje independiente):</strong> absorbe meses lentos, incapacidades o retrasos en cobro de facturas para contratistas y freelancers.</li>
+      </ul>
+
+      <div class="inline-sim-wrap" id="simulador-fondo">
+        <section class="calc-card" aria-label="Simulador de escalera de fondo de emergencia y ahorro mensual">
+          <div class="sim-head-bar">
+            <div class="sim-head-copy">
+              <strong>Simulador de escalera de ahorro y margen diario</strong>
+              <small id="sav-caption">Todos los cálculos parten únicamente de tus datos manuales. Ningún valor sale de tu navegador.</small>
             </div>
-            <p class="lsh-amount" id="sav-goal-main">$&#160;0</p>
-            <p class="lsh-sub" id="sav-time-sub">Escribe tu ingreso y tus gastos fijos para calcular tu meta</p>
+            <div class="seg-group" role="tablist" aria-label="Escalón de fondo de emergencia">
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-months="1">1 mes</button>
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-months="3">3 meses</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-months="6">6 meses</button>
+            </div>
           </div>
 
-          <div class="lsh-metrics">
-            <div class="lsh-metric">
-              <span class="lsh-ico is-mint" aria-hidden="true">&#8599;</span>
-              <div class="lsh-m-copy">
-                <small>Cuota mensual sugerida</small>
-                <strong id="sav-quota-val">$&#160;0/mes</strong>
-              </div>
+          <div class="lumen-save-banner" aria-live="polite">
+            <div class="lsb-left">
+              <span class="lsh-kicker" id="sav-kicker">FONDO DE EMERGENCIA (META 3 MESES)</span>
+              <p class="lsh-amount" id="sav-goal-main">$&#160;0</p>
+              <p class="lsh-sub" id="sav-time-sub">Escribe tu ingreso y tus gastos fijos para calcular tu meta</p>
             </div>
-            <div class="lsh-metric">
-              <span class="lsh-ico is-blue" aria-hidden="true">&#8600;</span>
-              <div class="lsh-m-copy">
-                <small>Libre seguro por día</small>
+            <div class="lsb-right">
+              <div class="lsb-stat">
+                <small>Cuota mensual</small>
+                <strong class="is-mint" id="sav-quota-val">$&#160;0/mes</strong>
+              </div>
+              <div class="lsb-stat">
+                <small>Libre por día</small>
                 <strong id="sav-daily-val">$&#160;0/día</strong>
               </div>
             </div>
-          </div>
-
-          <div class="lsh-foot">
-            <div class="lsh-foot-row">
-              <span>Hoy cubres: <strong id="sav-covered-months">0 meses</strong></span>
-              <span class="lsh-tag" id="sav-step-tag">Escalón 3 meses</span>
+            <div class="lsb-foot-bar">
+              <div class="lsb-foot-items">
+                <span>Hoy cubres: <strong id="sav-covered-months">0 meses</strong></span>
+                <span>Falta reunir: <strong id="sav-missing-val">$&#160;0</strong></span>
+                <span>Rendimiento: <strong id="sav-yield-val">$&#160;0</strong> (<span id="sav-ea-tag">Sin tasa E.A.</span>)</span>
+              </div>
+              <button type="button" class="lsh-copy-btn" id="sav-copy">Copiar plan</button>
             </div>
-            <div class="lsh-foot-row">
-              <span>Falta reunir: <strong id="sav-missing-val">$&#160;0</strong></span>
-              <span class="lsh-tag" id="sav-rhythm-tag">35% flujo libre</span>
-            </div>
-            <div class="lsh-foot-row">
-              <span>Rendimiento: <strong id="sav-yield-val">$&#160;0</strong></span>
-              <span class="lsh-tag" id="sav-ea-tag">Sin tasa E.A.</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- CONTROLES DE ENTRADA SIN DATOS QUEMADOS -->
-        <div class="lumen-controls">
-          <div class="seg-group" role="tablist" aria-label="Escalón de fondo de emergencia">
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-months="1">1 mes</button>
-            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-months="3">3 meses</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-months="6">6 meses</button>
           </div>
 
           <div class="lumen-amount-card">
             <div class="field-label-row">
-              <label for="sav-income" class="field-label">Ingreso mensual libre que recibes (COP)</label>
+              <span class="label-with-help">
+                <label for="sav-income" class="field-label">Ingreso mensual libre que recibes (COP)</label>
+                <button type="button" class="help-btn" aria-expanded="false" aria-controls="tip-income" aria-label="Qué es ingreso mensual libre y de dónde sacarlo" title="Ver qué es y de dónde sacar este dato">?</button>
+              </span>
               <div class="presets">
                 <button type="button" class="preset-btn" data-inc="1927746">1 SMMLV</button>
                 <button type="button" class="preset-btn" data-inc="3000000">$3M</button>
@@ -575,6 +615,14 @@
             <div class="money-row">
               <span class="money-sign">$</span>
               <input type="text" id="sav-income" class="money-input" inputmode="numeric" autocomplete="off" value="" placeholder="Ej. 1.927.746" aria-label="Ingreso mensual neto en pesos colombianos">
+            </div>
+            <div class="help-pop" id="tip-income" role="region" aria-label="Ayuda sobre ingreso mensual libre">
+              <div class="help-pop-head">
+                <span class="help-pop-tag">Ingreso mensual neto</span>
+                <button type="button" class="help-pop-close" aria-label="Cerrar ayuda">&times;</button>
+              </div>
+              <p><strong>Qué es:</strong> El dinero real que entra a tus cuentas al mes (después de descuentos de salud, pensión y retención). Sirve para definir qué cuota puedes ahorrar sin ahogar tu día a día.</p>
+              <p><strong>De dónde sacarlo:</strong> Mira el "Neto a pagar" en tu último desprendible de nómina (por 2 si es quincenal) o el promedio real cobrado en los últimos 3 meses si eres independiente.</p>
             </div>
           </div>
 
@@ -594,7 +642,7 @@
                   <button type="button" class="help-pop-close" aria-label="Cerrar ayuda">&times;</button>
                 </div>
                 <p><strong>Qué es:</strong> El mínimo indispensable para operar tu mes (vivienda, servicios, mercado básico, transporte, salud y cuotas mínimas de deudas). No incluyas salidas ni gustos.</p>
-                <p><strong>De dónde sacarlo:</strong> Suma tus recibos del último mes, el arriendo o cuota de vivienda y los pagos fijos que salen en tu extracto o app bancaria.</p>
+                <p><strong>De dónde sacarlo:</strong> Suma tus recibos del último mes, el arriendo o cuota de vivienda y los pagos fijos de tu extracto bancario.</p>
               </div>
             </div>
 
@@ -613,7 +661,7 @@
                   <button type="button" class="help-pop-close" aria-label="Cerrar ayuda">&times;</button>
                 </div>
                 <p><strong>Qué es:</strong> El dinero que ya tienes guardado aparte exclusivamente para emergencias. Se descuenta de tu meta para ver cuánto te falta.</p>
-                <p><strong>De dónde sacarlo:</strong> Consulta el saldo de tus bolsillos, cajitas de ahorro, cuenta de reserva o efectivo apartado que no tocas para gastos diarios. Si empiezas desde cero, déjalo vacío.</p>
+                <p><strong>De dónde sacarlo:</strong> Consulta el saldo de tus bolsillos, cajitas de ahorro o cuenta de reserva que no tocas para gastos diarios. Si empiezas desde cero, déjalo vacío.</p>
               </div>
             </div>
 
@@ -632,7 +680,7 @@
                   <button type="button" class="help-pop-close" aria-label="Cerrar ayuda">&times;</button>
                 </div>
                 <p><strong>Qué es:</strong> El porcentaje anual que te paga un bolsillo o cuenta remunerada por mantener tu plata allí, ayudándote a alcanzar la meta más rápido.</p>
-                <p><strong>De dónde sacarlo:</strong> Búscalo en el detalle de tu bolsillo o cuenta remunerada dentro de la app de tu entidad financiera (suele figurar como "Tasa X% E.A." o en el extracto mensual). Si tu cuenta no rinde, déjalo en 0.</p>
+                <p><strong>De dónde sacarlo:</strong> Búscalo en el detalle de tu bolsillo o cuenta remunerada dentro de la app de tu entidad financiera (suele figurar como "Tasa X% E.A."). Si tu cuenta no rinde, déjalo en 0.</p>
               </div>
             </div>
 
@@ -656,89 +704,54 @@
             </div>
           </div>
 
-          <small class="mode-caption" id="sav-caption">Todos los cálculos parten de los datos que escribas arriba. Ningún valor se guarda ni sale de tu navegador.</small>
-        </div>
-
-        <!-- FRANJA BENTO INFERIOR A ANCHO COMPLETO -->
-        <div class="lumen-rhythms-dock">
-          <div class="scales-head">
-            <span class="field-label">Elige tu ritmo de ahorro mensual</span>
-            <span class="scales-badge" id="sav-freeflow-badge">Flujo libre tras fijos: $&#160;0/mes</span>
-          </div>
-
-          <div class="rhythms-grid">
-            <button type="button" class="rhythm-card" data-rhythm="soft">
-              <div class="rhythm-top">
-                <span class="rhythm-lbl">Ritmo Suave</span>
-                <span class="rhythm-pill">20% libre</span>
-              </div>
-              <strong class="rhythm-val" id="rh-soft-quota">$&#160;0/mes</strong>
-              <span class="rhythm-sub" id="rh-soft-meta">Ingresa ingreso y gastos fijos</span>
-            </button>
-
-            <button type="button" class="rhythm-card is-active" data-rhythm="balanced">
-              <div class="rhythm-top">
-                <span class="rhythm-lbl">Equilibrado</span>
-                <span class="rhythm-pill">35% libre</span>
-              </div>
-              <strong class="rhythm-val" id="rh-bal-quota">$&#160;0/mes</strong>
-              <span class="rhythm-sub" id="rh-bal-meta">Ingresa ingreso y gastos fijos</span>
-            </button>
-
-            <button type="button" class="rhythm-card" data-rhythm="intense">
-              <div class="rhythm-top">
-                <span class="rhythm-lbl">Modo Acelerado</span>
-                <span class="rhythm-pill">55% libre</span>
-              </div>
-              <strong class="rhythm-val" id="rh-int-quota">$&#160;0/mes</strong>
-              <span class="rhythm-sub" id="rh-int-meta">Ingresa ingreso y gastos fijos</span>
-            </button>
-
-            <div class="rhythm-card is-bonus">
-              <div class="rhythm-top">
-                <span class="rhythm-lbl">Efecto Fugas Cero</span>
-                <span class="rhythm-pill" id="rh-bonus-pill">Opcional</span>
-              </div>
-              <strong class="rhythm-val" id="rh-bonus-val">$&#160;0/mes</strong>
-              <span class="rhythm-sub" id="rh-bonus-sub">Escribe cuánto rescatas en fugas</span>
+          <div class="lumen-rhythms-dock">
+            <div class="scales-head">
+              <span class="field-label">Elige tu ritmo de ahorro mensual</span>
+              <span class="scales-badge" id="sav-freeflow-badge">Flujo libre tras fijos: $&#160;0/mes</span>
             </div>
+
+            <div class="rhythms-grid">
+              <button type="button" class="rhythm-card" data-rhythm="soft">
+                <div class="rhythm-top">
+                  <span class="rhythm-lbl">Ritmo Suave</span>
+                  <span class="rhythm-meta-tag">20% libre</span>
+                </div>
+                <strong class="rhythm-val" id="rh-soft-quota">$&#160;0/mes</strong>
+                <span class="rhythm-sub" id="rh-soft-meta">Ingresa ingreso y fijos</span>
+              </button>
+
+              <button type="button" class="rhythm-card is-active" data-rhythm="balanced">
+                <div class="rhythm-top">
+                  <span class="rhythm-lbl">Equilibrado</span>
+                  <span class="rhythm-meta-tag">35% libre</span>
+                </div>
+                <strong class="rhythm-val" id="rh-bal-quota">$&#160;0/mes</strong>
+                <span class="rhythm-sub" id="rh-bal-meta">Ingresa ingreso y fijos</span>
+              </button>
+
+              <button type="button" class="rhythm-card" data-rhythm="intense">
+                <div class="rhythm-top">
+                  <span class="rhythm-lbl">Acelerado</span>
+                  <span class="rhythm-meta-tag">55% libre</span>
+                </div>
+                <strong class="rhythm-val" id="rh-int-quota">$&#160;0/mes</strong>
+                <span class="rhythm-sub" id="rh-int-meta">Ingresa ingreso y fijos</span>
+              </button>
+
+              <div class="rhythm-card is-bonus">
+                <div class="rhythm-top">
+                  <span class="rhythm-lbl">Fugas Cero</span>
+                  <span class="rhythm-meta-tag" id="rh-bonus-pill">Opcional</span>
+                </div>
+                <strong class="rhythm-val" id="rh-bonus-val">$&#160;0/mes</strong>
+                <span class="rhythm-sub" id="rh-bonus-sub">Escribe tu recorte mensual</span>
+              </div>
+            </div>
+
+            <p class="sim-disclaimer">Simulación matemática referencial basada únicamente en tus datos manuales. Si indicas una tasa % E.A., estima interés compuesto mensual descontando 7% de retención en la fuente sobre rendimientos financieros.</p>
           </div>
-
-          <p class="sim-disclaimer">Simulación matemática referencial basada únicamente en las cifras que ingresas de forma manual. Si indicas una tasa % E.A., estima interés compuesto mensual descontando 7% de retención en la fuente sobre rendimientos financieros.</p>
-        </div>
-      </section>
-    </div>
-
-    <article class="wrap prose">
-      <h2>Por qué ahorrar lo que sobre a fin de mes casi nunca funciona</h2>
-      <p>El error más común al buscar <strong>cómo ahorrar dinero en Colombia</strong> es tratar el ahorro como el residuo del mes: pagar recibos, mercar, salir el fin de semana y esperar que el día 29 quede algo vivo en la cuenta. Cuando el saldo está mezclado en el mismo bolsillo del gasto diario, cualquier antojo, domicilio o imprevisto parece financiable.</p>
-      <p>Las personas que logran construir patrimonio sin ganar sueldos gigantes aplican el orden inverso en dos movimientos simples:</p>
-      <ul>
-        <li><strong>Apartan primero una cuota realista el mismo día que reciben su pago</strong> (aunque al principio sean $&#160;100.000 o $&#160;200.000 COP) hacia un bolsillo separado que no se toca con la tarjeta débito diaria.</li>
-        <li><strong>Miden su margen diario libre</strong> (lo que queda después de arriendo, servicios, cuotas y esa meta de ahorro dividido entre los días que faltan para la próxima quincena o nómina). Si sabes que hoy tienes $&#160;26.000 libres al día, gastas con tranquilidad sin romper tu ahorro.</li>
-      </ul>
-
-      <div class="callout-bento">
-        <strong>Regla práctica para no abandonar al segundo mes</strong>
-        <p>Si nunca has tenido hábito constante, arranca en <strong>Ritmo Suave (20% de tu flujo libre)</strong> durante tus primeras dos quincenas. Es preferible sostener $&#160;200.000 todos los meses durante un año ($&#160;2.400.000 más intereses) que prometerte $&#160;700.000 en enero y tener que sacarlos el 20 de febrero para cubrir el mercado.</p>
+        </section>
       </div>
-
-      <h2>Paso 1: Libera plata sin desmejorar tu vida (fugas de fricción cero)</h2>
-      <p>Antes de recortar salidas o café, revisa el dinero que hoy se pierde en cobros bancarios y financieros que no te dan ningún bienestar. En Colombia, cuatro ajustes suelen liberar entre <strong>$&#160;80.000 y $&#160;180.000 COP mensuales</strong> ($&#160;960.000 a $&#160;2.160.000 al año):</p>
-      <ol>
-        <li><strong>Marca tu cuenta exenta del 4x1000 y vigila tus billeteras:</strong> la ley permite tener una cuenta de ahorros exenta hasta 350 UVT mensuales y billeteras digitales de bajo monto exentas hasta 65 UVT al mes. Mover tu nómina sin esa marca te cuesta $&#160;4.000 por cada millón que sale. Puedes verificar tus topes exactos en nuestra <a href="../calculadora-4x1000/">calculadora de 4x1000 en Colombia</a>.</li>
-        <li><strong>Elimina intereses innecesarios en tarjeta de crédito:</strong> en la mayoría de bancos colombianos, comprar a <strong>1 sola cuota</strong> justo después de tu fecha de corte te da hasta 40 o 45 días a <strong>0% de interés corriente</strong>; en cambio, diferir mercado o gasolina a 3 o 6 cuotas activa tasas cercanas al 24% - 28% E.A. desde el primer día.</li>
-        <li><strong>Audita cuotas de manejo y seguros silenciosos:</strong> revisa el extracto PDF completo (no solo los últimos movimientos). Muchas tarjetas exoneran la cuota de manejo por hacer cierto número de compras al mes o por recibir tu nómina, pero cobran entre $&#160;22.000 y $&#160;42.000 si no activas el convenio.</li>
-        <li><strong>Anualiza tus gastos hormiga y suscripciones:</strong> un cobro recurrente de $&#160;29.900 que ya no usas más tres domicilios extra por semana de $&#160;18.000 parecen pequeños, pero multiplicados por 12 meses superan <strong>$&#160;3.100.000 COP al año</strong>: más de medio fondo de emergencia.</li>
-      </ol>
-
-      <h2>Paso 2: Arma tu fondo de emergencia en escalera (1, 3 y 6 meses)</h2>
-      <p>Ver de golpe una meta de seis meses de sueldo desanima a cualquiera. Por eso el método más efectivo divide el fondo de emergencia en <strong>tres escalones calculados sobre tu Piso Vital</strong> (solo lo indispensable para que tu casa siga funcionando un mes: vivienda, servicios, alimentación base, salud, transporte y cuotas mínimas de deuda):</p>
-      <ul>
-        <li><strong>Escalón 1 (1 mes de gastos esenciales - Escudo anti-tarjetazo):</strong> es tu prioridad inmediata. Cubre urgencias reales como una reparación del carro o moto, una urgencia odontológica o un retraso en un pago sin obligarte a usar cupo rotativo o crédito caro.</li>
-        <li><strong>Escalón 2 (3 meses de gastos esenciales - Estándar asalariado):</strong> si trabajas con contrato laboral fijo y cuentas además con cesantías acumuladas, tres meses de gastos básicos en liquidez inmediata te dan margen suficiente para enfrentar una transición laboral sin malvender bienes.</li>
-        <li><strong>Escalón 3 (6 meses de gastos esenciales - Blindaje independiente):</strong> si eres contratista, freelancer, comerciante o tus ingresos cambian mes a mes, este nivel absorbe meses lentos, incapacidades o demoras en el pago de facturas sin tocar tu capital de trabajo.</li>
-      </ul>
 
       <h2>Paso 3: Dónde guardar tu ahorro en Colombia (liquidez vs. rendimiento)</h2>
       <p>Guardar el fondo de emergencia en efectivo debajo del colchón o en una cuenta tradicional al 0,1% E.A. hace que la inflación le quite poder de compra cada año. Al otro extremo, meter todo tu único colchón en un CDT a 360 días te deja bloqueado si la urgencia ocurre el martes entrante.</p>
@@ -786,7 +799,7 @@
         <li>El mes en que terminas de pagar esa cuota, <strong>no la absorbas en gasto corriente</strong>: redirige exactamente ese mismo valor mensual para saltar en pocos meses hasta tus 3 o 6 meses de fondo de emergencia.</li>
       </ol>
 
-      <h2>Checklist interactivo: tu plan de ahorro en 10 pasos</h2>
+      <h2 id="checklist-ahorro">Checklist interactivo: tu plan de ahorro en 10 pasos</h2>
       <p>Marca cada paso a medida que lo completes. Tu avance queda guardado únicamente en este navegador (cero servidores externos) para que puedas volver cuando quieras:</p>
 
       <section class="checklist-shell" aria-label="Checklist interactivo de ahorro y fondo de emergencia">
@@ -796,7 +809,7 @@
             <small id="chk-status-text">Empieza por las 3 victorias rápidas de esta semana</small>
           </div>
           <div class="chk-actions">
-            <span class="chk-count-pill" id="chk-counter">0 / 10 listos</span>
+            <span class="chk-count-tag" id="chk-counter">0 / 10 listos</span>
             <button type="button" class="chk-reset-btn" id="chk-reset">Reiniciar</button>
           </div>
         </div>
@@ -931,7 +944,7 @@
         </a>
         <a href="../ley-2646-reforma-tributaria-2027/" class="related-card">
           <small>Bolsillo 2027</small>
-          <strong>Simulador salarial Ley 2646: compara tu ingreso 2026 vs. 2027</strong>
+          <strong>Simulador salarial Ley 2646: compara tu neto 2026 vs. 2027</strong>
           <span>Hacer mi cuenta &#8594;</span>
         </a>
       </div>
@@ -949,7 +962,7 @@
         </div>
         <div class="lumen-cta-visual" aria-hidden="true">
           <div class="lumen-device-generic">
-            <img src="../../img/blog-ahorro.jpg" width="540" height="1096" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../../img/blog-ahorro.png';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='../../img/blog-presupuesto.jpg';}" alt="Vista de Bolsillos de Ahorro y escalera de Fondo de Emergencia de 1, 3 y 6 meses en Lumen" loading="lazy">
+            <img src="../../img/blog-ahorro.png" width="540" height="1096" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../../img/blog-ahorro.jpg';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='../../img/blog-presupuesto.jpg';}" alt="Vista de Bolsillos de Ahorro y escalera de Fondo de Emergencia de 1, 3 y 6 meses en Lumen" loading="lazy">
           </div>
         </div>
       </section>
@@ -975,7 +988,7 @@
 
       var state = { targetMonths: 3, rhythm: 'balanced' };
       var RATIOS = { soft: 0.20, balanced: 0.35, intense: 0.55 };
-      var RHYTHM_NAMES = { soft: 'Ritmo Suave', balanced: 'Equilibrado', intense: 'Modo Acelerado' };
+      var RHYTHM_NAMES = { soft: 'Ritmo Suave', balanced: 'Equilibrado', intense: 'Acelerado' };
       var RET_RATE = 0.07;
 
       var elIncome = document.getElementById('sav-income');
@@ -998,15 +1011,11 @@
         return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : 0;
       }
 
-      function fmtNum(n) {
-        return Math.round(Math.max(0, n)).toLocaleString('es-CO');
-      }
-
+      function fmtNum(n) { return Math.round(Math.max(0, n)).toLocaleString('es-CO'); }
       function fmtCop(n) {
         var sign = n < 0 ? '-' : '';
         return sign + '$\u00A0' + Math.abs(Math.round(n)).toLocaleString('es-CO');
       }
-
       function formatInputEl(inputEl) {
         var v = parseCop(inputEl.value);
         inputEl.value = v > 0 ? fmtNum(v) : '';
@@ -1050,8 +1059,6 @@
         document.getElementById('sav-kicker').textContent =
           'FONDO DE EMERGENCIA (META ' + state.targetMonths + (state.targetMonths === 1 ? ' MES)' : ' MESES)');
         document.getElementById('sav-goal-main').textContent = fmtCop(goal);
-        document.getElementById('sav-step-tag').textContent =
-          'Escalón ' + state.targetMonths + (state.targetMonths === 1 ? ' mes' : ' meses');
 
         var covTxt = !hasFixed
           ? '0 meses'
@@ -1078,18 +1085,14 @@
           document.getElementById(pref + '-quota').textContent = fmtCop(results[key].quota) + '/mes';
           document.getElementById(pref + '-meta').textContent = (hasIncome && hasFixed)
             ? (formatMonthsLabel(results[key].months) + ' | Libre: ' + fmtCop(results[key].daily) + '/día')
-            : 'Ingresa ingreso y gastos fijos';
+            : 'Ingresa ingreso y fijos';
         });
 
         var activeRes = results[state.rhythm];
         document.getElementById('sav-quota-val').textContent = fmtCop(activeRes.quota) + '/mes';
         document.getElementById('sav-daily-val').textContent = fmtCop(activeRes.daily) + '/día';
-        document.getElementById('sav-rhythm-tag').textContent =
-          Math.round(RATIOS[state.rhythm] * 100) + '% flujo libre' + (leakExtra > 0 ? ' + extra' : '');
-        document.getElementById('sav-yield-val').textContent =
-          (activeRes.yieldAmt > 0 ? '+' : '') + fmtCop(activeRes.yieldAmt);
-        document.getElementById('sav-ea-tag').textContent =
-          eaPct > 0 ? (String(eaPct).replace('.', ',') + '% E.A.') : 'Sin tasa E.A.';
+        document.getElementById('sav-yield-val').textContent = (activeRes.yieldAmt > 0 ? '+' : '') + fmtCop(activeRes.yieldAmt);
+        document.getElementById('sav-ea-tag').textContent = eaPct > 0 ? (String(eaPct).replace('.', ',') + '% E.A.') : 'Sin tasa E.A.';
 
         var bonusPill = document.getElementById('rh-bonus-pill');
         var bonusVal = document.getElementById('rh-bonus-val');
@@ -1098,15 +1101,12 @@
         if (leakExtra <= 0) {
           bonusPill.textContent = 'Opcional';
           bonusVal.textContent = fmtCop(0) + '/mes';
-          bonusSub.textContent = 'Escribe cuánto rescatas en fugas';
+          bonusSub.textContent = 'Escribe tu recorte mensual';
         } else {
-          bonusPill.textContent = '+' + fmtCop(leakExtra) + '/mes';
-          if (!hasFixed) {
+          bonusPill.textContent = '+' + fmtCop(leakExtra);
+          if (!hasFixed || missing === 0) {
             bonusVal.textContent = '+' + fmtCop(leakExtra * 12) + '/año';
-            bonusSub.textContent = 'Agrega tus gastos fijos para ver meses';
-          } else if (missing === 0) {
-            bonusVal.textContent = '+' + fmtCop(leakExtra * 12) + '/año';
-            bonusSub.textContent = 'Pasan directo a inversión o CDT';
+            bonusSub.textContent = !hasFixed ? 'Agrega tus fijos para ver meses' : 'Pasan directo a inversión o CDT';
           } else {
             var baseOnlyQ = hasIncome ? Math.round(rawFreeFlow * RATIOS[state.rhythm]) : 0;
             var simNoLeak = simulatePlan(current, goal, baseOnlyQ, eaPct);
@@ -1114,9 +1114,9 @@
             if (isFinite(simNoLeak.months) && isFinite(simWithLeak.months) && simNoLeak.months > simWithLeak.months) {
               var savedM = simNoLeak.months - simWithLeak.months;
               bonusVal.textContent = 'Recortas ' + savedM + (savedM === 1 ? ' mes' : ' meses');
-              bonusSub.textContent = 'Pasas de ' + simNoLeak.months + ' a ' + simWithLeak.months + ' meses';
+              bonusSub.textContent = 'De ' + simNoLeak.months + ' a ' + simWithLeak.months + ' meses';
             } else {
-              bonusVal.textContent = 'Llegas en ' + formatMonthsLabel(simWithLeak.months);
+              bonusVal.textContent = 'En ' + formatMonthsLabel(simWithLeak.months);
               bonusSub.textContent = 'Sumando ese recorte mensual';
             }
           }
@@ -1126,7 +1126,7 @@
         var capEl = document.getElementById('sav-caption');
         if (!hasIncome && !hasFixed) {
           subEl.textContent = 'Escribe tu ingreso y tus gastos fijos para calcular tu meta';
-          capEl.textContent = 'Todos los cálculos parten de los datos que escribas arriba. Ningún valor se guarda ni sale de tu navegador.';
+          capEl.textContent = 'Todos los cálculos parten únicamente de tus datos manuales. Ningún valor sale de tu navegador.';
         } else if (hasIncome && !hasFixed) {
           subEl.textContent = 'Ahora escribe tus gastos fijos + deudas del mes para definir tu meta real';
           capEl.textContent = 'El fondo de emergencia se mide sobre tus gastos esenciales mensuales, no sobre todo tu ingreso.';
@@ -1152,7 +1152,6 @@
       [elIncome, elFixed, elCurrent, elLeaks].forEach(function (inp) {
         inp.addEventListener('input', function () { formatInputEl(inp); render(); });
       });
-
       elEa.addEventListener('input', function () {
         elEa.value = String(elEa.value || '').replace(/[^\d.,]/g, '');
         render();
@@ -1215,6 +1214,36 @@
         }
       });
 
+      /* BOTONES (?) DE AYUDA */
+      var helpBtns = Array.prototype.slice.call(document.querySelectorAll('.help-btn[aria-controls]'));
+      function closeAllHelpTips() {
+        helpBtns.forEach(function (b) {
+          b.setAttribute('aria-expanded', 'false');
+          var pop = document.getElementById(b.getAttribute('aria-controls'));
+          if (pop) pop.classList.remove('is-open');
+        });
+      }
+      helpBtns.forEach(function (btn) {
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var pop = document.getElementById(btn.getAttribute('aria-controls'));
+          var wasOpen = btn.getAttribute('aria-expanded') === 'true';
+          closeAllHelpTips();
+          if (!wasOpen && pop) {
+            btn.setAttribute('aria-expanded', 'true');
+            pop.classList.add('is-open');
+          }
+        });
+      });
+      document.querySelectorAll('.help-pop').forEach(function (pop) {
+        pop.addEventListener('click', function (ev) { ev.stopPropagation(); });
+      });
+      document.querySelectorAll('.help-pop-close').forEach(function (cBtn) {
+        cBtn.addEventListener('click', function (ev) { ev.stopPropagation(); closeAllHelpTips(); });
+      });
+      document.addEventListener('click', closeAllHelpTips);
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeAllHelpTips(); });
+
       /* CHECKLIST PERSISTENTE EN LOCALSTORAGE */
       var CHK_KEY = 'lumen_blog_chk_ahorro_v1';
       var chkItems = Array.prototype.slice.call(document.querySelectorAll('.chk-item[data-chk]'));
@@ -1236,15 +1265,10 @@
         document.getElementById('chk-counter').textContent = doneCount + ' / ' + total + ' listos';
         document.getElementById('chk-bar').style.width = pct + '%';
         var statusEl = document.getElementById('chk-status-text');
-        if (doneCount === 0) {
-          statusEl.textContent = 'Empieza por las 3 victorias rápidas de esta semana';
-        } else if (doneCount < 4) {
-          statusEl.textContent = 'Buen arranque: ya estás cerrando fugas invisibles';
-        } else if (doneCount < total) {
-          statusEl.textContent = 'Vas en ' + pct + '%: tu sistema de ahorro ya tiene estructura';
-        } else {
-          statusEl.textContent = '10 de 10 completados: tu fondo de emergencia está blindado';
-        }
+        if (doneCount === 0) statusEl.textContent = 'Empieza por las 3 victorias rápidas de esta semana';
+        else if (doneCount < 4) statusEl.textContent = 'Buen arranque: ya estás cerrando fugas invisibles';
+        else if (doneCount < total) statusEl.textContent = 'Vas en ' + pct + '%: tu sistema de ahorro ya tiene estructura';
+        else statusEl.textContent = '10 de 10 completados: tu fondo de emergencia está blindado';
       }
 
       chkItems.forEach(function (lbl) {
@@ -1253,126 +1277,15 @@
           var id = lbl.getAttribute('data-chk');
           if (cb.checked) savedMap[id] = 1; else delete savedMap[id];
           try { localStorage.setItem(CHK_KEY, JSON.stringify(savedMap)); } catch (e) {}
-          /* === LUMEN_HELP_TIPS_JS_START === */
-      var helpBtns = Array.prototype.slice.call(document.querySelectorAll('.help-btn[aria-controls]'));
-      function closeAllHelpTips() {
-        helpBtns.forEach(function (b) {
-          b.setAttribute('aria-expanded', 'false');
-          var pop = document.getElementById(b.getAttribute('aria-controls'));
-          if (pop) pop.classList.remove('is-open');
-        });
-      }
-      helpBtns.forEach(function (btn) {
-        btn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          var targetId = btn.getAttribute('aria-controls');
-          var pop = document.getElementById(targetId);
-          var wasOpen = btn.getAttribute('aria-expanded') === 'true';
-          closeAllHelpTips();
-          if (!wasOpen && pop) {
-            btn.setAttribute('aria-expanded', 'true');
-            pop.classList.add('is-open');
-          }
-        });
-      });
-      document.querySelectorAll('.help-pop').forEach(function (pop) {
-        pop.addEventListener('click', function (ev) { ev.stopPropagation(); });
-      });
-      document.querySelectorAll('.help-pop-close').forEach(function (cBtn) {
-        cBtn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          closeAllHelpTips();
-        });
-      });
-      document.addEventListener('click', closeAllHelpTips);
-      document.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Escape') closeAllHelpTips();
-      });
-      /* === LUMEN_HELP_TIPS_JS_END === */
-
-      syncChecklistUI();
+          syncChecklistUI();
         });
       });
 
       document.getElementById('chk-reset').addEventListener('click', function () {
         savedMap = {};
         try { localStorage.removeItem(CHK_KEY); } catch (e) {}
-        /* === LUMEN_HELP_TIPS_JS_START === */
-      var helpBtns = Array.prototype.slice.call(document.querySelectorAll('.help-btn[aria-controls]'));
-      function closeAllHelpTips() {
-        helpBtns.forEach(function (b) {
-          b.setAttribute('aria-expanded', 'false');
-          var pop = document.getElementById(b.getAttribute('aria-controls'));
-          if (pop) pop.classList.remove('is-open');
-        });
-      }
-      helpBtns.forEach(function (btn) {
-        btn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          var targetId = btn.getAttribute('aria-controls');
-          var pop = document.getElementById(targetId);
-          var wasOpen = btn.getAttribute('aria-expanded') === 'true';
-          closeAllHelpTips();
-          if (!wasOpen && pop) {
-            btn.setAttribute('aria-expanded', 'true');
-            pop.classList.add('is-open');
-          }
-        });
+        syncChecklistUI();
       });
-      document.querySelectorAll('.help-pop').forEach(function (pop) {
-        pop.addEventListener('click', function (ev) { ev.stopPropagation(); });
-      });
-      document.querySelectorAll('.help-pop-close').forEach(function (cBtn) {
-        cBtn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          closeAllHelpTips();
-        });
-      });
-      document.addEventListener('click', closeAllHelpTips);
-      document.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Escape') closeAllHelpTips();
-      });
-      /* === LUMEN_HELP_TIPS_JS_END === */
-
-      syncChecklistUI();
-      });
-
-      /* === LUMEN_HELP_TIPS_JS_START === */
-      var helpBtns = Array.prototype.slice.call(document.querySelectorAll('.help-btn[aria-controls]'));
-      function closeAllHelpTips() {
-        helpBtns.forEach(function (b) {
-          b.setAttribute('aria-expanded', 'false');
-          var pop = document.getElementById(b.getAttribute('aria-controls'));
-          if (pop) pop.classList.remove('is-open');
-        });
-      }
-      helpBtns.forEach(function (btn) {
-        btn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          var targetId = btn.getAttribute('aria-controls');
-          var pop = document.getElementById(targetId);
-          var wasOpen = btn.getAttribute('aria-expanded') === 'true';
-          closeAllHelpTips();
-          if (!wasOpen && pop) {
-            btn.setAttribute('aria-expanded', 'true');
-            pop.classList.add('is-open');
-          }
-        });
-      });
-      document.querySelectorAll('.help-pop').forEach(function (pop) {
-        pop.addEventListener('click', function (ev) { ev.stopPropagation(); });
-      });
-      document.querySelectorAll('.help-pop-close').forEach(function (cBtn) {
-        cBtn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          closeAllHelpTips();
-        });
-      });
-      document.addEventListener('click', closeAllHelpTips);
-      document.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Escape') closeAllHelpTips();
-      });
-      /* === LUMEN_HELP_TIPS_JS_END === */
 
       syncChecklistUI();
       render();
