@@ -403,6 +403,11 @@
       .featured-preview { padding: 16px 13px; }
       .nav-cta { padding: 8px 13px; font-size: 0.74rem; }
     }
+    /* === LUMEN_FP_METRICS_FIX_START === */
+    .featured-preview .fp-m > div { min-width: 0; }
+    .featured-preview .fp-m small { display: block; font-size: 0.65rem; color: rgba(255, 255, 255, 0.76); line-height: 1.25; margin-bottom: 2px; }
+    .featured-preview .fp-m strong { display: block; font-size: 0.78rem; font-weight: 800; color: #FFFFFF; line-height: 1.25; }
+    /* === LUMEN_FP_METRICS_FIX_END === */
   </style>
 </head>
 <body>
@@ -461,7 +466,7 @@
 
       <div class="published-stack">
         <!-- ARTÍCULO FIJADO #1: LEY 2646 DE 2026 (REFORMA TRIBUTARIA) -->
-        <a href="./ley-2646-reforma-tributaria-2027/" class="featured-card is-pinned" data-cat="reforma" data-pinned="true">
+        <a href="./ley-2646-reforma-tributaria-2027/" class="featured-card is-pinned" data-cat="reforma" data-pinned="true" data-date="2026-12-26">
           <div class="featured-copy">
             <div class="card-kicker">
               <span class="pin-label">Fijado</span>
@@ -507,8 +512,46 @@
           </div>
         </a>
 
-        <!-- ARTÍCULO 1: CALCULADORA 4X1000 -->
-        <a href="./calculadora-4x1000/" class="featured-card" data-cat="calculadoras">
+        <a href="./como-ahorrar-dinero/" class="featured-card" data-cat="presupuesto" data-date="2026-12-28">
+          <div class="featured-copy">
+            <div class="card-kicker">
+              <span class="pill-live">SIMULADOR + CHECKLIST</span>
+              <span>Presupuesto y Ahorro</span>
+            </div>
+            <h2>Cómo ahorrar dinero en Colombia: estrategias reales y fondo de emergencia</h2>
+            <p>Calcula tu escalera de respaldo de 1, 3 y 6 meses según tus gastos esenciales, compara 3 ritmos sin ahogar tu margen diario y aplica el checklist anti-fugas.</p>
+            <div class="meta-row">
+              <time datetime="2026-12-26">Publicado: 28 dic 2026</time>
+              <span>Lectura: 7 min</span>
+              <span class="read-cta">Abrir simulador y checklist &#8594;</span>
+            </div>
+          </div>
+
+          <div class="featured-preview" aria-hidden="true">
+          <div class="fp-top">
+            <span class="fp-label">Escalera de emergencia</span>
+            <span class="fp-pill">Simular &#8599;</span>
+          </div>
+          <p class="fp-num">1, 3 y 6 meses</p>
+          <p class="fp-deduct">Calcula tu cuota mensual y margen libre diario</p>
+          <div class="fp-metrics">
+            <div class="fp-m">
+              <span class="fp-ico is-mint">&#8599;</span>
+              <div><small>Ritmos reales</small><strong>20% / 35% / 55%</strong></div>
+            </div>
+            <div class="fp-m">
+              <span class="fp-ico is-mint">&#10003;</span>
+              <div><small>Checklist anti-fugas</small><strong>10 pasos</strong></div>
+            </div>
+          </div>
+          <div class="fp-foot">
+            <span>Bolsillo % E.A. y fugas</span>
+            <span class="fp-uvt">Sin registro</span>
+          </div>
+        </div>
+        </a>
+
+        <a href="./calculadora-4x1000/" class="featured-card" data-cat="calculadoras" data-date="2026-12-26">
           <div class="featured-copy">
             <div class="card-kicker">
               <span class="pill-live">Calculadora interactiva</span>
@@ -553,8 +596,7 @@
           </div>
         </a>
 
-        <!-- ARTÍCULO 2: PRESUPUESTO PERSONAL Y FAMILIAR -->
-        <a href="./presupuesto-personal/" class="featured-card" data-cat="presupuesto">
+        <a href="./presupuesto-personal/" class="featured-card" data-cat="presupuesto" data-date="2026-12-26">
           <div class="featured-copy">
             <div class="card-kicker">
               <span class="pill-live">Calculadora + Plantilla Excel</span>
@@ -598,51 +640,6 @@
             </div>
           </div>
         </a>
-
-        <a href="./como-ahorrar-dinero/" class="featured-card" data-cat="presupuesto">
-          <div class="featured-copy">
-            <div class="card-kicker">
-              <span class="pill-live">Calculadora + Plantilla Excel</span>
-              <span>Presupuesto y Ahorro</span>
-            </div>
-            <h2>Cómo ahorrar dinero en Colombia: estrategias reales y fondo de emergencia</h2>
-            <p>Calcula tu escalera de respaldo de 1, 3 y 6 meses según tus gastos esenciales, compara 3 ritmos sin ahogar tu margen diario y aplica el checklist anti-fugas.</p>
-            <div class="meta-row">
-              <time datetime="2026-12-26">Publicado: 26 dic 2026</time>
-              <span>Lectura: 7 min</span>
-              <span class="read-cta">Abrir calculadora y plantilla &#8594;</span>
-            </div>
-          </div>
-
-          <div class="featured-preview" aria-hidden="true">
-            <div class="fp-top">
-              <span class="fp-label">Disponible gastos variables</span>
-              <span class="fp-pill">Calcular &#8599;</span>
-            </div>
-            <p class="fp-num">$ 1.050.000</p>
-            <p class="fp-deduct">Margen diario seguro (30 días): $ 35.000 / día</p>
-            <div class="fp-metrics">
-              <div class="fp-m">
-                <span class="fp-ico is-blue">&#8599;</span>
-                <div class="fp-m-copy">
-                  <small>Fijos y deudas (50%)</small>
-                  <strong>$ 1.750.000</strong>
-                </div>
-              </div>
-              <div class="fp-m">
-                <span class="fp-ico is-mint">&#9679;</span>
-                <div class="fp-m-copy">
-                  <small>Meta de ahorro (20%)</small>
-                  <strong>$ 700.000</strong>
-                </div>
-              </div>
-            </div>
-            <div class="fp-foot">
-              <span>Ejemplo ingreso: <strong>$ 3.500.000</strong></span>
-              <span class="fp-uvt">Plantilla .CSV</span>
-            </div>
-          </div>
-        </a>
       </div>
 
       <h2 class="section-label">Próximas guías y calculadoras</h2>
@@ -650,10 +647,10 @@
         <article class="post-card" data-cat="presupuesto">
           <div>
             <span class="post-badge">Presupuesto y Ahorro</span>
-            <h3>Cómo ahorrar dinero en Colombia: estrategias reales y fondo de emergencia</h3>
-            <p>Cómo construir tu reserva de 1, 3 y 6 meses según tus gastos esenciales reales y comparar cuentas remuneradas frente a CDT.</p>
+            <h3>Simulador de CDT Colombia y cuentas remuneradas: cuánto rentan realmente</h3>
+            <p>Cómo comparar tasas % E.A., retención en la fuente (4% en CDT frente a 7% en cuentas) y el efecto del 4x1000 antes de guardar tu ahorro.</p>
           </div>
-          <div class="post-foot">Próximamente / Guía práctica</div>
+          <div class="post-foot">Próximamente / Simulador interactivo</div>
         </article>
 
         <article class="post-card" data-cat="deudas">

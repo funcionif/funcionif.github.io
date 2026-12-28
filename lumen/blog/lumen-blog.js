@@ -1181,3 +1181,84 @@
   }
 })();
 /* === LUMEN_BLOG_HELP_TIPS_END === */
+
+/* === LUMEN_BLOG_AUTOSORT_START === */
+(function () {
+  'use strict';
+
+  var MONTHS = {
+    ene: 1, feb: 2, mar: 3, abr: 4, may: 5, jun: 6,
+    jul: 7, ago: 8, sep: 9, set: 9, oct: 10, nov: 11, dic: 12
+  };
+
+  function parseCardDate(card) {
+    var iso = card.getAttribute('data-date');
+    if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+      return parseInt(iso.replace(/-/g, ''), 10);
+    }
+    var txt = String(card.textContent || '');
+    var m = txt.match(/Publicado:\s*(\d{1,2})\s+([a-z\u00e1\u00e9\u00ed\u00f3\u00fa]{3})[a-z]*\s+(\d{4})/i);
+    if (m) {
+      var dd = parseInt(m[1], 10);
+      var monKey = m[2].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      var mm = MONTHS[monKey] || 1;
+      var yy = parseInt(m[3], 10);
+      return yy * 10000 + mm * 100 + dd;
+    }
+    return 0;
+  }
+
+  function isCardPinned(card) {
+    if (card.getAttribute('data-pinned') === 'true') return true;
+    if (card.classList.contains('is-pinned')) return true;
+    var badges = card.querySelectorAll('span, small, strong');
+    for (var i = 0; i < badges.length; i++) {
+      if (String(badges[i].textContent || '').trim().toUpperCase() === 'FIJADO') {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function sortBlogHubCards() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.featured-card'));
+    if (cards.length < 2) return;
+
+    var groups = new Map();
+    cards.forEach(function (card, idx) {
+      var parent = card.parentNode;
+      if (!parent) return;
+      if (!groups.has(parent)) groups.set(parent, []);
+      groups.get(parent).push({
+        el: card,
+        pinned: isCardPinned(card) ? 1 : 0,
+        date: parseCardDate(card),
+        idx: idx
+      });
+    });
+
+    groups.forEach(function (items, parent) {
+      if (items.length < 2) return;
+      var marker = document.createComment('lumen-sort-anchor');
+      parent.insertBefore(marker, items[0].el);
+
+      items.sort(function (a, b) {
+        if (b.pinned !== a.pinned) return b.pinned - a.pinned;
+        if (b.date !== a.date) return b.date - a.date;
+        return a.idx - b.idx;
+      });
+
+      items.forEach(function (item) {
+        parent.insertBefore(item.el, marker);
+      });
+      parent.removeChild(marker);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', sortBlogHubCards);
+  } else {
+    sortBlogHubCards();
+  }
+})();
+/* === LUMEN_BLOG_AUTOSORT_END === */
