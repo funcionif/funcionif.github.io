@@ -28,17 +28,11 @@
     }
 
     function readConsent() {
-        try {
-            return localStorage.getItem(CONSENT_KEY);
-        } catch (err) {
-            return null;
-        }
+        try { return localStorage.getItem(CONSENT_KEY); } catch (err) { return null; }
     }
 
     function saveConsent(val) {
-        try {
-            localStorage.setItem(CONSENT_KEY, val);
-        } catch (err) {}
+        try { localStorage.setItem(CONSENT_KEY, val); } catch (err) {}
     }
 
     function clearGaCookies() {
@@ -82,9 +76,7 @@
         if (consentState !== 'granted') return;
         var payload = { asset_env: getAssetEnv() };
         if (params && typeof params === 'object') {
-            Object.keys(params).forEach(function (k) {
-                payload[k] = params[k];
-            });
+            Object.keys(params).forEach(function (k) { payload[k] = params[k]; });
         }
         gtag('event', eventName, payload);
     }
@@ -114,6 +106,38 @@
         }
     }
 
+    function ensureBlogCookieBanner() {
+        if (document.getElementById('cookie-banner')) return;
+        if (!document.getElementById('lumen-auto-cookie-css')) {
+            var st = document.createElement('style');
+            st.id = 'lumen-auto-cookie-css';
+            st.textContent = [
+                '#cookie-banner.lumen-auto-cb { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 9998; max-width: 560px; margin: 0 auto; padding: 14px 16px; border-radius: 14px; background: #0B0F19; color: #F8FAFC; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 18px 40px rgba(11,15,25,0.28); display: none; align-items: center; justify-content: space-between; gap: 14px; font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.78rem; line-height: 1.45; }',
+                '#cookie-banner.lumen-auto-cb.is-visible { display: flex; }',
+                '#cookie-banner.lumen-auto-cb p { margin: 0; color: rgba(248,250,252,0.88); }',
+                '#cookie-banner.lumen-auto-cb a { color: #00E5B8; font-weight: 700; text-decoration: underline; }',
+                '#cookie-banner.lumen-auto-cb .lcb-actions { display: flex; gap: 8px; flex-shrink: 0; }',
+                '#cookie-banner.lumen-auto-cb button { padding: 8px 13px; border-radius: 9px; font-family: inherit; font-size: 0.75rem; font-weight: 800; cursor: pointer; white-space: nowrap; }',
+                '#cookie-banner.lumen-auto-cb #cookie-reject { border: 1px solid rgba(255,255,255,0.24); background: transparent; color: #F8FAFC; }',
+                '#cookie-banner.lumen-auto-cb #cookie-accept { border: 0; background: #00C49F; color: #0B0F19; }',
+                "@media (max-width: 560px) { #cookie-banner.lumen-auto-cb { flex-direction: column; align-items: stretch; } #cookie-banner.lumen-auto-cb .lcb-actions { justify-content: flex-end; } }"
+            ].join('\n');
+            document.head.appendChild(st);
+        }
+        var box = document.createElement('div');
+        box.id = 'cookie-banner';
+        box.className = 'lumen-auto-cb';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-label', 'Preferencias de estadísticas');
+        box.innerHTML =
+            '<p>Usamos estadísticas anónimas para mejorar nuestras guías y calculadoras (sin anuncios ni rastreo bancario). <a href="https://www.funcionif.co/lumen-demo/privacidad.html">Privacidad</a></p>' +
+            '<div class="lcb-actions">' +
+                '<button type="button" id="cookie-reject">Solo necesarias</button>' +
+                '<button type="button" id="cookie-accept">Aceptar</button>' +
+            '</div>';
+        document.body.appendChild(box);
+    }
+
     consentState = readConsent();
     if (consentState === 'granted') {
         loadGoogleAnalytics();
@@ -135,7 +159,11 @@
         }
 
         if (getAssetEnv() === 'blog_web') {
-            var toolBtn = e.target.closest('[data-mode], [data-rate], [data-comp-rate], [data-uvt-year], [data-btype], [data-rule], #gmf-copy, #bud-copy, #gmf-clear, #ref-copy, #ref-clear, #ref-opt-aux, #ref-opt-ffmm');
+            var toolBtn = e.target.closest(
+                '[data-mode], [data-rate], [data-comp-rate], [data-uvt-year], [data-btype], [data-rule], ' +
+                '[data-months], [data-rhythm], #gmf-copy, #bud-copy, #gmf-clear, ' +
+                '#sav-copy, #sav-clear, #chk-reset, #ref-copy, #ref-clear, #ref-opt-aux, #ref-opt-ffmm'
+            );
             if (toolBtn) {
                 var action = toolBtn.id ||
                     (toolBtn.hasAttribute('data-mode') ? 'mode_' + toolBtn.getAttribute('data-mode') :
@@ -143,7 +171,9 @@
                     toolBtn.hasAttribute('data-comp-rate') ? 'comp_rate_' + toolBtn.getAttribute('data-comp-rate') :
                     toolBtn.hasAttribute('data-uvt-year') ? 'uvt_' + toolBtn.getAttribute('data-uvt-year') :
                     toolBtn.hasAttribute('data-btype') ? 'btype_' + toolBtn.getAttribute('data-btype') :
-                    toolBtn.hasAttribute('data-rule') ? 'rule_' + toolBtn.getAttribute('data-rule') : 'tool_click');
+                    toolBtn.hasAttribute('data-rule') ? 'rule_' + toolBtn.getAttribute('data-rule') :
+                    toolBtn.hasAttribute('data-months') ? 'months_' + toolBtn.getAttribute('data-months') :
+                    toolBtn.hasAttribute('data-rhythm') ? 'rhythm_' + toolBtn.getAttribute('data-rhythm') : 'tool_click');
                 sendSafeEvent('lumen_blog_tool', {
                     tool_action: action,
                     article_slug: slug
@@ -162,6 +192,17 @@
         }
     });
 
+    document.addEventListener('change', function (e) {
+        if (consentState !== 'granted' || getAssetEnv() !== 'blog_web') return;
+        var chkWrap = e.target && e.target.closest ? e.target.closest('.chk-item[data-chk]') : null;
+        if (chkWrap && e.target.type === 'checkbox') {
+            sendSafeEvent('lumen_blog_tool', {
+                tool_action: 'chk_' + chkWrap.getAttribute('data-chk') + '_' + (e.target.checked ? 'on' : 'off'),
+                article_slug: getArticleSlug()
+            });
+        }
+    });
+
     document.addEventListener('toggle', function (e) {
         if (consentState !== 'granted') return;
         var details = e.target;
@@ -175,41 +216,28 @@
     }, true);
 
     document.addEventListener('DOMContentLoaded', function () {
+        if (consentState !== 'granted' && consentState !== 'denied' && !document.getElementById('cookie-banner')) {
+            ensureBlogCookieBanner();
+        }
         var banner = document.getElementById('cookie-banner');
         var btnAccept = document.getElementById('cookie-accept');
         var btnReject = document.getElementById('cookie-reject');
         var btnOpenPrefs = document.getElementById('open-cookie-prefs');
 
-        function showBanner() {
-            if (banner) banner.classList.add('is-visible');
-        }
-
-        function hideBanner() {
-            if (banner) banner.classList.remove('is-visible');
-        }
+        function showBanner() { if (banner) banner.classList.add('is-visible'); }
+        function hideBanner() { if (banner) banner.classList.remove('is-visible'); }
 
         if (consentState !== 'granted' && consentState !== 'denied') {
             showBanner();
         }
-
         if (btnAccept) {
-            btnAccept.addEventListener('click', function () {
-                applyConsent('granted');
-                hideBanner();
-            });
+            btnAccept.addEventListener('click', function () { applyConsent('granted'); hideBanner(); });
         }
-
         if (btnReject) {
-            btnReject.addEventListener('click', function () {
-                applyConsent('denied');
-                hideBanner();
-            });
+            btnReject.addEventListener('click', function () { applyConsent('denied'); hideBanner(); });
         }
-
         if (btnOpenPrefs) {
-            btnOpenPrefs.addEventListener('click', function () {
-                showBanner();
-            });
+            btnOpenPrefs.addEventListener('click', showBanner);
         }
     });
 })();
