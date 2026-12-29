@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Botón (+), Captura Automática en Android (Keystore) y Reglas | Manual Lumen</title>
+  <meta name="description" content="Guía completa del botón (+) de Lumen en Android: las 7 capas de registro, fotos cifradas con lectura sin internet, Splits, gastos compartidos, sueldo diferible, Android Keystore, Compartir y Reglas.">
+  <link rel="canonical" href="https://www.funcionif.co/lumen/guia/registro-captura-y-reglas/">
+  <meta name="theme-color" content="#0033AA">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Lumen por Función IF">
+  <meta property="og:title" content="Botón (+), Captura Automática en Android (Keystore) y Reglas | Manual Lumen">
+  <meta property="og:description" content="Guía completa del botón (+) de Lumen en Android: las 7 capas de registro, fotos cifradas con lectura sin internet, Splits, gastos compartidos, sueldo diferible, Android Keystore, Compartir y Reglas.">
+  <meta property="og:url" content="https://www.funcionif.co/lumen/guia/registro-captura-y-reglas/">
+  <meta property="og:image" content="https://www.funcionif.co/lumen/img/og-lumen.jpg?v=5">
+  <meta property="og:image:secure_url" content="https://www.funcionif.co/lumen/img/og-lumen.jpg?v=5">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Botón (+), Captura Automática en Android y Reglas de Clasificación">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Botón (+), Captura Automática en Android (Keystore) y Reglas | Manual Lumen">
+  <meta name="twitter:description" content="Guía completa del botón (+) de Lumen en Android: las 7 capas de registro, fotos cifradas con lectura sin internet, Splits, gastos compartidos, sueldo diferible, Android Keystore, Compartir y Reglas.">
+  <meta name="twitter:image" content="https://www.funcionif.co/lumen/img/og-lumen.jpg?v=5">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'%3E%3Crect width='100' height='100' rx='22' fill='%230B0F19'/%3E%3Cpath d='M 48 74 L 48 24 A 10 10 0 0 0 28 24 L 28 54 A 12 12 0 0 0 40 66 L 76 66 A 10 10 0 0 1 76 86 L 60 86 A 12 12 0 0 1 48 74 Z' stroke='%2300C49F' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lumen-guia.css">
+  <script src="../../analytics-web.js" defer></script>
+  <script src="../lumen-guia.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://www.funcionif.co/lumen/guia/registro-captura-y-reglas/#article",
+        "headline": "Botón (+), Captura Automática en Android y Reglas de Clasificación",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://www.funcionif.co/lumen/img/og-lumen.jpg?v=5",
+          "width": 1200,
+          "height": 630
+        },
+        "description": "Guía completa del botón (+) de Lumen en Android: las 7 capas de registro, fotos cifradas con lectura sin internet, Splits, gastos compartidos, sueldo diferible, Android Keystore, Compartir y Reglas.",
+        "inLanguage": "es-CO",
+        "datePublished": "2026-12-28T08:00:00-05:00",
+        "dateModified": "2026-12-28T22:30:00-05:00",
+        "author": {
+          "@type": "Organization",
+          "name": "Función IF",
+          "url": "https://www.funcionif.co/lumen/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Función IF",
+          "url": "https://www.funcionif.co/lumen/"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://www.funcionif.co/lumen/guia/registro-captura-y-reglas/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Lumen",
+            "item": "https://www.funcionif.co/lumen/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Manual Android",
+            "item": "https://www.funcionif.co/lumen/guia/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "3. Botón (+), Captura y Reglas",
+            "item": "https://www.funcionif.co/lumen/guia/registro-captura-y-reglas/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-guia-page="registro" data-guia-root="../">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-group">
+        <a href="../../" class="brand" aria-label="Volver a Lumen">
+          <svg width="24" height="24" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="navGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#00C49F"/>
+                <stop offset="50%" stop-color="#60A5FA"/>
+                <stop offset="100%" stop-color="#00C49F"/>
+              </linearGradient>
+            </defs>
+            <path d="M 48 74 L 48 24 A 10 10 0 0 0 28 24 L 28 54 A 12 12 0 0 0 40 66 L 76 66 A 10 10 0 0 1 76 86 L 60 86 A 12 12 0 0 1 48 74 Z" stroke="url(#navGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Lumen</span>
+        </a>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <a href="../" class="brand-sec">Centro de Documentación</a>
+      </div>
+
+      <nav class="top-links" aria-label="Navegación principal">
+        <a href="../../" class="top-link">Página principal</a>
+        <a href="../" class="top-link">Índice del manual</a>
+        <a href="../../blog/" class="top-link">Simuladores y Blog</a>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="btn-search-trigger" id="btn-top-search" aria-label="Buscar en todo el manual">
+          <span>Buscar</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <a href="https://www.funcionif.co/lumen-demo/" class="btn-demo" data-track="guia_top_demo">Demo web</a>
+        <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="btn-play" data-track="guia_top_play">Google Play</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="docs-hero">
+    <div class="wrap docs-hero-grid">
+      <div>
+        <nav class="docs-breadcrumb" aria-label="Ruta de navegación">
+          <a href="../../">Lumen</a>
+          <span>/</span>
+          <a href="../">Manual Android</a>
+          <span>/</span><span>3. Botón (+), Captura y Reglas</span>
+        </nav>
+        <span class="docs-kicker">Guía 3 de 10</span>
+        <h1>Botón (+), Captura Automática en Android y Reglas de Clasificación</h1>
+        <p>Domina las 7 capas del formulario de registro, escanea facturas en modo avión, divide compras mixtas o compartidas y configura la captura local de notificaciones bancarias protegida con Android Keystore.</p>
+        <div class="hero-meta-badges"><span class="hero-badge is-mint">Android Keystore local</span><span class="hero-badge">7 capas en (+)</span><span class="hero-badge">Reglas con Probador en vivo</span></div>
+      </div>
+
+      <div class="search-wrap">
+        <div class="search-box" role="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="docs-search" class="search-input" placeholder="Buscar en las 10 guías: aguja, keystore, 4x1000, fianza, DIAN, Lumi..." aria-label="Buscar en las 10 guías de Lumen">
+          <button type="button" id="docs-search-clear" class="search-clear">Limpiar</button>
+        </div>
+        <div id="docs-search-dropdown" class="search-dropdown" role="listbox" aria-label="Resultados en el manual"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mob-jump-bar">
+    <div class="wrap">
+      <select id="guia-mob-select" class="mob-jump-select" aria-label="Cambiar de guía"></select>
+    </div>
+  </div>
+
+  <div class="wrap docs-shell">
+    <aside class="docs-sidebar" id="guia-sidebar-nav" aria-label="Índice de las 10 guías"></aside>
+
+    <main class="docs-main" id="docs-main">
+      <section class="doc-section" id="anatomia-omnimodal" data-toc-title="1. Las 7 capas del botón (+)">
+        <div class="sec-head-row">
+          <span class="sec-eyebrow">1. Anatomía del formulario central</span>
+          <div class="meta-pills">
+            <span class="pill-mode is-essential">Base en Esencial / Capas por nivel</span>
+            <span class="pill-route">Ruta: Botón central (+) en barra inferior o tecla N en PC</span>
+          </div>
+        </div>
+        <h2>Las 7 capas del botón (+): Gasto, Ingreso y Transferencia sin errores</h2>
+        <p>El formulario de Nuevo Movimiento está organizado de arriba hacia abajo para que puedas anotar un café en dos segundos o registrar una operación bancaria compleja con retenciones, cuotas y divisas sin cambiar de pantalla.</p>
+
+        <div class="callout-blue">
+          <strong>Diferencia contable entre Gasto, Ingreso y Transferencia:</strong>
+          usa <strong>Gasto</strong> en el instante en que compras algo (así pagues en efectivo, débito o tarjeta de crédito). Usa <strong>Ingreso</strong> cuando entra dinero nuevo a tu patrimonio (sueldo, honorarios, ventas, rendimientos o dividendos). Usa <strong>Transferencia</strong> cada vez que muevas plata entre tus propios productos: <strong>pagar el extracto de una tarjeta de crédito, abonar la cuota de un préstamo, retirar efectivo en cajero o pasar dinero a un Bolsillo</strong>. Si registraras el pago de tu tarjeta como Gasto, estarías sumando dos veces lo que ya compraste con ella.
+        </div>
+
+        <div class="anatomy-list">
+          <div class="anatomy-item">
+            <div class="anatomy-head">
+              <span class="anatomy-title"><span class="anatomy-num">1</span>Plantillas rápidas y Extractor de SMS bancarios</span>
+              <span class="pill-mode is-intermediate">SMS en Intermedio</span>
+            </div>
+            <p>En la franja superior cargas en un toque tus <strong>Plantillas guardadas</strong> (como parqueadero, peaje o almuerzo habitual) o pegas el texto de una notificación o SMS bancario para que Lumen extraiga automáticamente monto, comercio, fecha y pista de cuenta sin conectarse a internet.</p>
+          </div>
+
+          <div class="anatomy-item">
+            <div class="anatomy-head">
+              <span class="anatomy-title"><span class="anatomy-num">2</span>Calculadora integrada (+10% y 000) y Multimoneda congelada</span>
+              <span class="pill-mode is-essential">Esencial</span>
+            </div>
+            <p>El campo de monto incluye teclado aritmético en vivo (suma, resta, multiplicación y división), botón <code>000</code> para pesos colombianos y botón rápido <code>+10%</code> para propina o servicio voluntario. Al costado puedes elegir otra divisa (USD, EUR o cualquiera de las 35 monedas de viaje) dejando <strong>congelada la tasa histórica exacta</strong> aplicada ese día.</p>
+          </div>
+
+          <div class="anatomy-item">
+            <div class="anatomy-head">
+              <span class="anatomy-title"><span class="anatomy-num">3</span>Cuenta, Categoría predictiva, Tips en Vivo y escudo 4×1000</span>
+              <span class="pill-mode is-essential">4×1000 en Experto</span>
+            </div>
+            <p>Mientras eliges medio de pago y categoría, aparecen <strong>Tips en Vivo</strong> no intrusivos: te sugieren con un botón si otra tarjeta tiene hoy mejor fecha de corte a 1 cuota, te avisan si la categoría está cerca del límite o te alertan cuánto 4×1000 causará esa salida en cuentas gravadas (ofreciendo en transferencias el botón <strong>Máx.</strong> de giro inverso).</p>
+          </div>
+
+          <div class="anatomy-item">
+            <div class="anatomy-head">
+              <span class="anatomy-title"><span class="anatomy-num">4</span>Comercio / Lugar independiente, Descripción y Detector de duplicados</span>
+              <span class="pill-mode is-essential">Esencial</span>
+            </div>
+            <p>El campo <strong>Comercio o lugar</strong> vive separado de la nota libre para alimentar el ranking de establecimientos en <em>Gastos del Mes</em>. Al escribir un comercio conocido, el autocompletar recuerda categoría y cuenta; además, Lumen te advierte antes de guardar si detecta un <strong>posible registro duplicado</strong> el mismo día o un monto atípicamente alto.</p>
+          </div>
+
+          <div class="anatomy-item">
+            <div class="anatomy-head">
+              <span class="anatomy-title"><span class="anatomy-num">5</span>Foto de Recibo cifrada (AES-256) y botón Leer datos sin conexión</span>
+              <span class="pill-mode is-essential">Esencial</span>
+            </div>
+            <p>Toca <strong>Recibo</strong> para tomar foto con la cámara o elegir una imagen (en PC también puedes arrastrarla con el mouse). Lumen comprime el soporte, lo cifra en tu bóveda local y en Android habilita <strong>Leer datos</strong> para extraer total, comercio y fecha 100% offline.</p>
+          </div>
+
+          <div class="anatomy-item">
+            <div class="anatomy-head">
+              <span class="anatomy-title"><span class="anatomy-num">6</span>División Split, Compartido (CxC), Espacio Hogar (Sorpresa) y Reembolso</span>
+              <span class="pill-mode is-intermediate">Hogar en Esencial / Split en Intermedio</span>
+            </div>
+            <p>Permite partir una factura en varias categorías o cuentas, separar la porción que te deben otras personas, marcar si el gasto es <em>Solo mío, Del hogar o Sorpresa</em>, redondear vueltos hacia un Bolsillo o marcar un ingreso como <strong>Reembolso</strong> para no inflar tu declaración DIAN.</p>
+          </div>
+
+          <div class="anatomy-item">
+            <div class="anatomy-head">
+              <span class="anatomy-title"><span class="anatomy-num">7</span>Fechas rápidas, Programados, Sueldo Diferible y Ráfaga (+ Otro)</span>
+              <span class="pill-mode is-intermediate">Diferible y Pendiente en Intermedio</span>
+            </div>
+            <p>Alterna entre <em>Hoy, Ayer o Mañana</em>, deja un movimiento futuro en estado <strong>Pendiente</strong> hasta confirmarlo, difiere al presupuesto del día 1 un sueldo recibido a fin de mes o pulsa <strong>Guardar y + Otro</strong> para registrar varias compras seguidas sin cerrar la ventana.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="ocr-splits-reembolsos" data-toc-title="2. Fotos, Splits, CxC y Sueldo Diferible">
+        <div class="sec-head-row">
+          <span class="sec-eyebrow">2. Casos contables reales del día a día</span>
+          <div class="meta-pills">
+            <span class="pill-mode is-intermediate">Soluciones paso a paso</span>
+          </div>
+        </div>
+        <h2>Cómo resolver compras mixtas, pagos por amigos, reembolsos y sueldos de fin de mes</h2>
+        <p>Estos cinco flujos evitan los descuadres más comunes en las finanzas personales cuando la vida real mezcla cuentas, favores a terceros o fechas bancarias atravesadas:</p>
+
+        <div class="acc-stack">
+          <details class="doc-acc" open>
+            <summary><span>Caso 1: Hice una compra que mezcla varias categorías o pagué una misma factura con 2 cuentas distintas</span><svg class="doc-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="doc-acc-body">
+              <p><strong>Cuándo ocurre:</strong> vas al supermercado y en una sola tirilla de <code>$240.000</code> llevas <code>$180.000</code> de mercado, <code>$40.000</code> de alimento para mascota y <code>$20.000</code> de farmacia; o pagas una compra mitad en efectivo y mitad con tarjeta.</p>
+              <p><strong>Cómo registrarlo:</strong> abre <code>(+)</code>, digita el total y activa <strong>Dividir movimiento (Split)</strong>. Agrega las líneas necesarias asignando a cada una su categoría (e incluso distinta cuenta de origen si pagaste con dos medios) hasta que el indicador confirme que el 100% del monto está cuadrado. Si días después necesitas corregir algo, toca cualquiera de las partes en Movimientos y pulsa <strong>Editar grupo</strong> para reabrir la división completa.</p>
+            </div>
+          </details>
+
+          <details class="doc-acc">
+            <summary><span>Caso 2: Pagué la cuenta completa de una cena con amigos y me van a transferir su parte</span><svg class="doc-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="doc-acc-body">
+              <p><strong>El problema si lo anotas como gasto normal:</strong> si la cena costó <code>$200.000</code> entre cuatro personas y la anotas toda a tu cargo, tu presupuesto de Restaurantes parecerá agotado aunque tú solo consumiste <code>$50.000</code>.</p>
+              <p><strong>Cómo registrarlo:</strong> en <code>(+)</code> activa la opción de <strong>Gasto compartido con terceros</strong>. Deja <code>$50.000</code> como tu gasto propio y asigna los <code>$150.000</code> restantes a tus amigos: tu banco descuenta hoy los <code>$200.000</code> reales que salieron, tu presupuesto solo carga tus <code>$50.000</code> y los <code>$150.000</code> quedan pendientes en <strong>A Favor (Me deben)</strong>. Cuando te paguen, liquidas ese cobro en un toque sin inflar tus ingresos.</p>
+            </div>
+          </details>
+
+          <details class="doc-acc">
+            <summary><span>Caso 3: Recibí una devolución de garantía, un reembolso médico o un cashback del banco</span><svg class="doc-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="doc-acc-body">
+              <p><strong>Cómo registrarlo:</strong> abre <code>(+)</code> en la pestaña <strong>Ingreso</strong>, activa el chip <strong>Reembolso / Devolución</strong> y elige la misma categoría donde habías anotado el gasto original (por ejemplo Salud o Compras). El dinero entrará a tu saldo bancario hoy y descontará el gasto neto de esa categoría en el mes, pero el <strong>Radar Tributario DIAN</strong> lo reconocerá como retorno de dinero propio y no como renta gravable.</p>
+            </div>
+          </details>
+
+          <details class="doc-acc">
+            <summary><span>Caso 4: Me pagan el sueldo los días 28, 29, 30 o 31, pero esa plata es para vivir el mes siguiente</span><svg class="doc-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="doc-acc-body">
+              <p><strong>El dilema en diciembre y cierres de mes:</strong> si cambias manualmente la fecha al día 1 del mes siguiente, tu saldo bancario de hoy no cuadrará con el banco (y si es 30 de diciembre, mandarías por error un ingreso de este año fiscal al año entrante en la DIAN).</p>
+              <p><strong>La solución en Lumen:</strong> registra el ingreso con su fecha real de hoy (por ejemplo 30 del mes) y enciende el interruptor <strong>Imputar al presupuesto del próximo ciclo</strong>. Así tu saldo bancario real sube hoy mismo y el corte anual de la DIAN respeta la fecha verdadera del abono, pero tu presupuesto y tu <em>Libre Seguro Hoy</em> reservan ese sueldo intacto para arrancar el día 1 del nuevo ciclo.</p>
+            </div>
+          </details>
+
+          <details class="doc-acc">
+            <summary><span>Caso 5: ¿Las fotos de mis facturas viajan dentro del respaldo .lumen y ocupan límite de localStorage?</span><svg class="doc-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="doc-acc-body">
+              <p>Las imágenes nunca saturan los <code>5.120 KB</code> de almacenamiento rápido: Lumen las redimensiona con nitidez de lectura y las guarda cifradas con <strong>AES-256-GCM</strong> en una bodega binaria separada (<code>IndexedDB</code>), bloqueando su lectura apenas se cierra tu bóveda. Al exportar un respaldo <code>.lumen</code>, todas tus fotos viajan empaquetadas con firma de verificación en el manifiesto de integridad para restaurarlas en cualquier teléfono nuevo.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="doc-section" id="captura-keystore" data-toc-title="3. Captura local en Android y Keystore">
+        <div class="sec-head-row">
+          <span class="sec-eyebrow">3. Automatización sin servidores externos</span>
+          <div class="meta-pills">
+            <span class="pill-mode is-essential">Incluido desde Modo Esencial</span>
+            <span class="pill-route">Ruta: Mi Perfil / Captura rápida móvil</span>
+          </div>
+        </div>
+        <h2>Captura automática en Android con Android Keystore, Compartir y Lotes SMS</h2>
+        <p>En lugar de pedirte acceso de lectura a todo tu correo electrónico o subir tus notificaciones a servidores en la nube, Lumen procesa las alertas financieras dentro de tu propio teléfono Android mediante cuatro canales controlados por ti:</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Canal en Android</th>
+                <th>Permiso o activación</th>
+                <th>Cómo protege tu privacidad y arma el borrador</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Lector local de alertas</strong></td>
+                <td>Opcional (apagado de fábrica) en <em>Mi Perfil / Captura rápida móvil</em></td>
+                <td>Inspecciona en memoria RAM avisos entrantes de bancos, billeteras, pagos sin contacto, SMS o correo. Descarta en el acto chats, claves OTP y promociones; si tu bóveda está cerrada, cifra los borradores en <strong>Android Keystore</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Menú Compartir a Lumen</strong></td>
+                <td>Listo al instalar desde Google Play (0 permisos extra)</td>
+                <td>Al finalizar una transferencia o pago QR en tu banco, tocas <em>Compartir</em> sobre el comprobante en texto y eliges <strong>Lumen</strong>: abre el borrador con monto y comercio prellenados.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Extractor de lotes SMS</strong></td>
+                <td>En el chat de <em>Lumi</em> o dentro del botón <code>(+)</code></td>
+                <td>Copias varios mensajes bancarios acumulados y los pegas juntos: Lumen los divide en una cola local en RAM para revisarlos y confirmarlos uno tras otro.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Enlace para rutinas locales</strong></td>
+                <td>Esquema interno <code>lumen://quick-draft</code></td>
+                <td>Permite enviar monto y comercio desde rutinas de automatización del propio teléfono Android, reteniendo el borrador hasta que desbloquees tu PIN o huella.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-mint">
+          <strong>Qué hace exactamente la cola cifrada en Android Keystore:</strong> cuando llega una notificación bancaria válida mientras tu pantalla está apagada o tu bóveda de Lumen está bloqueada, el servicio nativo genera un sobre cifrado AES-GCM respaldado por el chip de seguridad de <strong>Android Keystore</strong> en almacenamiento privado interno (<code>MODE_PRIVATE</code>, excluido de copias en la nube, con tope de <strong>20 alertas y limpieza automática a las 48 horas</strong>). Apenas desbloqueas Lumen con tu huella o PIN, la cola se desencripta hacia <em>Capturas por confirmar</em> y se purga del almacén temporal.
+        </div>
+
+        <h3>Preferencias de recepción, filtro antipublicidad y guía por marca de celular</h3>
+        <ul class="doc-list">
+          <li><strong>Control por fuente y destino:</strong> dentro de <em>Captura rápida móvil</em> puedes encender o pausar individualmente alertas de aplicaciones bancarias, pagos sin contacto, SMS o correo, y elegir si los borradores van silenciosamente a la <strong>Bandeja en Inicio</strong> o abren directo <code>(+)</code>.</li>
+          <li><strong>Filtro antipublicidad y palabras a ignorar:</strong> el analizador ignora textos comerciales sin compra real (créditos preaprobados, invitaciones, sorteos o campañas de descuentos) y te deja añadir tus propias <strong>Palabras a ignorar</strong>, además de elegir si deseas copiar el texto original del aviso en el campo <em>Notas</em>.</li>
+        </ul>
+
+        <div class="acc-stack">
+          <details class="doc-acc">
+            <summary><span>Cómo habilitar Acceso a notificaciones si Android 13, 14, 15 o 16 muestra "Ajuste restringido"</span><svg class="doc-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="doc-acc-body">
+              <p>Instalando Lumen desde Google Play Store el interruptor se activa directamente. Si estás probando un instalador manual fuera de la tienda y Android muestra <em>Ajuste restringido</em>, abre <strong>Ajustes de Android / Aplicaciones / Lumen</strong>, toca el menú de tres puntos en la esquina superior derecha, elige <strong>Permitir ajustes restringidos</strong>, confirma con tu huella del sistema y vuelve a encender el lector en Acceso a notificaciones.</p>
+            </div>
+          </details>
+          <details class="doc-acc">
+            <summary><span>Ajuste recomendado de batería en Samsung, Xiaomi (HyperOS / MIUI), Motorola, HONOR y OPPO</span><svg class="doc-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="doc-acc-body">
+              <p>Para evitar que el ahorro agresivo del fabricante suspenda el lector local tras varias horas con la pantalla apagada, entra una sola vez a <strong>Ajustes de Android / Aplicaciones / Lumen / Batería</strong> y selecciona <strong>Sin restricciones</strong>. En equipos Xiaomi, Redmi o POCO activa además el interruptor <strong>Inicio automático</strong> en la misma ficha de la aplicación.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="doc-section" id="motor-reglas" data-toc-title="4. Reglas de clasificación y Bandeja">
+        <div class="sec-head-row">
+          <span class="sec-eyebrow">4. Clasificación determinista y transparente</span>
+          <div class="meta-pills">
+            <span class="pill-mode is-intermediate">Reglas en Intermedio y Experto</span>
+            <span class="pill-route">Ruta: Mi Perfil / Reglas de clasificación</span>
+          </div>
+        </div>
+        <h2>Motor de Reglas de clasificación, Probador en vivo y Bandeja en Inicio</h2>
+        <p>Cada borrador que llega a <strong>Capturas por confirmar</strong> pasa por un motor local de tres escalones que nunca adivina a ciegas y siempre te explica en una línea por qué eligió esa categoría y esa cuenta:</p>
+
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">1</span>
+            <h4>Tus Reglas activas (Prioridad 1)</h4>
+            <p>Evalúa tu lista ordenada de arriba abajo buscando coincidencias (<em>Contiene</em>, <em>Empieza por</em> o <em>Es igual a</em>) en el Comercio, la Descripción o el Texto completo del aviso, sin distinguir tildes ni mayúsculas.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">2</span>
+            <h4>Alias de tarjeta o cuenta (Prioridad 2)</h4>
+            <p>Si el aviso trae los últimos 4 dígitos o el nombre corto de un plástico que ya vinculaste una vez, Lumen preselecciona automáticamente esa tarjeta o cuenta bancaria.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">3</span>
+            <h4>Historial local limpio (Prioridad 3)</h4>
+            <p>Si no existe una regla específica para ese establecimiento, sugiere la categoría y subcategoría que usaste la última vez en ese mismo comercio o lo marca como <em>Comercio nuevo</em>.</p>
+          </div>
+        </div>
+
+        <p>Dentro de <strong>Mi Perfil / Reglas de clasificación</strong> cuentas con un <strong>Probador en vivo</strong>: pega o escribe el texto de cualquier notificación bancaria para comprobar al instante qué regla se dispara, qué categoría asigna, qué <code>#etiqueta</code> agrega y en qué cuenta cae antes de guardarla. También puedes crear una regla nueva en dos toques directamente desde cualquier tarjeta de la bandeja <em>Capturas por confirmar</em>.</p>
+      </section>
+
+      <nav class="pager-nav" id="guia-pager" aria-label="Navegación entre guías"></nav>
+
+      <section class="docs-cta" aria-label="Descargar o probar Lumen">
+        <div>
+          <h3>Pruébalo hoy con tus propios números</h3>
+          <p>Abre la demo interactiva en tu navegador sin registrarte o descarga Lumen para Android en Google Play con un solo pago vitalicio.</p>
+        </div>
+        <div class="docs-cta-btns">
+          <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="cta-mint" data-track="guia_bottom_play">Descargar en Google Play</a>
+          <a href="https://www.funcionif.co/lumen-demo/" class="cta-outline" data-track="guia_bottom_demo">Abrir Demo Interactiva</a>
+        </div>
+      </section>
+    </main>
+
+    <aside class="docs-toc" aria-label="Secciones de esta guía">
+      <div class="toc-box">
+        <span class="side-title">En esta página</span>
+        <ul class="toc-links" id="guia-toc-list"></ul>
+
+        <div class="toc-card">
+          <strong>Simuladores gratuitos</strong>
+          Calcula tu salario 2026 vs. 2027, 4×1000, presupuesto mensual o fondo de emergencia sin registro.
+          <a href="../../blog/">Abrir calculadoras</a>
+        </div>
+
+        <div class="toc-card" style="margin-top:12px;">
+          <strong>Soporte directo en Colombia</strong>
+          Escríbenos a soporte@funcionif.co o por nuestro canal oficial de WhatsApp.
+          <a href="mailto:soporte@funcionif.co">Contactar soporte</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <div class="footer-left">
+        <svg width="18" height="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="footGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#00C49F"/>
+              <stop offset="50%" stop-color="#0033AA"/>
+              <stop offset="100%" stop-color="#00C49F"/>
+            </linearGradient>
+          </defs>
+          <path d="M 48 74 L 48 24 A 10 10 0 0 0 28 24 L 28 54 A 12 12 0 0 0 40 66 L 76 66 A 10 10 0 0 1 76 86 L 60 86 A 12 12 0 0 1 48 74 Z" stroke="url(#footGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Lumen - Finanzas Personales por Función IF</span>
+      </div>
+
+      <nav class="footer-links" aria-label="Enlaces legales y navegación">
+        <a href="../../">Inicio</a>
+        <a href="../">Manual</a>
+        <a href="../../blog/">Blog</a>
+        <a href="../../privacidad.html">Privacidad</a>
+        <a href="../../terminos.html">Términos</a>
+        <a href="mailto:soporte@funcionif.co">soporte@funcionif.co</a>
+        <a href="https://wa.me/message/6YGAFROB344VI1" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

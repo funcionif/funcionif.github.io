@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual Oficial de Lumen para Android y PC: Primeros pasos, Modos y Perfil | Función IF</title>
+  <meta name="description" content="Centro de documentación oficial de Lumen v2.3.2 para Android y PC: configuración en 60 segundos, mapa de las 3 islas, matriz completa de modos, todos los ajustes de Mi Perfil y lista de Día 1.">
+  <link rel="canonical" href="https://www.funcionif.co/lumen/guia/">
+  <meta name="theme-color" content="#0033AA">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Lumen por Función IF">
+  <meta property="og:title" content="Manual Oficial de Lumen para Android y PC: Primeros pasos, Modos y Perfil | Función IF">
+  <meta property="og:description" content="Centro de documentación oficial de Lumen v2.3.2 para Android y PC: configuración en 60 segundos, mapa de las 3 islas, matriz completa de modos, todos los ajustes de Mi Perfil y lista de Día 1.">
+  <meta property="og:url" content="https://www.funcionif.co/lumen/guia/">
+  <meta property="og:image" content="https://www.funcionif.co/lumen/img/og-lumen.jpg?v=5">
+  <meta property="og:image:secure_url" content="https://www.funcionif.co/lumen/img/og-lumen.jpg?v=5">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Manual completo de Lumen para Android y PC">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Manual Oficial de Lumen para Android y PC: Primeros pasos, Modos y Perfil | Función IF">
+  <meta name="twitter:description" content="Centro de documentación oficial de Lumen v2.3.2 para Android y PC: configuración en 60 segundos, mapa de las 3 islas, matriz completa de modos, todos los ajustes de Mi Perfil y lista de Día 1.">
+  <meta name="twitter:image" content="https://www.funcionif.co/lumen/img/og-lumen.jpg?v=5">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'%3E%3Crect width='100' height='100' rx='22' fill='%230B0F19'/%3E%3Cpath d='M 48 74 L 48 24 A 10 10 0 0 0 28 24 L 28 54 A 12 12 0 0 0 40 66 L 76 66 A 10 10 0 0 1 76 86 L 60 86 A 12 12 0 0 1 48 74 Z' stroke='%2300C49F' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./lumen-guia.css">
+  <script src="../analytics-web.js" defer></script>
+  <script src="./lumen-guia.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://www.funcionif.co/lumen/guia/#article",
+        "headline": "Manual completo de Lumen para Android y PC",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://www.funcionif.co/lumen/img/og-lumen.jpg?v=5",
+          "width": 1200,
+          "height": 630
+        },
+        "description": "Centro de documentación oficial de Lumen v2.3.2 para Android y PC: configuración en 60 segundos, mapa de las 3 islas, matriz completa de modos, todos los ajustes de Mi Perfil y lista de Día 1.",
+        "inLanguage": "es-CO",
+        "datePublished": "2026-12-28T08:00:00-05:00",
+        "dateModified": "2026-12-28T22:15:00-05:00",
+        "author": {
+          "@type": "Organization",
+          "name": "Función IF",
+          "url": "https://www.funcionif.co/lumen/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Función IF",
+          "url": "https://www.funcionif.co/lumen/"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://www.funcionif.co/lumen/guia/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Lumen",
+            "item": "https://www.funcionif.co/lumen/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Manual Android",
+            "item": "https://www.funcionif.co/lumen/guia/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-guia-page="inicio" data-guia-root="./">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-group">
+        <a href="../" class="brand" aria-label="Volver a Lumen">
+          <svg width="24" height="24" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="navGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#00C49F"/>
+                <stop offset="50%" stop-color="#60A5FA"/>
+                <stop offset="100%" stop-color="#00C49F"/>
+              </linearGradient>
+            </defs>
+            <path d="M 48 74 L 48 24 A 10 10 0 0 0 28 24 L 28 54 A 12 12 0 0 0 40 66 L 76 66 A 10 10 0 0 1 76 86 L 60 86 A 12 12 0 0 1 48 74 Z" stroke="url(#navGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Lumen</span>
+        </a>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <a href="./" class="brand-sec">Centro de Documentación</a>
+      </div>
+
+      <nav class="top-links" aria-label="Navegación principal">
+        <a href="../" class="top-link">Página principal</a>
+        <a href="./" class="top-link">Índice del manual</a>
+        <a href="../blog/" class="top-link">Simuladores y Blog</a>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="btn-search-trigger" id="btn-top-search" aria-label="Buscar en todo el manual">
+          <span>Buscar</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <a href="https://www.funcionif.co/lumen-demo/" class="btn-demo" data-track="guia_top_demo">Demo web</a>
+        <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="btn-play" data-track="guia_top_play">Google Play</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="docs-hero">
+    <div class="wrap docs-hero-grid">
+      <div>
+        <nav class="docs-breadcrumb" aria-label="Ruta de navegación">
+          <a href="../">Lumen</a>
+          <span>/</span>
+          <a href="./">Manual Android</a>
+          <span>/</span><span>Inicio del manual</span>
+        </nav>
+        <span class="docs-kicker">Centro de documentación oficial en 10 guías</span>
+        <h1>Manual completo de Lumen para Android y PC</h1>
+        <p>Explora pantalla por pantalla cada módulo, fórmula colombiana, ajuste de perfil y flujo práctico de Lumen. Usa el menú izquierdo para navegar las 10 guías o presiona Ctrl + K para buscar cualquier tema al instante.</p>
+        <div class="hero-meta-badges"><span class="hero-badge is-mint">10 guías especializadas</span><span class="hero-badge">Android v2.3.2 y Lumen en PC</span><span class="hero-badge">100% Local-First</span></div>
+      </div>
+
+      <div class="search-wrap">
+        <div class="search-box" role="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="docs-search" class="search-input" placeholder="Buscar en las 10 guías: aguja, keystore, 4x1000, fianza, DIAN, Lumi..." aria-label="Buscar en las 10 guías de Lumen">
+          <button type="button" id="docs-search-clear" class="search-clear">Limpiar</button>
+        </div>
+        <div id="docs-search-dropdown" class="search-dropdown" role="listbox" aria-label="Resultados en el manual"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mob-jump-bar">
+    <div class="wrap">
+      <select id="guia-mob-select" class="mob-jump-select" aria-label="Cambiar de guía"></select>
+    </div>
+  </div>
+
+  <div class="wrap docs-shell">
+    <aside class="docs-sidebar" id="guia-sidebar-nav" aria-label="Índice de las 10 guías"></aside>
+
+    <main class="docs-main" id="docs-main">
+      <section class="doc-section" id="bienvenida-60s" data-toc-title="1. Configuración en 60 segundos">
+        <div class="sec-head-row">
+          <span class="sec-eyebrow">1. Arranque Local-First</span>
+          <div class="meta-pills">
+            <span class="pill-mode is-essential">Activo desde el primer uso</span>
+            <span class="pill-route">Ruta: Asistente inicial y tarjeta Primeros pasos</span>
+          </div>
+        </div>
+        <h2>Qué es Lumen y cómo se configura en 60 segundos</h2>
+        <p>Lumen es una aplicación de finanzas personales, presupuesto, crédito, patrimonio y tributación colombiana para Android (con vista de escritorio en <strong>Lumen en PC</strong>) construida bajo arquitectura 100% local. No existe registro con correo en servidores propios, nunca te pide usuarios ni contraseñas bancarias y funciona completa incluso en modo avión.</p>
+
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">1</span>
+            <h4>Tu punto de partida y foco</h4>
+            <p>Indicas si vienes de Excel, de otra app, de notas o si empiezas de cero, y qué quieres ordenar primero (gastos diarios, tarjetas y deudas, presupuesto, ahorro o nómina). Con esa respuesta Lumen sugiere tu Nivel de Uso inicial y acomoda tus primeros bloques en el Resumen.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">2</span>
+            <h4>Primera cuenta sin inventar saldos</h4>
+            <p>Creas tu banco principal o efectivo. Si en ese momento no tienes a la mano el saldo exacto, déjalo vacío: la cuenta quedará marcada con el estado ámbar <strong>Definir saldo</strong> para que puedas empezar a anotar gastos ya mismo sin meter un cero falso en tu liquidez.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">3</span>
+            <h4>Presupuesto cuadrado al peso</h4>
+            <p>Escribes tu ingreso mensual estimado, eliges una meta rápida de ahorro (10%, 20% o 30%) y pulsas <em>Ver cómo se reparte</em>. Lumen distribuye tus 8 rubros base cuadrando la suma exacta al peso para que arranques con un margen diario real desde el minuto uno.</p>
+          </div>
+        </div>
+
+        <div class="callout-mint">
+          <strong>Tarjeta colapsable Primeros pasos (0 de 4) en Inicio:</strong> apenas terminas la bienvenida, arriba en tu Resumen aparece una guía corta con cuatro hitos de menos de un minuto cada uno: <strong>1.</strong> Definir el saldo real de tu cuenta principal, <strong>2.</strong> Registrar tu primer movimiento en <code>(+)</code>, <strong>3.</strong> Ajustar un tope o pago recurrente fijo, y <strong>4.</strong> Activar tu PIN o huella en la bóveda AES-256. Cada punto se tacha solo al cumplirse y al llegar a 4 de 4 la tarjeta se retira para dejarte toda la pantalla libre.
+        </div>
+      </section>
+
+      <section class="doc-section" id="mapa-navegacion" data-toc-title="2. Mapa de toda la interfaz">
+        <div class="sec-head-row">
+          <span class="sec-eyebrow">2. Dónde está cada herramienta</span>
+          <div class="meta-pills">
+            <span class="pill-mode is-essential">Navegación unificada</span>
+            <span class="pill-route">Cabecera, Barra inferior y Menú de 3 islas</span>
+          </div>
+        </div>
+        <h2>Mapa completo de navegación: Cabecera, Barra inferior y las 3 Islas del Menú</h2>
+        <p>Toda la interfaz de Lumen está dividida en cuatro zonas claras para que nunca tengas que buscar una función entre submenús escondidos:</p>
+
+        <div class="cards-2">
+          <div class="info-card">
+            <h4>1. Cabecera fija superior</h4>
+            <p>A la izquierda abre el <strong>Menú lateral</strong>. En el centro muestra tu <strong>Disponible Total</strong> (si configuraste Moneda Secundaria en Perfil, verás debajo su equivalencia automática en USD o EUR). A la derecha reúne tres controles: el <strong>Ojo de Modo Privacidad</strong> (oculta todo con <code>****</code>), la <strong>Campana de avisos</strong> y tu inicial o foto de <strong>Mi Perfil</strong>.</p>
+          </div>
+          <div class="info-card">
+            <h4>2. Barra flotante inferior</h4>
+            <p>Mantiene a un toque de pulgar las tres hojas continuas con periodo sincronizado (<strong>Resumen</strong>, <strong>Movimientos</strong> y <strong>Presupuesto</strong>), el acceso directo al copiloto <strong>Lumi</strong> y el botón central <code>(+)</code> para registrar cualquier gasto, ingreso, transferencia o foto de factura.</p>
+          </div>
+        </div>
+
+        <h3>Las 3 Islas editoriales del Menú lateral</h3>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Isla en el Menú lateral</th>
+                <th>Módulos que agrupa y qué resuelven</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Isla 1: Operación Frecuente</strong></td>
+                <td><strong>Cuentas</strong> (bancos, billeteras, remuneradas y divisas), <strong>Tarjetas de Crédito</strong>, grupo <strong>Deudas y Cobros</strong> (Préstamos, A Favor Me deben / Le debo y Planificador de Deudas), <strong>Pagos Recurrentes</strong> y grupo <strong>Ahorro</strong> (Bolsillos y Portafolio CDT / CDAT).</td>
+              </tr>
+              <tr>
+                <td><strong>Isla 2: Planeación y Patrimonio</strong></td>
+                <td><strong>Calendario Financiero</strong> (Calor, Flujo y Saldo a 60 días), <strong>Activos Fijos</strong> (bienes y agenda SOAT / Predial), acordeón de los <strong>10 Asesores Inteligentes</strong>, <strong>Gastos del Mes</strong> (por categoría, comercio y medio de pago), <strong>Salud Financiera (0 a 100)</strong>, <strong>Presupuesto</strong>, grupo de <strong>Configuración, Nómina y Radar DIAN</strong>, y <strong>Reportes y Gráficos</strong> (7 gráficas SVG, Matriz 12M, Hoja de Balance y PDF A4).</td>
+              </tr>
+              <tr>
+                <td><strong>Isla 3: Utilidades y Escritorio</strong></td>
+                <td><strong>Modo Viaje</strong> (presupuesto aislado hasta en 35 monedas), <strong>Lumen en PC</strong> (puente local cifrado por Wi-Fi o Hotspot), <strong>Papelera</strong> (restauración en cascada), <strong>Centro de Ayuda</strong>, Estado de Memoria, Reportar un Problema y documentos legales. Al pie del menú tienes siempre el indicador de tu <strong>Modo activo</strong> para cambiarlo en vivo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section" id="modos-progresivos" data-toc-title="3. Matriz de los 3 Modos de Uso">
+        <div class="sec-head-row">
+          <span class="sec-eyebrow">3. Divulgación progresiva sin pérdida de datos</span>
+          <div class="meta-pills">
+            <span class="pill-mode is-essential">Esencial</span>
+            <span class="pill-mode is-intermediate">Intermedio</span>
+            <span class="pill-mode is-expert">Experto</span>
+          </div>
+        </div>
+        <h2>Matriz completa: qué cambia entre Modo Esencial, Intermedio y Experto</h2>
+        <p>Cambiar de modo en <strong>Mi Perfil / Nivel de Uso</strong> (o desde el pie del Menú lateral) actúa únicamente como una capa visual instantánea: no recarga la aplicación, no recalcula de forma distinta tus saldos y jamás borra registros creados en un modo superior.</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Superficie o Módulo</th>
+                <th>Nivel 1: Esencial</th>
+                <th>Nivel 2: Intermedio</th>
+                <th>Nivel 3: Experto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Seguridad, Privacidad y Papelera</strong></td>
+                <td>Bóveda AES-256-GCM completa, PIN/Clave Maestra, huella, Modo Privacidad, bloqueo de capturas, respaldos <code>.lumen</code> y Papelera.</td>
+                <td>Exactamente el mismo blindaje completo.</td>
+                <td>Suma Restauración Selectiva por módulos, importación CSV, Paquete Contador <code>.lumen-csv</code> y Cierre de Año en IndexedDB.</td>
+              </tr>
+              <tr>
+                <td><strong>Resumen y Widgets</strong></td>
+                <td>Catálogo de hasta 6 bloques clave en Resumen y los 4 widgets nativos de Android en pantalla de inicio.</td>
+                <td>Amplía a 13 bloques en Resumen (suma Pulso del Día, Próximos 7 días en 1 toque, Hormiga, Calor y Mejor tarjeta hoy).</td>
+                <td>Habilita los 21 bloques completos (suma Proyección 30d, Nómina, CDT, Activos, Semáforo 4×1000 y Radar DIAN).</td>
+              </tr>
+              <tr>
+                <td><strong>Botón (+) y Captura Android</strong></td>
+                <td>Registro en 2 toques, calculadora, foto de recibo con lectura sin red, Captura rápida Android (Keystore y Compartir) y Espacio Hogar.</td>
+                <td>Suma movimientos programados/pendientes, división Split, Gasto Compartido, Reembolsos, Vueltos y Reglas automáticas.</td>
+                <td>Suma alerta preventiva de 4×1000 con botón <em>Máx.</em> (giro inverso), multimoneda avanzada y etiquetas forenses.</td>
+              </tr>
+              <tr>
+                <td><strong>Tarjetas, Préstamos y A Favor</strong></td>
+                <td>Creación rápida de tarjetas (solo cuánto debes hoy + guía corte vs. pago), préstamos simples y A Favor (Me deben / Le debo al 0%).</td>
+                <td>Suma barra bicolor <em>Este corte vs. Cuotas futuras</em>, abono o rediferido por compra individual, convenios de manejo y Abono Extra.</td>
+                <td>Suma tasas a 4 decimales, Cupos Rotativos y BNPL con Fianza + IVA 19%, créditos puente con tarjeta en A Favor y Planificador Avalancha con primas.</td>
+              </tr>
+              <tr>
+                <td><strong>Presupuesto, Calendario y Viajes</strong></td>
+                <td>Modo Rápido de tope global o límites base por categoría y meta de ahorro mensual.</td>
+                <td>Suma las 5 reglas guiadas, 4 escalas de tiempo, Aguja Hoy, contexto histórico, Recurrentes en doble vía, Super-Calendario y Modo Viaje.</td>
+                <td>Suma Rollover avanzado, Calibrador masivo por medianas, Macrogrupos, Modo Viaje multi-tramo grupal y Matriz Anual 12M.</td>
+              </tr>
+              <tr>
+                <td><strong>Salud (0-100), Asesores y Reportes</strong></td>
+                <td>Salud Financiera sobre 2 pilares (Flujo y Liquidez), 2 gráficas SVG (Flujo y Dona), Hoja de Balance y Resumen del Mes.</td>
+                <td>Salud sobre 3 pilares (+ Deuda), Percepción vs. Realidad, Fuga Silenciosa, Qué pasaría si, 4 gráficas SVG y asesores prácticos de tarjeta y cartera.</td>
+                <td>Salud sobre 4 pilares (+ Solvencia), los 10 Asesores completos (TIBC SFC, Banco A vs. B, Ruteador 4×1000), 7 gráficas SVG y Reporte PDF A4.</td>
+              </tr>
+              <tr>
+                <td><strong>Nómina Colombia y Radar DIAN</strong></td>
+                <td>Opera con parámetros internos seguros sin mostrar pantallas tributarias.</td>
+                <td>Configuración de salario neto mensual o quincenal base para alimentar Libre Seguro Hoy y Espacio Hogar.</td>
+                <td>Motor completo Nómina CO (Ordinario, Integral, Contratista ARL, Fuerza Pública, Ley 1393, Art. 383, Liquidación, 2026/2027, Dividendos y Radar DIAN).</td>
+              </tr>
+              <tr>
+                <td><strong>Copiloto Lumi 2.0 y Lumen en PC</strong></td>
+                <td>Consultas diarias, borradores por voz o texto, conexión a Lumen en PC y puente de 1 toque si preguntas algo de un modo superior.</td>
+                <td>Suma análisis de tarjetas, comercios, recurrentes, gasto hormiga y simulaciones de cuotas.</td>
+                <td>Habilita las 69+ habilidades declarativas, Causa Raíz, los 5 Arbitrajes A vs. B, anomalías 90d y Buscador Forense completo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section" id="ajustes-perfil" data-toc-title="4. Todas las subvistas de Mi Perfil">
+        <div class="sec-head-row">
+          <span class="sec-eyebrow">4. Configuración a fondo</span>
+          <div class="meta-pills">
+            <span class="pill-mode is-essential">Referencia interruptor por interruptor</span>
+            <span class="pill-route">Ruta: Avatar superior derecho (Mi Perfil)</span>
+          </div>
+        </div>
+        <h2>Guía completa de las subvistas de Mi Perfil interruptor por interruptor</h2>
+        <p>En <strong>Mi Perfil</strong> ajustas el comportamiento exacto de los motores matemáticos, visuales y de notificaciones de Lumen para que coincidan con tus bancos y tu forma de cobrar en Colombia:</p>
+
+        <div class="acc-stack">
+          <details class="doc-acc" open>
+            <summary><span>1. Personalización Visual, Estudio Armónico (WCAG AA) y Barra Inferior Liquid Glass</span><svg class="doc-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="doc-acc-body">
+              <p><strong>Temas de pantalla:</strong> elige entre <em>Automático</em> (sigue a Android), <em>Claro Editorial</em>, <em>Oscuro Pizarra</em> o <em>Negro Puro AMOLED</em> (apaga píxeles negros para ahorrar batería).</p>
+              <p><strong>Estudio Armónico de Color (Harmony Studio):</strong> al cambiar el color de acento o el tono de tu tarjeta principal, Lumen verifica automáticamente el contraste bajo norma <strong>WCAG AA</strong> para que ningún número ni texto pierda legibilidad en ninguno de los temas.</p>
+              <p><strong>Barra Inferior Liquid Glass y Monogramas:</strong> personaliza el acabado translúcido, nivel de desenfoque y tinte de la barra de navegación inferior; asigna monogramas vectoriales de 30 bancos y billeteras, 24 íconos SVG para categorías, foto o inicial de perfil y activa o pausa las animaciones fluidas.</p>
+            </div>
+          </details>
+
+          <details class="doc-acc">
+            <summary><span>2. Cuentas y Presupuesto (Ciclo 1 al 28, inicio de semana, captura limpia y comercios)</span><svg class="doc-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="doc-acc-body">
+              <p><strong>Día de inicio de ciclo (1 al 28) e inicio de semana:</strong> si te pagan los días 15, 20 o 25, haz que tu mes presupuestal arranque ese mismo día (todas las escalas, el arrastre y tu Libre Seguro Hoy se calculan sobre tu ciclo real). También eliges si tus gráficas semanales arrancan en <em>Lunes</em> o en <em>Domingo</em>.</p>
+              <p><strong>Comportamiento de pendientes y del botón (+):</strong> decide si los movimientos guardados como <em>Pendientes</em> descuentan de inmediato el cupo de tu presupuesto, define en qué pestaña abre el botón <code>(+)</code>, activa que el cursor salte directo a digitar el monto al abrir <code>(+)</code> y limpia o edita la memoria local de comercios autocompletados.</p>
+            </div>
+          </details>
+
+          <details class="doc-acc">
+            <summary><span>3. Opciones de Cálculo (Amortización de tarjetas, 1 cuota 0%, CDT 360/365, 4×1000 e inflación)</span><svg class="doc-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="doc-acc-body">
+              <p><strong>Reglas de tarjetas de crédito:</strong> fija el método por defecto de tus plásticos entre <em>Abono fijo a capital (Alemán)</em> o <em>Cuota fija (Francés)</em>, define si las compras diferidas a <strong>1 cuota</strong> tienen 0% de interés corriente, y elige cómo distribuir un abono general a tarjeta cuando no seleccionas una compra puntual.</p>
+              <p><strong>Renta fija, 4×1000 e inflación:</strong> selecciona la base anual por defecto para nuevos CDTs (<em>360 días comercial</em> o <em>365 días calendario</em>), el criterio de redondeo del impuesto 4×1000 para empatar al centavo con tu banco, y el porcentaje de inflación anual de referencia para proyecciones de valor real.</p>
+            </div>
+          </details>
+
+          <details class="doc-acc">
+            <summary><span>4. Formato de Moneda, Abreviaturas (k / M), Aviso de nuevo saldo y TRM Multidivisa</span><svg class="doc-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="doc-acc-body">
+              <p><strong>Presentación numérica:</strong> controla si deseas ver u ocultar centavos/decimales, cómo mostrar saldos negativos, cuándo usar cifras compactas (<code>k</code> para miles y <code>M</code> para millones) en tarjetas pequeñas, y activa o apaga el aviso discreto de <em>Nuevo saldo resultante</em> al guardar un movimiento.</p>
+              <p><strong>Moneda Secundaria y tasas TRM:</strong> activa una divisa secundaria (USD o EUR) para ver la conversión viva debajo de tu Disponible Total. Puedes editar manualmente las tasas de cambio para trabajar 100% en modo avión o pulsar el botón manual de sincronización pública de tasas de referencia.</p>
+            </div>
+          </details>
+
+          <details class="doc-acc">
+            <summary><span>5. Alertas y Calendario (Canales Android, días de aviso, privacidad en bloqueo y sobrecupo)</span><svg class="doc-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="doc-acc-body">
+              <p><strong>Dos canales nativos independientes:</strong> controla por separado las alertas de <em>Vencimientos y Pagos</em> (eligiendo hora y anticipación desde 10 días antes hasta el mismo día para recurrentes, cortes y pagos de tarjetas) y el <em>Recordatorio Diario</em> (que solo suena en la noche si ese día aún no has registrado movimientos).</p>
+              <p><strong>Privacidad en pantalla bloqueada y umbrales:</strong> elige entre <em>Discreto en pantalla bloqueada</em>, <em>Ocultar montos siempre con asteriscos</em> o <em>Detalle completo</em>. Además, ajusta los avisos de presupuesto (80% y 100%) y el porcentaje de alerta por consumo alto de cupo o sobrecupo en tarjetas de crédito.</p>
+            </div>
+          </details>
+
+          <details class="doc-acc">
+            <summary><span>6. Ajustes del Copiloto Lumi, Estado de Memoria (5.120 KB) y Reportar un Problema</span><svg class="doc-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="doc-acc-body">
+              <p><strong>Mi Perfil / Copiloto Lumi:</strong> elige si Lumi abre en vista <em>Foco</em> o <em>Hilo</em>, activa o apaga micrográficos SVG en las respuestas, entrada y lectura por voz, el interruptor <em>Preparar borradores</em> (si lo apagas, Lumi pasa a modo 100% consultivo sin armar pre-registros), <em>Borrar conversación al cerrar</em> y el gestor de <em>Alias personalizados</em>.</p>
+              <p><strong>Estado de Memoria y Soporte:</strong> en el Centro de Ayuda puedes auditar cuántos kilobytes ocupan tus registros frente al margen de <code>5.120 KB</code> de almacenamiento rápido y cuánto ocupan tus fotos y cierres en <code>IndexedDB</code>, o abrir <em>Reportar un Problema</em> para copiar un diagnóstico técnico sin saldos y escribirnos por correo o WhatsApp oficial.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="doc-section" id="checklist-dia1" data-toc-title="5. Checklist interactivo de Día 1">
+        <div class="sec-head-row">
+          <span class="sec-eyebrow">5. Lista de verificación práctica</span>
+          <div class="meta-pills">
+            <span class="pill-mode is-essential">Progreso guardado en tu navegador</span>
+          </div>
+        </div>
+        <h2>Lista de verificación: Configuración ideal de Día 1</h2>
+        <p>Marca cada paso a medida que lo completes en tu teléfono Android (tu avance queda guardado localmente en esta guía):</p>
+
+        <div class="checklist-box" data-checklist-id="dia1">
+          <div class="checklist-head">
+            <h4>Los 6 pasos recomendados al instalar Lumen</h4>
+            <div class="checklist-status">
+              <span data-checklist-count>0 de 6 completados</span>
+              <button type="button" class="checklist-reset" data-checklist-reset>Reiniciar</button>
+            </div>
+          </div>
+          <div class="checklist-items">
+            <label class="check-row"><input type="checkbox"><span><strong>1. Elegir tu Nivel de Uso inicial:</strong> arranca en Esencial si buscas rapidez diaria, Intermedio si manejas tarjetas a cuotas y recurrentes, o Experto si vas a usar Nómina CO, 4×1000 y Radar DIAN.</span></label>
+            <label class="check-row"><input type="checkbox"><span><strong>2. Crear tus cuentas reales y agrupar por banco:</strong> registra tus bancos, billeteras y efectivo, marca tu cuenta principal, activa <em>Agrupar por banco</em> y señala cuál es tu única cuenta exenta de 350 UVT.</span></label>
+            <label class="check-row"><input type="checkbox"><span><strong>3. Registrar tarjetas de crédito y préstamos vigentes:</strong> indica saldo actual, día de corte, fecha límite de pago y meta de exoneración de cuota de manejo si tu plástico la tiene.</span></label>
+            <label class="check-row"><input type="checkbox"><span><strong>4. Configurar tu ingreso (o Mi Salario) y Pagos Recurrentes:</strong> deja agendados arriendo, servicios, administración y suscripciones para que Libre Seguro Hoy los reserve automáticamente.</span></label>
+            <label class="check-row"><input type="checkbox"><span><strong>5. Revisar tus topes de Presupuesto y tu Meta de Ahorro:</strong> verifica los límites en pesos o porcentajes y elige el día de inicio de tu ciclo mensual (del 1 al 28).</span></label>
+            <label class="check-row"><input type="checkbox"><span><strong>6. Activar tu Bóveda AES-256 y guardar tu código IF-XXXX-XX:</strong> crea tu PIN o huella en <em>Mi Perfil / Seguridad y PIN</em> y anota fuera del celular tu código local de emergencia.</span></label>
+          </div>
+        </div>
+
+        <h3>Sigue por aquí: explora las 10 guías especializadas del manual</h3>
+        <div class="hub-grid">
+          <a class="hub-card" href="./tablero-y-widgets/">
+            <div>
+              <span class="hub-card-kicker">Guía 2</span>
+              <h4>Resumen, Libre Seguro Hoy y Widgets (21 Bento + 4 Android)</h4>
+              <p>Anatomía pieza por pieza de la pantalla de Inicio, fórmula exacta del margen diario y todos los widgets.</p>
+            </div>
+            <span class="hub-card-open">Abrir guía 2</span>
+          </a>
+          <a class="hub-card" href="./registro-captura-y-reglas/">
+            <div>
+              <span class="hub-card-kicker">Guía 3</span>
+              <h4>Botón (+), Captura en Android y Reglas</h4>
+              <p>Las 7 capas del formulario (+), fotos sin internet, Splits, Android Keystore, Compartir y Reglas con probador.</p>
+            </div>
+            <span class="hub-card-open">Abrir guía 3</span>
+          </a>
+          <a class="hub-card" href="./movimientos-cuentas-y-4x1000/">
+            <div>
+              <span class="hub-card-kicker">Guía 4</span>
+              <h4>Movimientos (5 Vistas), Cuentas Pro y 4×1000</h4>
+              <p>Conciliación Tap-to-Clear, extractos, Papelera en cascada, Cuentas Remuneradas (% E.A.), divisas y topes UVT.</p>
+            </div>
+            <span class="hub-card-open">Abrir guía 4</span>
+          </a>
+          <a class="hub-card" href="./presupuesto-calendario-y-viajes/">
+            <div>
+              <span class="hub-card-kicker">Guía 5</span>
+              <h4>Presupuesto Vivo, Calendario 60d, Recurrentes y Viajes</h4>
+              <p>4 escalas de tiempo, Aguja Hoy, las 5 reglas (Piso y Capas), Gastos por comercio, Auto-Pago y Modo Viaje en 35 monedas.</p>
+            </div>
+            <span class="hub-card-open">Abrir guía 5</span>
+          </a>
+          <a class="hub-card" href="./espacio-hogar-pareja/">
+            <div>
+              <span class="hub-card-kicker">Guía 6</span>
+              <h4>Espacio Hogar y Finanzas en Pareja</h4>
+              <p>Los 5 esquemas de reparto, salario neto real, modo Sorpresa, uso en 1 o 2 celulares (.lumen-pack) y Saldar mes.</p>
+            </div>
+            <span class="hub-card-open">Abrir guía 6</span>
+          </a>
+          <a class="hub-card" href="./tarjetas-prestamos-y-a-favor/">
+            <div>
+              <span class="hub-card-kicker">Guía 7</span>
+              <h4>Tarjetas por Compra, Préstamos, BNPL y A Favor</h4>
+              <p>Corte vs. pago, abono/rediferido por compra, BNPL con fianza + IVA 19% y los 3 tipos de cobros en A Favor.</p>
+            </div>
+            <span class="hub-card-open">Abrir guía 7</span>
+          </a>
+          <a class="hub-card" href="./asesores-patrimonio-y-reportes/">
+            <div>
+              <span class="hub-card-kicker">Guía 8</span>
+              <h4>10 Asesores, Salud (0-100), CDT, Activos y Reportes PDF</h4>
+              <p>Cada uno de los 10 simuladores, Fuga Silenciosa, Qué pasaría si, Bolsillos, CDT, SOAT/Predial, Matriz 12M y PDF A4.</p>
+            </div>
+            <span class="hub-card-open">Abrir guía 8</span>
+          </a>
+          <a class="hub-card" href="./nomina-colombia-y-dian/">
+            <div>
+              <span class="hub-card-kicker">Guía 9</span>
+              <h4>Nómina Colombiana (2026 y 2027), Liquidación y DIAN</h4>
+              <p>Ordinario, Integral, Contratista ARL, Ley 1393, Art. 383, Vacaciones, Ley 52/1975, Reforma 2027, Dividendos y Contador.</p>
+            </div>
+            <span class="hub-card-open">Abrir guía 9</span>
+          </a>
+          <a class="hub-card" href="./lumi-pc-seguridad-y-glosario/">
+            <div>
+              <span class="hub-card-kicker">Guía 10</span>
+              <h4>Copiloto Lumi 2.0 (Catálogo), Lumen en PC, Bóveda y Glosario</h4>
+              <p>Qué preguntarle a Lumi en sus 69+ habilidades y arbitrajes, escritorio por Wi-Fi/Hotspot, 4 respaldos y 30 definiciones.</p>
+            </div>
+            <span class="hub-card-open">Abrir guía 10</span>
+          </a>
+        </div>
+      </section>
+
+      <nav class="pager-nav" id="guia-pager" aria-label="Navegación entre guías"></nav>
+
+      <section class="docs-cta" aria-label="Descargar o probar Lumen">
+        <div>
+          <h3>Pruébalo hoy con tus propios números</h3>
+          <p>Abre la demo interactiva en tu navegador sin registrarte o descarga Lumen para Android en Google Play con un solo pago vitalicio.</p>
+        </div>
+        <div class="docs-cta-btns">
+          <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="cta-mint" data-track="guia_bottom_play">Descargar en Google Play</a>
+          <a href="https://www.funcionif.co/lumen-demo/" class="cta-outline" data-track="guia_bottom_demo">Abrir Demo Interactiva</a>
+        </div>
+      </section>
+    </main>
+
+    <aside class="docs-toc" aria-label="Secciones de esta guía">
+      <div class="toc-box">
+        <span class="side-title">En esta página</span>
+        <ul class="toc-links" id="guia-toc-list"></ul>
+
+        <div class="toc-card">
+          <strong>Simuladores gratuitos</strong>
+          Calcula tu salario 2026 vs. 2027, 4×1000, presupuesto mensual o fondo de emergencia sin registro.
+          <a href="../blog/">Abrir calculadoras</a>
+        </div>
+
+        <div class="toc-card" style="margin-top:12px;">
+          <strong>Soporte directo en Colombia</strong>
+          Escríbenos a soporte@funcionif.co o por nuestro canal oficial de WhatsApp.
+          <a href="mailto:soporte@funcionif.co">Contactar soporte</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <div class="footer-left">
+        <svg width="18" height="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="footGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#00C49F"/>
+              <stop offset="50%" stop-color="#0033AA"/>
+              <stop offset="100%" stop-color="#00C49F"/>
+            </linearGradient>
+          </defs>
+          <path d="M 48 74 L 48 24 A 10 10 0 0 0 28 24 L 28 54 A 12 12 0 0 0 40 66 L 76 66 A 10 10 0 0 1 76 86 L 60 86 A 12 12 0 0 1 48 74 Z" stroke="url(#footGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Lumen - Finanzas Personales por Función IF</span>
+      </div>
+
+      <nav class="footer-links" aria-label="Enlaces legales y navegación">
+        <a href="../">Inicio</a>
+        <a href="./">Manual</a>
+        <a href="../blog/">Blog</a>
+        <a href="../privacidad.html">Privacidad</a>
+        <a href="../terminos.html">Términos</a>
+        <a href="mailto:soporte@funcionif.co">soporte@funcionif.co</a>
+        <a href="https://wa.me/message/6YGAFROB344VI1" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

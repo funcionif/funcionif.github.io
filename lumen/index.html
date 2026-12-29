@@ -56,7 +56,7 @@
           "Lumen en PC"
         ],
         "applicationCategory": "FinanceApplication",
-        "operatingSystem": "Android, Windows, macOS, Linux (vista local en navegador)",
+        "operatingSystem": "Android, Windows (Lumen en PC en navegador local)",
         "inLanguage": "es-CO",
         "url": "https://www.funcionif.co/lumen/",
         "downloadUrl": "https://play.google.com/store/apps/details?id=com.funcionif.lumen",
@@ -66,7 +66,7 @@
           "https://www.funcionif.co/lumen/img/Lumen2.png",
           "https://www.funcionif.co/lumen/img/Lumen10.png"
         ],
-        "description": "Aplicación y software de finanzas personales en Colombia 100% sin conexión y con bóveda cifrada AES-256. Permite controlar ingresos y gastos diarios, crear presupuesto personal o familiar, ahorrar dinero con metas, planificar salida de deudas, dividir gastos de viaje y calcular nómina colombiana.",
+        "description": "Aplicación de finanzas personales en Colombia para Android y software de finanzas personales en PC con captura local (Android Keystore), Espacio Hogar y Pareja, presupuesto personal y familiar, metas de ahorro, tarjetas y nómina colombiana. 100% sin conexión y pago único.",
         "featureList": [
           "Control de ingresos y gastos diarios sin conexión",
           "Presupuesto personal y familiar por categorías, porcentaje o tope global",
@@ -87,7 +87,8 @@
         },
         "publisher": {
           "@id": "https://www.funcionif.co/#organization"
-        }
+        },
+        "softwareVersion": "2.3.2"
       },
       {
         "@type": "FAQPage",
@@ -95,10 +96,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "¿Lumen se conecta a mi banco o pide claves bancarias?",
+            "name": "¿Lumen se conecta a mi banco, pide claves o entra a mi correo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Nunca entregas usuarios ni contraseñas bancarias. Registras tus ingresos y gastos diarios en segundos, tomas foto a tus facturas para leer sus datos sin internet o pegas el texto de una alerta bancaria de forma 100% local."
+              "text": "No. Nunca entregas usuarios, contraseñas bancarias ni permisos de lectura sobre tu correo personal. En Android puedes anotar en dos toques, usar lectura de facturas con cámara sin internet, enviar comprobantes desde el menú Compartir o activar el lector local opcional de notificaciones cifrado en tu propio teléfono."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona la captura automática de alertas bancarias en Android sin servidores?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Viene apagada de fábrica. Si decides activarla en Mi Perfil, Captura rápida móvil, Lumen detecta en tu teléfono únicamente notificaciones financieras con monto (bancos y billeteras en Colombia, pagos sin contacto, SMS o avisos de correo) y descarta al instante chats personales y códigos de seguridad. Si tu bóveda está cerrada, guarda los borradores cifrados en Android Keystore hasta que abras la app y los confirmes en Capturas por confirmar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona Espacio Hogar y Pareja en Android sin cuentas en la nube?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Te permite llevar los gastos de la casa en 1 celular o entre 2 celulares Android con paquetes .lumen-pack protegidos con contraseña. Eliges entre 5 formas de reparto (50/50, proporcional a tu salario neto de Nómina CO, porcentaje a medida, fondo fijo o solo visibilidad), ocultas regalos con la opción Sorpresa y cierras el mes como reembolso sin inflar tus ingresos ante la DIAN."
             }
           },
           {
@@ -106,7 +123,7 @@
             "name": "¿Cómo hacer un presupuesto personal o familiar con Lumen?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "En Lumen creas tu presupuesto mensual personal o familiar en tres pasos: registras tus ingresos (o tu nómina colombiana), defines topes por categoría, porcentaje o límite global, y el panel Libre Seguro Hoy te muestra cuánto puedes gastar cada día sin descuadrar tus pagos fijos."
+              "text": "En Lumen armas tu presupuesto mensual personal o familiar en menos de un minuto: registras tus ingresos (o tu nómina colombiana), defines topes en pesos o porcentajes guiándote con el gasto del mes pasado y tu promedio reciente, y el panel Libre Seguro Hoy calcula cuánto puedes gastar cada día sin tocar tus pagos fijos."
             }
           },
           {
@@ -114,47 +131,39 @@
             "name": "¿Cómo ahorrar dinero y organizar metas de ahorro cada mes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Para empezar a ahorrar con constancia, Lumen te permite fijar una meta de ahorro mensual, separar dinero en bolsillos con objetivo, construir tu fondo de emergencia de 1, 3 y 6 meses y proyectar rendimientos netos de CDT y cuentas remuneradas en Colombia."
+              "text": "Fijas una meta de ahorro mensual, separas plata en bolsillos con objetivo, armas tu fondo de emergencia de 1, 3 y 6 meses sobre tus gastos básicos y proyectas rendimientos reales de cuentas remuneradas y CDT/CDAT en Colombia."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Cómo administrar mi dinero y controlar ingresos y gastos diarios sin enredos?",
+            "name": "¿Cómo administrar mi dinero si busco una app para organizar mis finanzas y una app para llevar mis cuentas sin enredos?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Empieza en Modo Esencial para llevar un registro de gastos personales limpio sin pantallas técnicas. Anotas compras en dos toques con calculadora integrada, ves tus vencimientos en el calendario de flujo y consultas a Lumi para conocer tu margen diario hasta la próxima quincena."
+              "text": "Empiezas en Modo Esencial para ver solo lo necesario. Anotas desde los 4 widgets de inicio en Android, automatizas comercios frecuentes con tus Reglas de clasificación y le pides a Lumi consejos para organizar mis finanzas según tus movimientos reales, incluso sin señal."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Cómo pagar mis deudas más rápido y mejorar mi salud financiera personal?",
+            "name": "¿Cómo pagar mis deudas más rápido y controlar compras a cuotas en tarjetas?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Lumen reúne tarjetas de crédito, préstamos, libranzas y cupos rotativos en un planificador que compara los métodos Avalancha, Híbrido y Bola de Nieve, simula abonos extra o compra de cartera y evalúa tu salud financiera personal de 0 a 100 para construir hábitos financieros saludables."
+              "text": "En tarjetas de crédito ves por separado lo de este corte frente a las cuotas futuras y puedes abonar a capital o cambiar el plazo de una compra puntual. Además, el planificador compara los métodos Avalancha, Híbrido y Bola de Nieve, simula compra de cartera y mide tu salud financiera personal de 0 a 100."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Sirve como aplicación para compartir o dividir gastos en pareja o de viaje?",
+            "name": "¿Es un pago único en Google Play o suscripción mensual?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. Incluye división de recibos (Split), seguimiento de cuentas por cobrar y Modo Viaje con presupuesto independiente en COP, USD o EUR para compartir y dividir gastos en pareja, familia o grupo sin perder claridad sobre tu saldo personal."
+              "text": "Es un solo pago vitalicio en Google Play Store, sin mensualidades ni límite de registros. Por lanzamiento tiene 50% de descuento en $14.900 COP (precio regular $29.900 COP) hasta el 5 de enero de 2027. Incluye todos los módulos, Espacio Hogar, los 4 widgets nativos, Lumen en PC y Lumi 2.0 sin anuncios."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Es un pago único o suscripción mensual?",
+            "name": "¿Cómo conecto mi celular Android con Lumen en PC sin servidores en la nube?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Mientras otras aplicaciones financieras te cobran mensualidades recurrentes, en Lumen accedes a todo con un solo pago vitalicio en Google Play Store. Por lanzamiento está al 50% OFF en $14.900 COP (precio regular $29.900 COP) hasta el 5 de enero de 2027. Incluye todos los módulos, los 4 widgets nativos, Lumen en PC y Lumi sin anuncios."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cómo funciona el software Lumen en PC sin servidores en la nube?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Desde la app en Android activas Lumen en PC para abrir una conexión directa en tu red Wi-Fi o Hotspot, escribes en el navegador del computador la dirección local que te muestra el teléfono y confirmas con un código temporal de 6 dígitos. Tus datos se desencriptan solo en memoria RAM mientras la sesión está activa y, al desconectar, quedan cero rastros en el disco del PC."
+              "text": "Desde Lumen en tu Android tocas Activar Lumen en PC usando tu red Wi-Fi o la zona Wi-Fi portátil del mismo teléfono (incluso sin datos móviles), escaneas el código QR o abres la dirección local en el navegador del computador e ingresas el código temporal de 6 dígitos. Todo viaja cifrado entre tus dos equipos y, al desconectar, quedan cero datos guardados en el computador."
             }
           },
           {
@@ -162,15 +171,15 @@
             "name": "¿Funciona realmente como app de finanzas personales sin internet?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. Toda la aplicación, incluyendo Lumi, presupuesto, nómina colombiana, tarjetas, lectura de facturas, gráficas y respaldos, trabaja 100% sin conexión e incluso en modo avión. Solo consulta internet si pides actualizar tasas oficiales de cambio de forma manual."
+              "text": "Sí. Toda la aplicación funciona 100% sin conexión e incluso en modo avión, incluyendo Lumi 2.0, presupuesto, Espacio Hogar, nómina colombiana, tarjetas, lectura de facturas con foto, gráficas y copias de seguridad. Solo usa internet si tocas manualmente el botón para actualizar tasas oficiales de referencia."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Cómo paso mis cuentas y datos si cambio de teléfono?",
+            "name": "¿Cómo paso mis cuentas y datos si cambio de teléfono Android?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Exportas un archivo de respaldo cifrado (.lumen) protegido con tu propia contraseña, lo guardas donde prefieras y lo restauras completo en tu nuevo celular, conservando cuentas, presupuesto, historial y comprobantes."
+              "text": "Exportas una copia cifrada (.lumen) protegida con tu propia contraseña (incluye cuentas, presupuesto, reglas, Espacio Hogar y fotos de facturas), la guardas donde prefieras y la restauras completa en tu nuevo Android en segundos."
             }
           }
         ]
@@ -2168,6 +2177,653 @@
     @media (min-width: 961px) {
       .nav-blog-mob { display: none; }
     }
+    /* === LUMEN_ANDROID_V232_CSS_START === */
+    .android-capture-card {
+      border-radius: var(--radius-lg, 24px);
+      background: var(--surface, #F4F7FB);
+      border: 1px solid var(--line, #E2E8F0);
+      padding: 38px 40px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .ac-eyebrow,
+    .compare-eyebrow,
+    .tools-eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.70rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--sapphire, #0033AA);
+    }
+    .ac-copy h3 {
+      margin: 0 0 10px 0;
+      font-size: clamp(1.42rem, 2.4vw, 1.92rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.14;
+      color: var(--ink, #0B0F19);
+    }
+    .ac-lead {
+      margin: 0 0 20px 0;
+      font-size: 0.90rem;
+      line-height: 1.58;
+      color: var(--ink-2, #475569);
+    }
+    .ac-channels {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .ac-chan {
+      background: var(--white, #FFFFFF);
+      border: 1px solid var(--line, #E2E8F0);
+      border-radius: 16px;
+      padding: 15px 16px;
+    }
+    .ac-chan-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      color: var(--sapphire, #0033AA);
+    }
+    .ac-chan-head strong {
+      font-size: 0.83rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink, #0B0F19);
+    }
+    .ac-chan p {
+      margin: 0;
+      font-size: 0.79rem;
+      line-height: 1.5;
+      color: var(--ink-2, #475569);
+    }
+    .ac-tray-card {
+      background: var(--white, #FFFFFF);
+      border: 1px solid rgba(0, 51, 170, 0.14);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 18px 42px rgba(11, 15, 25, 0.07);
+    }
+    .ac-tray-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line, #E2E8F0);
+    }
+    .ac-tray-kicker {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #047857;
+      margin-bottom: 3px;
+    }
+    .ac-tray-top h4 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink, #0B0F19);
+    }
+    .ac-keystore-tag {
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: #0B0F19;
+      color: #7CF2D8;
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .ac-draft-item {
+      background: var(--surface, #F8FAFC);
+      border: 1px solid var(--line, #E2E8F0);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 11px;
+    }
+    .ac-draft-main {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+    .ac-draft-main strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink, #0B0F19);
+    }
+    .ac-draft-source {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-2, #64748B);
+      margin-top: 2px;
+    }
+    .ac-draft-amt {
+      font-size: 0.90rem;
+      font-weight: 800;
+      color: var(--ink, #0B0F19);
+      white-space: nowrap;
+    }
+    .ac-draft-reason {
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(0, 51, 170, 0.06);
+      color: var(--sapphire, #0033AA);
+      font-size: 0.73rem;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+    .ac-draft-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+    .ac-btn-ghost,
+    .ac-btn-ok {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.71rem;
+      font-weight: 800;
+    }
+    .ac-btn-ghost {
+      background: var(--white, #FFFFFF);
+      border: 1px solid var(--line, #CBD5E1);
+      color: var(--ink-2, #475569);
+    }
+    .ac-btn-ok {
+      background: #0033AA;
+      color: #FFFFFF;
+    }
+    .ac-tray-foot {
+      margin: 10px 0 0 0;
+      font-size: 0.73rem;
+      line-height: 1.48;
+      color: var(--ink-2, #475569);
+    }
+
+    /* ESPACIO HOGAR Y PAREJA */
+    .hogar-bento-card {
+      border-radius: var(--radius-lg, 24px);
+      background: linear-gradient(140deg, #071946 0%, #0033AA 100%);
+      color: #FFFFFF;
+      padding: 38px 40px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 22px 48px rgba(0, 51, 170, 0.16);
+    }
+    .hb-eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.70rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #7CF2D8;
+    }
+    .hb-copy h3 {
+      margin: 0 0 10px 0;
+      font-size: clamp(1.42rem, 2.4vw, 1.92rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.14;
+      color: #FFFFFF;
+    }
+    .hb-lead {
+      margin: 0 0 16px 0;
+      font-size: 0.90rem;
+      line-height: 1.58;
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .hb-schemes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .hb-scheme {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .hb-scheme.is-mint {
+      background: rgba(0, 196, 159, 0.20);
+      border-color: rgba(124, 242, 216, 0.48);
+      color: #7CF2D8;
+    }
+    .hb-points {
+      display: grid;
+      gap: 9px;
+    }
+    .hb-point {
+      background: rgba(11, 15, 25, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 11px 14px;
+      font-size: 0.80rem;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .hb-point strong {
+      color: #FFFFFF;
+      margin-right: 4px;
+    }
+    .hb-panel {
+      background: #0B0F19;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 44px rgba(5, 8, 16, 0.36);
+    }
+    .hb-panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 15px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hb-panel-kicker {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7CF2D8;
+      margin-bottom: 4px;
+    }
+    .hb-panel-head h4 {
+      margin: 0;
+      font-size: 1.0rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .hb-total-badge {
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+    .hb-bars {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .hb-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.77rem;
+      margin-bottom: 6px;
+    }
+    .hb-bar-meta strong { color: #FFFFFF; }
+    .hb-bar-meta span { color: rgba(255, 255, 255, 0.72); }
+    .hb-track {
+      height: 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+    .hb-fill {
+      display: block;
+      height: 100%;
+      border-radius: 6px;
+    }
+    .hb-fill.is-you { background: #00C49F; }
+    .hb-fill.is-partner { background: #60A5FA; }
+    .hb-settle-box {
+      background: rgba(0, 196, 159, 0.12);
+      border: 1px solid rgba(0, 196, 159, 0.34);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hb-settle-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7CF2D8;
+      margin-bottom: 3px;
+    }
+    .hb-settle-box strong {
+      font-size: 0.90rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .hb-dian-tag {
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(11, 15, 25, 0.65);
+      border: 1px solid rgba(124, 242, 216, 0.35);
+      color: #7CF2D8;
+      font-size: 0.69rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* COMPARATIVA PAGO UNICO VS SUSCRIPCION EN NUBE */
+    .compare-band {
+      padding: 82px 0 32px 0;
+    }
+    .compare-head {
+      max-width: 760px;
+      margin: 0 auto 34px auto;
+      text-align: center;
+    }
+    .compare-head h2 {
+      margin: 0 0 10px 0;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--ink, #0B0F19);
+    }
+    .compare-head p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-2, #475569);
+      line-height: 1.56;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .compare-col {
+      border-radius: var(--radius-lg, 24px);
+      padding: 32px 34px;
+      display: flex;
+      flex-direction: column;
+    }
+    .compare-col.is-cloud {
+      background: var(--surface, #F4F7FB);
+      border: 1px solid var(--line, #E2E8F0);
+    }
+    .compare-col.is-lumen {
+      background: var(--white, #FFFFFF);
+      border: 2px solid var(--sapphire, #0033AA);
+      box-shadow: 0 20px 48px rgba(0, 51, 170, 0.08);
+    }
+    .compare-col-head {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line, #E2E8F0);
+    }
+    .compare-tag {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.07);
+      color: var(--ink-2, #475569);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .compare-tag.is-mint {
+      background: rgba(0, 51, 170, 0.09);
+      color: var(--sapphire, #0033AA);
+    }
+    .compare-col-head h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink, #0B0F19);
+    }
+    .compare-price-note {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-2, #475569);
+    }
+    .compare-col.is-lumen .compare-price-note strong {
+      color: #047857;
+    }
+    .compare-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .compare-list li {
+      position: relative;
+      padding-left: 24px;
+    }
+    .compare-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+    }
+    .compare-col.is-cloud .compare-list li::before {
+      background: #CBD5E1;
+    }
+    .compare-col.is-lumen .compare-list li::before {
+      background: #00C49F;
+    }
+    .compare-list strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink, #0B0F19);
+      margin-bottom: 2px;
+    }
+    .compare-list span {
+      display: block;
+      font-size: 0.81rem;
+      line-height: 1.5;
+      color: var(--ink-2, #475569);
+    }
+    .compare-list code {
+      font-size: 0.76rem;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface, #F1F5F9);
+      color: var(--ink, #0B0F19);
+    }
+
+    /* PUENTE A SIMULADORES GRATUITOS DEL BLOG */
+    .tools-band {
+      padding: 28px 0 64px 0;
+    }
+    .tools-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tools-head h2 {
+      margin: 0 0 8px 0;
+      font-size: clamp(1.48rem, 2.6vw, 2.0rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ink, #0B0F19);
+    }
+    .tools-head p {
+      margin: 0;
+      max-width: 620px;
+      font-size: 0.90rem;
+      color: var(--ink-2, #475569);
+      line-height: 1.54;
+    }
+    .tools-all-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--surface, #F4F7FB);
+      border: 1px solid var(--line, #E2E8F0);
+      color: var(--sapphire, #0033AA);
+      font-size: 0.83rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .tools-all-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--sapphire, #0033AA);
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .tool-link-card {
+      border-radius: 18px;
+      background: var(--surface, #F4F7FB);
+      border: 1px solid var(--line, #E2E8F0);
+      padding: 22px 20px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.25s var(--ease-apple, ease), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 51, 170, 0.32);
+      box-shadow: 0 14px 32px rgba(11, 15, 25, 0.06);
+    }
+    .tool-kicker {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sapphire, #0033AA);
+      margin-bottom: 6px;
+    }
+    .tool-link-card h3 {
+      margin: 0 0 7px 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+      color: var(--ink, #0B0F19);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.80rem;
+      line-height: 1.5;
+      color: var(--ink-2, #475569);
+    }
+    .tool-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--sapphire, #0033AA);
+    }
+
+    @media (max-width: 960px) {
+      .android-capture-card,
+      .hogar-bento-card,
+      .compare-grid {
+        grid-template-columns: 1fr;
+        padding: 26px 22px;
+      }
+      .compare-grid {
+        padding: 0;
+      }
+      .compare-col {
+        padding: 26px 22px;
+      }
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .ac-channels,
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* === LUMEN_ANDROID_V232_CSS_END === */
+
+    /* === LUMEN_LANDING_MOBILE_FIX_START === */
+    html, body { overflow-x: clip; }
+    code { overflow-wrap: anywhere; word-break: break-word; }
+    @media (max-width: 640px) {
+      .topbar-actions { gap: 8px; }
+      .nav-demo { display: none !important; }
+      .android-capture-card,
+      .hogar-bento-card,
+      .compare-col {
+        padding: 20px 16px;
+        border-radius: 20px;
+      }
+      .ac-tray-card,
+      .hb-panel {
+        padding: 16px 14px;
+        border-radius: 16px;
+      }
+      .ac-tray-top,
+      .ac-draft-main,
+      .hb-panel-head,
+      .hb-bar-meta {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+      .ac-draft-actions {
+        justify-content: stretch;
+      }
+      .ac-btn-ghost,
+      .ac-btn-ok {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 8px 10px;
+      }
+      .hb-settle-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .tools-all-link {
+        width: 100%;
+        justify-content: center;
+      }
+      .tool-link-card {
+        padding: 18px 16px;
+      }
+    }
+    /* === LUMEN_LANDING_MOBILE_FIX_END === */
   </style>
 </head>
 <body>
@@ -2191,13 +2847,16 @@
 
       <nav class="nav" aria-label="Secciones">
         <a href="#modulos">Módulos</a>
+        <a href="#captura">Captura</a>
+        <a href="#pareja">Pareja</a>
         <a href="#privacidad">Bóveda</a>
-        <a href="#galeria">Galería</a>
         <a href="#dudas">Dudas</a>
+        <a href="./guia/">Guía</a>
         <a href="./blog/">Blog</a>
       </nav>
 
       <div class="topbar-actions">
+        <a href="./guia/" class="nav-blog-mob">Guía</a>
         <a href="./blog/" class="nav-blog-mob">Blog</a>
         <a href="https://www.funcionif.co/lumen-demo/" class="nav-demo">Demo web</a>
         <a href="https://play.google.com/store/apps/details?id=com.funcionif.lumen" target="_blank" rel="noopener noreferrer" class="nav-cta" data-track="nav_cta_play">Google Play</a>
@@ -2215,7 +2874,7 @@
           </a>
 
           <h1>
-            <span class="hero-kicker">App de finanzas personales en Colombia</span>
+            <span class="hero-kicker">App de finanzas personales en Colombia para Android y PC</span>
             <span class="hero-line hero-line-1"><span>Enciende la luz</span></span>
             <span class="hero-line hero-line-2"><span>sobre tu dinero.</span></span>
           </h1>
@@ -2230,7 +2889,7 @@
           </p>
 
           <p class="hero-sub">
-            Controla ingresos y gastos diarios, arma tu presupuesto personal o familiar, ahorra dinero, sal de deudas y calcula tu nómina colombiana. Todo en una app y software de PC con bóveda cifrada, 100% sin conexión.
+            Controla ingresos y gastos diarios, arma tu presupuesto personal o familiar, ahorra dinero, sal de deudas y calcula tu nómina colombiana. Todo en una aplicación de finanzas personales para Android y software de finanzas personales en PC con bóveda cifrada, 100% sin conexión.
           </p>
 
           <div class="hero-cta">
@@ -2310,24 +2969,24 @@
     <div class="marquee-band" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-group">
-          <span class="marquee-item">100% en tu teléfono</span>
-          <span class="marquee-item">Presupuesto personal y familiar</span>
-          <span class="marquee-item">Cero claves bancarias</span>
-          <span class="marquee-item">Nómina Colombia y UVT</span>
-          <span class="marquee-item">Software Lumen en PC por Wi-Fi</span>
-          <span class="marquee-item">Copiloto Lumi sin conexión</span>
-          <span class="marquee-item">Bóveda cifrada AES-256</span>
-          <span class="marquee-item">Un solo pago vitalicio</span>
+          <span class="marquee-item">100% local en tu Android</span>
+          <span class="marquee-item">Captura protegida con Android Keystore</span>
+          <span class="marquee-item">Espacio Hogar y Pareja</span>
+          <span class="marquee-item">Cero acceso a tu correo</span>
+          <span class="marquee-item">Nómina Colombia y 4×1000</span>
+          <span class="marquee-item">Lumen en PC por Wi-Fi o Hotspot</span>
+          <span class="marquee-item">Copiloto Lumi 2.0 sin conexión</span>
+          <span class="marquee-item">Un solo pago en Google Play</span>
         </div>
         <div class="marquee-group">
-          <span class="marquee-item">100% en tu teléfono</span>
-          <span class="marquee-item">Presupuesto personal y familiar</span>
-          <span class="marquee-item">Cero claves bancarias</span>
-          <span class="marquee-item">Nómina Colombia y UVT</span>
-          <span class="marquee-item">Software Lumen en PC por Wi-Fi</span>
-          <span class="marquee-item">Copiloto Lumi sin conexión</span>
-          <span class="marquee-item">Bóveda cifrada AES-256</span>
-          <span class="marquee-item">Un solo pago vitalicio</span>
+          <span class="marquee-item">100% local en tu Android</span>
+          <span class="marquee-item">Captura protegida con Android Keystore</span>
+          <span class="marquee-item">Espacio Hogar y Pareja</span>
+          <span class="marquee-item">Cero acceso a tu correo</span>
+          <span class="marquee-item">Nómina Colombia y 4×1000</span>
+          <span class="marquee-item">Lumen en PC por Wi-Fi o Hotspot</span>
+          <span class="marquee-item">Copiloto Lumi 2.0 sin conexión</span>
+          <span class="marquee-item">Un solo pago en Google Play</span>
         </div>
       </div>
     </div>
@@ -2337,7 +2996,7 @@
       <div class="wrap">
         <div class="showcase-head reveal">
           <h2>Todo lo que buscas en una app de finanzas personales.</h2>
-          <p>Control de ingresos y gastos, presupuesto personal o familiar, metas de ahorro y nómina en una sola aplicación financiera sin nube.</p>
+          <p>Control de ingresos y gastos, presupuesto mensual personal o familiar, metas de ahorro y nómina en una sola aplicación financiera sin nube.</p>
         </div>
 
         <div class="bento-stack">
@@ -2357,26 +3016,120 @@
             <div class="mode-panel" id="mode-panel" aria-live="polite">
               <span class="mode-badge" id="mode-badge">Base diaria</span>
               <h4 id="mode-title">Modo Esencial</h4>
-              <p id="mode-desc">Control claro de ingresos y gastos diarios sin fórmulas ni pantallas técnicas: sabes en dos segundos cuánto puedes gastar hoy.</p>
+              <p id="mode-desc">Control claro en tu app para llevar gastos diarios sin pantallas técnicas: sabes en dos segundos cuánto puedes gastar hoy, confirmas capturas en Android y ordenas cuentas personales o en pareja.</p>
               <div class="mode-chips" id="mode-chips">
                 <span class="mode-chip">Libre Seguro Hoy</span>
-                <span class="mode-chip">Cuentas y Bolsillos</span>
-                <span class="mode-chip">Tarjetas simples</span>
-                <span class="mode-chip">Lumi Offline</span>
+                <span class="mode-chip">Capturas por confirmar</span>
+                <span class="mode-chip">Espacio Hogar y Pareja</span>
+                <span class="mode-chip">Lumi 2.0 Offline</span>
               </div>
             </div>
           </article>
+
+          <!-- LUMEN_ANDROID_V232_CAPTURE_START -->
+          <article class="android-capture-card reveal" style="--delay: 50ms;" id="captura">
+            <div class="ac-copy">
+              <span class="ac-eyebrow">Captura ágil en Android sin servidores</span>
+              <h3>Tu banco te avisa. Lumen arma el borrador sin entrar a tu correo.</h3>
+              <p class="ac-lead">Más que una aplicación para registrar gastos a mano, tú eliges cómo alimentar tu app para controlar ingresos y gastos en Android: desde detección local de alertas bancarias hasta lectura de facturas en modo avión. Tus <strong>Reglas de clasificación</strong> asignan categoría y cuenta explicándote siempre el motivo antes de confirmar.</p>
+
+              <div class="ac-channels">
+                <div class="ac-chan">
+                  <div class="ac-chan-head">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <strong>Lector local de alertas opcional</strong>
+                  </div>
+                  <p>Detecta en tu teléfono avisos con monto de tus bancos y billeteras en Colombia, pagos sin contacto, SMS o correo. Si la bóveda está cerrada, protege la cola en <strong>Android Keystore</strong>.</p>
+                </div>
+
+                <div class="ac-chan">
+                  <div class="ac-chan-head">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    <strong>Compartir a Lumen en 2 toques</strong>
+                  </div>
+                  <p>Convierte cualquier comprobante bancario en un borrador listo dentro de tu app para registrar gastos diarios usando el menú <em>Compartir</em> de Android.</p>
+                </div>
+
+                <div class="ac-chan">
+                  <div class="ac-chan-head">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    <strong>Lectura de facturas sin internet</strong>
+                  </div>
+                  <p>Toma foto al recibo en efectivo para leer total, comercio y fecha sin conexión dentro de tu aplicación para controlar gastos y guardar el soporte cifrado.</p>
+                </div>
+
+                <div class="ac-chan">
+                  <div class="ac-chan-head">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                    <strong>Voz segura y 4 widgets nativos</strong>
+                  </div>
+                  <p>Dicta gastos a Lumi con el teclado de voz de Android (sin permiso de micrófono) o anota desde la pantalla de inicio con modo discreto.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-tray-wrap" aria-label="Vista ilustrativa de la bandeja Capturas por confirmar en Android">
+              <div class="ac-tray-card">
+                <div class="ac-tray-top">
+                  <div>
+                    <span class="ac-tray-kicker">Bandeja en Inicio para Android</span>
+                    <h4>Capturas por confirmar</h4>
+                  </div>
+                  <span class="ac-keystore-tag">Keystore AES-256</span>
+                </div>
+
+                <div class="ac-draft-item">
+                  <div class="ac-draft-main">
+                    <div>
+                      <strong>Supermercado Central</strong>
+                      <span class="ac-draft-source">Alerta de tarjeta, hoy 6:42 p. m.</span>
+                    </div>
+                    <span class="ac-draft-amt">- $ 68.400</span>
+                  </div>
+                  <div class="ac-draft-reason">
+                    <span>Regla Supermercado aplicada en Alimentación y Mercado</span>
+                  </div>
+                  <div class="ac-draft-actions">
+                    <span class="ac-btn-ghost">Editar en (+)</span>
+                    <span class="ac-btn-ok">Confirmar</span>
+                  </div>
+                </div>
+
+                <div class="ac-draft-item">
+                  <div class="ac-draft-main">
+                    <div>
+                      <strong>Restaurante del Parque</strong>
+                      <span class="ac-draft-source">Pago sin contacto, hoy 2:15 p. m.</span>
+                    </div>
+                    <span class="ac-draft-amt">- $ 94.000</span>
+                  </div>
+                  <div class="ac-draft-reason">
+                    <span>Sugerido por tu historial en Restaurantes (Hogar 50/50)</span>
+                  </div>
+                  <div class="ac-draft-actions">
+                    <span class="ac-btn-ghost">Crear regla</span>
+                    <span class="ac-btn-ok">Confirmar</span>
+                  </div>
+                </div>
+
+                <p class="ac-tray-foot">
+                  Sin permiso para leer tus SMS ni acceso a tu correo: tus chats personales, claves dinámicas y promociones bancarias se descartan al instante en el teléfono.
+                </p>
+              </div>
+            </div>
+          </article>
+          <!-- LUMEN_ANDROID_V232_CAPTURE_END -->
 
           <!-- FILA 1: ANCHA (LUMEN EN PC ANDROID <-> CELULAR) -->
           <article class="tile pc-sync-card reveal" style="--delay: 60ms;" id="pc-sync-card">
             <div class="tile-copy" style="margin-bottom: 0;">
               <div class="pc-copy-body" id="pc-copy-body" aria-live="polite">
-                <h3 id="pc-sync-title">Tu software de finanzas personales en PC y celular.</h3>
-                <p id="pc-sync-desc">Úsala como app móvil o como programa para hacer presupuestos desde el navegador de tu computador en tu red Wi-Fi o Hotspot con código temporal de 6 dígitos. Al desconectar, quedan cero datos en el PC.</p>
+                <h3 id="pc-sync-title">Tu software de finanzas personales en PC conectado a tu Android.</h3>
+                <p id="pc-sync-desc">Úsala como app para controlar gastos en el bolsillo o ábrela como programa de finanzas personales y programa para hacer presupuestos desde el navegador de tu computador por Wi-Fi o Hotspot con código temporal de 6 dígitos. Al desconectar, quedan cero datos en el disco del PC.</p>
                 <div class="pc-meta-chips" id="pc-meta-chips">
-                  <span class="pc-meta-chip">Código de 6 dígitos</span>
-                  <span class="pc-meta-chip">Atajos Ctrl+K - / - P</span>
-                  <span class="pc-meta-chip">0% en disco</span>
+                  <span class="pc-meta-chip">Wi-Fi o Hotspot sin red</span>
+                  <span class="pc-meta-chip">Conexión cifrada de 6 dígitos</span>
+                  <span class="pc-meta-chip">0% en disco del PC</span>
                 </div>
               </div>
 
@@ -2419,7 +3172,7 @@
             <article class="tile tile-mint reveal" style="--delay: 0ms;">
               <div class="tile-copy">
                 <h3>Tu nómina en Colombia, peso a peso.</h3>
-                <p>Salud, Pensión, FSP, Retefuente en UVT, 4×1000, proyección anual y liquidación a hoy para dominar tus finanzas personales en Colombia.</p>
+                <p>Salud, Pensión, FSP, Retefuente en UVT (2026 y Ley 2646), Ley 1393, primas, cesantías y 4×1000 para dominar tus finanzas personales en Colombia.</p>
               </div>
               <div class="tile-phone-crop">
                 <button type="button" class="phone" data-shot="1" aria-label="Ampliar: Nómina Colombia">
@@ -2431,7 +3184,7 @@
             <article class="tile tile-blue reveal" style="--delay: 90ms;">
               <div class="tile-copy">
                 <h3>Tarjetas y deudas sin sustos.</h3>
-                <p>Cupo disponible, meta de exoneración de manejo, proyección de cuotas a 6 meses y planificador para pagar tus deudas con menor interés.</p>
+                <p>Separa este corte frente a cuotas futuras, abona o redifiere compras individuales, vigila exoneración de manejo y descubre cómo salir de deudas con menor interés.</p>
               </div>
               <div class="tile-phone-crop">
                 <button type="button" class="phone" data-shot="3" aria-label="Ampliar: Tarjeta de Crédito">
@@ -2446,7 +3199,7 @@
             <article class="tile tile-lumi reveal" style="--delay: 0ms;">
               <div class="tile-copy">
                 <h3>Pregúntale a Lumi.</h3>
-                <p>Tu copiloto financiero 100% sin conexión con consejos prácticos sobre tus cifras reales para administrar tu dinero cada día.</p>
+                <p>Tu copiloto con más de 68 habilidades 100% sin conexión que te da consejos para administrar el dinero sobre tus cifras reales, con dictado seguro en Android y resumen en PDF.</p>
               </div>
               <div class="tile-phone-crop">
                 <button type="button" class="phone" data-shot="5" aria-label="Ampliar: Lumi copiloto financiero">
@@ -2457,8 +3210,8 @@
 
             <article class="tile tile-warm reveal" style="--delay: 90ms;">
               <div class="tile-copy">
-                <h3>Modo Viaje y gastos compartidos.</h3>
-                <p>Úsala como aplicación para compartir y dividir gastos en pareja o grupo en COP, USD o EUR y controla tu presupuesto de viaje en tiempo real.</p>
+                <h3>Modo Viaje y cuentas entre amigos.</h3>
+                <p>Úsala como aplicación para compartir gastos y app para dividir gastos de viaje en COP, USD o EUR, además de llevar préstamos informales al 0% (Me deben y Le debo) en A Favor.</p>
               </div>
               <div class="tile-phone-crop">
                 <button type="button" class="phone" data-shot="4" aria-label="Ampliar: Modo Viaje activo">
@@ -2485,7 +3238,7 @@
             <article class="tile tile-mint reveal" style="--delay: 90ms;">
               <div class="tile-copy">
                 <h3>Mide tu salud financiera personal.</h3>
-                <p>Puntaje de 0 a 100 por pilares, liquidez de reserva, capacidad segura de endeudamiento y seguimiento de hábitos financieros saludables.</p>
+                <p>Puntaje de 0 a 100, detector de fuga silenciosa (4×1000, cuotas de manejo e intereses), perfil crediticio local y seguimiento de hábitos financieros saludables.</p>
               </div>
               <div class="tile-phone-crop">
                 <button type="button" class="phone" data-shot="7" aria-label="Ampliar: Salud Financiera">
@@ -2495,13 +3248,84 @@
             </article>
           </div>
 
+          <!-- LUMEN_ANDROID_V232_HOGAR_START -->
+          <article class="hogar-bento-card reveal" style="--delay: 60ms;" id="pareja">
+            <div class="hb-copy">
+              <span class="hb-eyebrow">Espacio Hogar y Pareja en 1 o 2 celulares Android</span>
+              <h3>Lo de la casa, claro y justo. Lo tuyo, 100% privado.</h3>
+              <p class="hb-lead">Mucho más que una aplicación para dividir gastos sueltos: organicen arriendo, mercado y servicios sin abrir cuentas conjuntas en la nube. Los gastos que paga tu pareja se guardan en una bolsa separada; nunca descuadran tus saldos bancarios ni inflan tus ingresos ante la DIAN.</p>
+
+              <div class="hb-schemes" aria-label="Esquemas de reparto disponibles">
+                <span class="hb-scheme is-mint">Proporcional al salario neto CO</span>
+                <span class="hb-scheme">Mitades 50 / 50</span>
+                <span class="hb-scheme">Porcentaje a medida</span>
+                <span class="hb-scheme">Fondo común fijo</span>
+                <span class="hb-scheme">Solo visibilidad</span>
+              </div>
+
+              <div class="hb-points">
+                <div class="hb-point">
+                  <strong>Proporción real, no al ojo:</strong>
+                  <span>Calcula el porcentaje justo tomando tu salario neto de <em>Nómina CO</em> después de salud, pensión y retención.</span>
+                </div>
+                <div class="hb-point">
+                  <strong>Solo mío, Del hogar o Sorpresa:</strong>
+                  <span>Marca regalos como <em>Sorpresa</em> para que resten en tu banco hoy, pero nunca aparezcan al compartir el corte con tu pareja.</span>
+                </div>
+                <div class="hb-point">
+                  <strong>Archivo .lumen-pack y cierre limpio ante la DIAN:</strong>
+                  <span>Compartan el corte mensual cifrado con AES-256 por WhatsApp o archivo local, y registren el reembolso sin sumar ingresos gravables.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hb-visual" aria-label="Ejemplo de liquidación mensual en Espacio Hogar">
+              <div class="hb-panel">
+                <div class="hb-panel-head">
+                  <div>
+                    <span class="hb-panel-kicker">Balance del hogar este mes</span>
+                    <h4>Reparto proporcional (58% / 42%)</h4>
+                  </div>
+                  <span class="hb-total-badge">$ 3.400.000</span>
+                </div>
+
+                <div class="hb-bars">
+                  <div class="hb-bar-row">
+                    <div class="hb-bar-meta">
+                      <strong>Tú pagaste $ 2.210.000</strong>
+                      <span>Cuota justa: $ 1.972.000</span>
+                    </div>
+                    <div class="hb-track"><span class="hb-fill is-you" style="width: 65%;"></span></div>
+                  </div>
+
+                  <div class="hb-bar-row">
+                    <div class="hb-bar-meta">
+                      <strong>Tu pareja pagó $ 1.190.000</strong>
+                      <span>Cuota justa: $ 1.428.000</span>
+                    </div>
+                    <div class="hb-track"><span class="hb-fill is-partner" style="width: 35%;"></span></div>
+                  </div>
+                </div>
+
+                <div class="hb-settle-box">
+                  <div>
+                    <span class="hb-settle-label">Liquidación sugerida al cerrar el mes</span>
+                    <strong>Tu pareja te reembolsa $ 238.000</strong>
+                  </div>
+                  <span class="hb-dian-tag">Reembolso sin inflar ingresos</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- LUMEN_ANDROID_V232_HOGAR_END -->
+
           <!-- FILA 5: PILARES CLAVE DE PRESUPUESTO, GASTOS, AHORRO Y DEUDAS -->
           <div class="pillars-grid reveal" style="--delay: 60ms;" id="capacidades">
             <article class="pillar-card">
               <div>
                 <span class="pillar-eyebrow">Presupuesto personal y familiar</span>
                 <h3>Haz tu presupuesto mensual sin hojas de cálculo</h3>
-                <p>Crea tu presupuesto personal o presupuesto familiar por categorías, porcentajes o tope global. Recibe alertas al 80% y 100%, calibra tus límites con tu historial real y proyecta cada mes con claridad.</p>
+                <p>Crea tu presupuesto personal o presupuesto familiar por categorías, porcentajes o tope global en tu app para hacer presupuestos y app para controlar presupuesto con alertas al 80% y 100%, contexto histórico y proyección mensual.</p>
               </div>
               <div class="pillar-tags">
                 <span class="pillar-tag">App de presupuesto personal</span>
@@ -2527,7 +3351,7 @@
               <div>
                 <span class="pillar-eyebrow">Ahorro y metas claras</span>
                 <h3>Tu app para ahorrar dinero con propósito</h3>
-                <p>Si buscas cómo empezar a ahorrar con constancia, separa bolsillos por objetivo, construye tu fondo de emergencia de 1, 3 y 6 meses y proyecta intereses de cuentas remuneradas y CDT/CDAT.</p>
+                <p>Si buscas cómo empezar a ahorrar con constancia en una aplicación para ahorrar dinero sin comisiones, separa bolsillos por objetivo, construye tu fondo de emergencia de 1, 3 y 6 meses y proyecta intereses de cuentas remuneradas y CDT/CDAT.</p>
               </div>
               <div class="pillar-tags">
                 <span class="pillar-tag">App para metas de ahorro</span>
@@ -2570,24 +3394,99 @@
         </div>
 
         <h2>Tu información nunca sale de tu teléfono.</h2>
-        <p class="vault-lead">A diferencia de otras aplicaciones financieras, aquí no hay servidores externos, ni claves bancarias, ni suscripciones.</p>
+        <p class="vault-lead">A diferencia de otras aplicaciones financieras o aplicaciones para manejar dinero en la nube, aquí no hay servidores externos, ni claves bancarias, ni suscripciones.</p>
 
         <div class="vault-specs" id="vault-specs">
           <div class="spec">
             <strong>AES-<span data-count-from="0" data-count-to="256">256</span></strong>
-            <span>Bóveda cifrada en disco con PIN, Clave Maestra o huella.</span>
+            <span>Bóveda cifrada en disco con PIN, Clave Maestra, huella y bloqueo de capturas en Android.</span>
           </div>
           <div class="spec">
             <strong><span data-count-from="100" data-count-to="0">0</span>% nube</strong>
-            <span>Funciona completa en modo avión, con 4 widgets y Lumen en PC por red local.</span>
+            <span>Modo avión real, cola opcional en Android Keystore, 4 widgets y Lumen en PC por Wi-Fi o Hotspot.</span>
           </div>
           <div class="spec">
             <strong><span data-count-from="12" data-count-to="1">1</span> pago</strong>
-            <span>Vitalicio en Google Play, con respaldos cifrados .lumen y exportación Excel/ZIP.</span>
+            <span>Vitalicio en Google Play, con respaldos .lumen, paquetes .lumen-pack y exportación Excel/ZIP.</span>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- LUMEN_ANDROID_V232_COMPARE_START -->
+    <section class="compare-band" id="comparar">
+      <div class="wrap">
+        <div class="compare-head reveal">
+          <span class="compare-eyebrow">Transparencia en precio y privacidad</span>
+          <h2>Un solo pago en Google Play frente a suscripciones eternas.</h2>
+          <p>Qué comparar al buscar la mejor app de finanzas personales, evaluar la mejor aplicación para controlar gastos o revisar las mejores apps para ahorrar dinero en Colombia: mira cuánto pagas al año y dónde viven tus datos.</p>
+        </div>
+
+        <div class="compare-grid reveal" style="--delay: 60ms;">
+          <article class="compare-col is-cloud">
+            <div class="compare-col-head">
+              <span class="compare-tag">Modelo tradicional</span>
+              <h3>Apps con nube y mensualidad</h3>
+              <p class="compare-price-note">$120.000 a $240.000 COP al año, con planes gratuitos limitados</p>
+            </div>
+            <ul class="compare-list">
+              <li>
+                <strong>Cobro recurrente o topes estrictos</strong>
+                <span>Planes gratis que se frenan tras pocas decenas de movimientos o límites mensuales de consultas.</span>
+              </li>
+              <li>
+                <strong>Lectura de tu correo en servidores externos</strong>
+                <span>Piden permisos sobre tu buzón o suben el texto completo de tus alertas bancarias a bases de datos en la nube.</span>
+              </li>
+              <li>
+                <strong>Rastreo publicitario de conversión</strong>
+                <span>Integran rastreadores de anuncios y comparten eventos de uso o correos codificados con redes publicitarias.</span>
+              </li>
+              <li>
+                <strong>Finanzas en pareja atadas al plan más caro</strong>
+                <span>Exigen que ambas personas creen cuenta en sus servidores y mantengan activa una suscripción.</span>
+              </li>
+              <li>
+                <strong>Cálculos genéricos fuera de la norma local</strong>
+                <span>Sin liquidación detallada de nómina colombiana, Ley 1393, retención en UVT ni control de topes 4×1000.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="compare-col is-lumen">
+            <div class="compare-col-head">
+              <span class="compare-tag is-mint">Lumen para Android por Función IF</span>
+              <h3>Pago único y bóveda 100% local</h3>
+              <p class="compare-price-note promo-launch-only"><strong>$14.900 COP pago único</strong> hasta el 5 de enero de 2027 (regular $29.900)</p>
+              <p class="compare-price-note regular-price-only is-expired"><strong>$29.900 COP pago único vitalicio</strong> en Google Play, sin cobros anuales</p>
+            </div>
+            <ul class="compare-list">
+              <li>
+                <strong>Cuentas, movimientos y Lumi ilimitados</strong>
+                <span>Compras la app una sola vez en Google Play y usas todos los módulos, gráficas, widgets y vista en PC sin topes mensuales.</span>
+              </li>
+              <li>
+                <strong>Captura automática dentro de tu teléfono</strong>
+                <span>Lector opcional protegido con <em>Android Keystore</em>, lectura de facturas sin internet y <em>Compartir a Lumen</em> sin tocar servidores.</span>
+              </li>
+              <li>
+                <strong>Cero anuncios y sin rastreadores de publicidad</strong>
+                <span>Sin redes publicitarias, sin venta de datos y con interruptor de estadísticas técnicas anónimas bajo tu control.</span>
+              </li>
+              <li>
+                <strong>Espacio Hogar y Pareja incluido</strong>
+                <span>Usa 1 o 2 celulares con paquetes cifrados <code>.lumen-pack</code>, reparto por salario neto real, modo <em>Sorpresa</em> y reembolsos limpios ante la DIAN.</span>
+              </li>
+              <li>
+                <strong>Hecha a la medida de Colombia y con Lumen en PC</strong>
+                <span>Nómina 2026 y 2027, 4×1000, Radar DIAN, tarjetas por compra individual, 4 widgets Android y escritorio local por Wi-Fi o Hotspot.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- LUMEN_ANDROID_V232_COMPARE_END -->
 
     <!-- 4. GALERÍA DE MUESTRA -->
     <section class="filmstrip-band" id="galeria">
@@ -2628,6 +3527,74 @@
       </div>
     </section>
 
+    <!-- LUMEN_ANDROID_V232_TOOLS_START -->
+    <section class="tools-band" id="herramientas-gratis">
+      <div class="wrap">
+        <div class="tools-head reveal">
+          <div>
+            <span class="tools-eyebrow">Herramientas abiertas y sin registro</span>
+            <h2>Prueba nuestros simuladores gratuitos para Colombia</h2>
+            <p>Calcula impuestos, salario neto, presupuesto y ahorro en segundos con la misma lógica matemática que lleva Lumen en Android.</p>
+          </div>
+          <a href="./blog/" class="tools-all-link" data-track="landing_blog_all">
+            <span>Ir al blog y guías</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <div class="tools-grid reveal" style="--delay: 50ms;">
+          <a href="./blog/ley-2646-reforma-tributaria-2027/" class="tool-link-card" data-track="landing_tool_reforma2027">
+            <div>
+              <span class="tool-kicker">Reforma 2027 (Ley 2646)</span>
+              <h3>Simulador salarial 2026 vs. 2027</h3>
+              <p>Compara cuánto llega realmente a tu bolsillo como empleado o independiente.</p>
+            </div>
+            <span class="tool-cta">
+              <span>Abrir simulador</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
+
+          <a href="./blog/calculadora-4x1000/" class="tool-link-card" data-track="landing_tool_4x1000">
+            <div>
+              <span class="tool-kicker">Banca e impuestos</span>
+              <h3>Calculadora de 4×1000 y giro inverso</h3>
+              <p>Calcula el cobro exacto, cuánto enviar con impuesto incluido y topes de 350 y 65 UVT.</p>
+            </div>
+            <span class="tool-cta">
+              <span>Calcular 4×1000</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
+
+          <a href="./blog/presupuesto-personal/" class="tool-link-card" data-track="landing_tool_presupuesto">
+            <div>
+              <span class="tool-kicker">Planificador y plantilla</span>
+              <h3>Presupuesto mensual y margen diario</h3>
+              <p>Reparte fijos, variables y ahorro en dos minutos y descarga tu plantilla lista para Excel.</p>
+            </div>
+            <span class="tool-cta">
+              <span>Armar presupuesto</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
+
+          <a href="./blog/como-ahorrar-dinero/" class="tool-link-card" data-track="landing_tool_ahorro">
+            <div>
+              <span class="tool-kicker">Ahorro paso a paso</span>
+              <h3>Fondo de emergencia (1, 3 y 6 meses)</h3>
+              <p>Define tu escalera real sobre gastos esenciales y revisa la guía práctica contra fugas.</p>
+            </div>
+            <span class="tool-cta">
+              <span>Simular ahorro</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- LUMEN_ANDROID_V232_TOOLS_END -->
+
     <!-- 5. PREGUNTAS FRECUENTES (PRODUCTO + FINANZAS PERSONALES) -->
     <section class="faq-band" id="dudas">
       <div class="wrap faq-inner reveal">
@@ -2636,10 +3603,26 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>
-              <span>¿Lumen se conecta a mi banco o pide claves bancarias?</span>
+              <span>¿Lumen se conecta a mi banco, pide claves o entra a mi correo?</span>
               <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </summary>
-            <div class="faq-ans">No. Nunca entregas usuarios ni contraseñas bancarias. Registras tus ingresos y gastos diarios en segundos, tomas foto a tus facturas para leer sus datos sin internet o pegas el texto de una alerta bancaria de forma 100% local.</div>
+            <div class="faq-ans">No. Nunca entregas usuarios, contraseñas bancarias ni permisos de lectura sobre tu correo personal. En Android puedes anotar en dos toques, usar lectura de facturas con cámara sin internet, enviar comprobantes desde el menú <em>Compartir</em> o activar el lector local opcional de notificaciones cifrado en tu propio teléfono.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Cómo funciona la captura automática de alertas bancarias en Android sin servidores?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-ans">Viene apagada de fábrica. Si decides activarla en <strong>Mi Perfil, Captura rápida móvil</strong>, Lumen detecta en tu teléfono únicamente notificaciones financieras con monto (bancos y billeteras en Colombia, pagos sin contacto, SMS o avisos de correo) y descarta al instante chats personales y códigos de seguridad. Si tu bóveda está cerrada, guarda los borradores cifrados en <strong>Android Keystore</strong> hasta que abras la app y los confirmes en <em>Capturas por confirmar</em>.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Cómo funciona Espacio Hogar y Pareja en Android sin cuentas en la nube?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-ans">Te permite llevar los gastos de la casa en 1 celular o entre 2 celulares Android con paquetes <code>.lumen-pack</code> protegidos con contraseña. Eliges entre 5 formas de reparto (50/50, proporcional a tu salario neto de Nómina CO, porcentaje a medida, fondo fijo o solo visibilidad), ocultas regalos con la opción <em>Sorpresa</em> y cierras el mes como reembolso sin inflar tus ingresos ante la DIAN.</div>
           </details>
 
           <details class="faq-item">
@@ -2647,7 +3630,7 @@
               <span>¿Cómo hacer un presupuesto personal o familiar con Lumen?</span>
               <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </summary>
-            <div class="faq-ans">En Lumen creas tu presupuesto mensual personal o familiar en tres pasos: registras tus ingresos (o tu nómina colombiana), defines topes por categoría, porcentaje o límite global, y el panel <strong>Libre Seguro Hoy</strong> te muestra cuánto puedes gastar cada día sin descuadrar tus pagos fijos.</div>
+            <div class="faq-ans">En Lumen armas tu presupuesto mensual personal o familiar en menos de un minuto: registras tus ingresos (o tu nómina colombiana), defines topes en pesos o porcentajes guiándote con el gasto del mes pasado y tu promedio reciente, y el panel <strong>Libre Seguro Hoy</strong> calcula cuánto puedes gastar cada día sin tocar tus pagos fijos.</div>
           </details>
 
           <details class="faq-item">
@@ -2655,47 +3638,39 @@
               <span>¿Cómo ahorrar dinero y organizar metas de ahorro cada mes?</span>
               <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </summary>
-            <div class="faq-ans">Para empezar a ahorrar con constancia, Lumen te permite fijar una meta de ahorro mensual, separar dinero en bolsillos con objetivo, construir tu fondo de emergencia de 1, 3 y 6 meses y proyectar rendimientos netos de CDT y cuentas remuneradas en Colombia.</div>
+            <div class="faq-ans">Fijas una meta de ahorro mensual, separas plata en bolsillos con objetivo, armas tu fondo de emergencia de 1, 3 y 6 meses sobre tus gastos básicos y proyectas rendimientos reales de cuentas remuneradas y CDT/CDAT en Colombia.</div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>¿Cómo administrar mi dinero y controlar ingresos y gastos diarios sin enredos?</span>
+              <span>¿Cómo administrar mi dinero si busco una app para organizar mis finanzas y una app para llevar mis cuentas sin enredos?</span>
               <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </summary>
-            <div class="faq-ans">Empieza en <strong>Modo Esencial</strong> para llevar un registro de gastos personales limpio sin pantallas técnicas. Anotas compras en dos toques con calculadora integrada, ves tus vencimientos en el calendario de flujo y consultas a Lumi para conocer tu margen diario hasta la próxima quincena.</div>
+            <div class="faq-ans">Empiezas en <strong>Modo Esencial</strong> para ver solo lo necesario. Anotas desde los 4 widgets de inicio en Android, automatizas comercios frecuentes con tus <strong>Reglas de clasificación</strong> y le pides a Lumi consejos para organizar mis finanzas según tus movimientos reales, incluso sin señal.</div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>¿Cómo pagar mis deudas más rápido y mejorar mi salud financiera personal?</span>
+              <span>¿Cómo pagar mis deudas más rápido y controlar compras a cuotas en tarjetas?</span>
               <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </summary>
-            <div class="faq-ans">Lumen reúne tarjetas de crédito, préstamos, libranzas y cupos rotativos en un planificador que compara los métodos <strong>Avalancha, Híbrido y Bola de Nieve</strong>, simula abonos extra o compra de cartera y evalúa tu salud financiera personal de 0 a 100 para construir hábitos financieros saludables.</div>
+            <div class="faq-ans">En tarjetas de crédito ves por separado lo de este corte frente a las cuotas futuras y puedes abonar a capital o cambiar el plazo de una compra puntual. Además, el planificador compara los métodos <strong>Avalancha, Híbrido y Bola de Nieve</strong>, simula compra de cartera y mide tu salud financiera personal de 0 a 100.</div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>¿Sirve como aplicación para compartir o dividir gastos en pareja o de viaje?</span>
+              <span>¿Es un pago único en Google Play o suscripción mensual?</span>
               <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </summary>
-            <div class="faq-ans">Sí. Incluye división de recibos (<em>Split</em>), seguimiento de cuentas por cobrar y <strong>Modo Viaje</strong> con presupuesto independiente en COP, USD o EUR para compartir y dividir gastos en pareja, familia o grupo sin perder claridad sobre tu saldo personal.</div>
+            <div class="faq-ans">Es un solo pago vitalicio en Google Play Store, sin mensualidades ni límite de registros. <strong class="promo-launch-only">Por lanzamiento tiene 50% de descuento en $14.900 COP (precio regular $29.900 COP) hasta el 5 de enero de 2027.</strong> Incluye todos los módulos, Espacio Hogar, los 4 widgets nativos, Lumen en PC y Lumi 2.0 sin anuncios.</div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>¿Es un pago único o suscripción mensual?</span>
+              <span>¿Cómo conecto mi celular Android con Lumen en PC sin servidores en la nube?</span>
               <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </summary>
-            <div class="faq-ans">Mientras otras aplicaciones financieras te cobran mensualidades recurrentes, en Lumen accedes a todo con un solo pago vitalicio en Google Play Store. <strong class="promo-launch-only">Por lanzamiento está al 50% OFF en $14.900 COP (precio regular $29.900 COP) hasta el 5 de enero de 2027.</strong> Incluye todos los módulos, los 4 widgets nativos, Lumen en PC y Lumi sin anuncios.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <span>¿Cómo funciona el software Lumen en PC sin servidores en la nube?</span>
-              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </summary>
-            <div class="faq-ans">Desde la app en Android activas Lumen en PC para abrir una conexión directa en tu red Wi-Fi o Hotspot, escribes en el navegador del computador la dirección local que te muestra el teléfono y confirmas con un código temporal de 6 dígitos. Tus datos se desencriptan solo en memoria RAM mientras la sesión está activa y, al desconectar, quedan cero rastros en el disco del PC.</div>
+            <div class="faq-ans">Desde Lumen en tu Android tocas <strong>Activar Lumen en PC</strong> usando tu red Wi-Fi o la zona Wi-Fi portátil del mismo teléfono (incluso sin datos móviles), escaneas el código QR o abres la dirección local en el navegador del computador e ingresas el código temporal de 6 dígitos. Todo viaja cifrado entre tus dos equipos y, al desconectar, quedan cero datos guardados en el computador.</div>
           </details>
 
           <details class="faq-item">
@@ -2703,15 +3678,15 @@
               <span>¿Funciona realmente como app de finanzas personales sin internet?</span>
               <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </summary>
-            <div class="faq-ans">Sí. Toda la aplicación, incluyendo Lumi, presupuesto, nómina colombiana, tarjetas, lectura de facturas, gráficas y respaldos, trabaja 100% sin conexión e incluso en modo avión. Solo consulta internet si pides actualizar tasas oficiales de cambio de forma manual.</div>
+            <div class="faq-ans">Sí. Toda la aplicación funciona 100% sin conexión e incluso en modo avión, incluyendo Lumi 2.0, presupuesto, Espacio Hogar, nómina colombiana, tarjetas, lectura de facturas con foto, gráficas y copias de seguridad. Solo usa internet si tocas manualmente el botón para actualizar tasas oficiales de referencia.</div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>¿Cómo paso mis cuentas y datos si cambio de teléfono?</span>
+              <span>¿Cómo paso mis cuentas y datos si cambio de teléfono Android?</span>
               <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </summary>
-            <div class="faq-ans">Exportas un archivo cifrado (<code>.lumen</code>) protegido con tu contraseña, lo guardas donde prefieras y lo restauras completo en tu nuevo celular, conservando cuentas, presupuesto, historial y comprobantes.</div>
+            <div class="faq-ans">Exportas una copia cifrada (<code>.lumen</code>) protegida con tu propia contraseña (incluye cuentas, presupuesto, reglas, Espacio Hogar y fotos de facturas), la guardas donde prefieras y la restauras completa en tu nuevo Android en segundos.</div>
           </details>
         </div>
       </div>
@@ -2760,9 +3735,10 @@
       </div>
 
       <nav class="footer-links" aria-label="Enlaces legales y contacto">
+        <a href="./guia/">Guía</a>
         <a href="./blog/">Blog</a>
-        <a href="https://www.funcionif.co/lumen-demo/privacidad.html">Privacidad</a>
-        <a href="https://www.funcionif.co/lumen-demo/terminos.html">Términos</a>
+        <a href="./privacidad.html">Privacidad</a>
+        <a href="./terminos.html">Términos</a>
         <button type="button" class="footer-link-btn" id="open-cookie-prefs">Cookies</button>
         <a href="mailto:soporte@funcionif.co">soporte@funcionif.co</a>
         <a href="https://www.instagram.com/lumen.appco/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -2774,7 +3750,7 @@
   <!-- AVISO DE CONSENTIMIENTO DE COOKIES (GA4) -->
   <aside class="cookie-banner" id="cookie-banner" role="region" aria-label="Preferencias de cookies">
     <p class="cookie-copy">
-      <strong>Cookies de analítica.</strong> Usamos Google Analytics 4 únicamente para medir visitas y clics en esta web (sin anuncios ni rastreo publicitario). Consulta nuestra <a href="https://www.funcionif.co/lumen-demo/privacidad.html">Política de Privacidad</a>.
+      <strong>Cookies de analítica.</strong> Usamos Google Analytics 4 únicamente para medir visitas y clics en esta web (sin anuncios ni rastreo publicitario). Consulta nuestra <a href="./privacidad.html">Política de Privacidad</a>.
     </p>
     <div class="cookie-actions">
       <button type="button" class="cookie-btn cookie-btn-ghost" id="cookie-reject">Solo necesarias</button>
@@ -2883,22 +3859,22 @@
           idx: 0,
           badge: 'Base diaria',
           title: 'Modo Esencial',
-          desc: 'Control claro de ingresos y gastos diarios sin fórmulas ni pantallas técnicas: sabes en dos segundos cuánto puedes gastar hoy.',
-          chips: ['Libre Seguro Hoy', 'Cuentas y Bolsillos', 'Tarjetas simples', 'Lumi Offline']
+          desc: 'Control claro en tu app para llevar gastos diarios sin pantallas técnicas: sabes en dos segundos cuánto puedes gastar hoy, confirmas capturas en Android y ordenas cuentas personales o en pareja.',
+          chips: ['Libre Seguro Hoy', 'Capturas por confirmar', 'Espacio Hogar y Pareja', 'Lumi 2.0 Offline']
         },
         intermediate: {
           idx: 1,
           badge: 'Control completo',
           title: 'Modo Intermedio',
-          desc: 'Suma planeación del mes, alertas de vencimientos, presupuesto personal y familiar por categoría y seguimiento de metas de ahorro y deudas.',
-          chips: ['Presupuesto por categoría', 'Calendario financiero', 'Exoneración tarjetas', 'Modo Viaje']
+          desc: 'Suma presupuesto personal y familiar con contexto histórico, app para controlar presupuesto con Reglas de clasificación automáticas, tarjetas desglosadas por compra y seguimiento de metas y préstamos.',
+          chips: ['Presupuesto con historial', 'Reglas automáticas', 'Tarjetas por compra', 'Modo Viaje y A Favor']
         },
         expert: {
           idx: 2,
           badge: 'Todas las herramientas',
           title: 'Modo Experto',
-          desc: 'Todo el poder patrimonial y tributario para Colombia: nómina con UVT, 4×1000, CDTs, Hoja de Balance y vista en PC.',
-          chips: ['Nómina CO y Retefuente', 'Radar 4×1000', 'Hoja de Balance PDF', 'Lumen en PC Wi-Fi']
+          desc: 'Todo el poder patrimonial y tributario para Colombia: nómina 2026 y Ley 2646, Radar 4×1000 y DIAN, CDTs, Hoja de Balance PDF y escritorio Lumen en PC.',
+          chips: ['Nómina CO 2026 y 2027', 'Radar 4×1000 y DIAN', 'Hoja de Balance PDF', 'Lumen en PC Wi-Fi o Hotspot']
         }
       };
 
@@ -3102,15 +4078,15 @@
       const deviceData = {
         pc: {
           idx: 0,
-          title: 'Tu software de finanzas personales en PC y celular.',
-          desc: 'Úsala como app móvil o como programa para hacer presupuestos desde el navegador de tu computador en tu red Wi-Fi o Hotspot con código temporal de 6 dígitos. Al desconectar, quedan cero datos en el PC.',
-          chips: ['Código de 6 dígitos', 'Atajos Ctrl+K - / - P', '0% en disco']
+          title: 'Tu software de finanzas personales en PC conectado a tu Android.',
+          desc: 'Úsala como app para controlar gastos en el bolsillo o ábrela como programa de finanzas personales y programa para hacer presupuestos desde el navegador de tu computador por Wi-Fi o Hotspot con código temporal de 6 dígitos. Al desconectar, quedan cero datos en el disco del PC.',
+          chips: ['Wi-Fi o Hotspot sin red', 'Conexión cifrada de 6 dígitos', '0% en disco del PC']
         },
         mobile: {
           idx: 1,
-          title: 'Tu bóveda siempre en el bolsillo.',
-          desc: 'Registra gastos diarios en dos toques, lee los datos de tus facturas con una foto sin internet y consulta a Lumi incluso en modo avión. Cada cambio se refleja al instante en tu sesión local de PC.',
-          chips: ['Modo avión 100%', 'Lectura de facturas', '4 widgets nativos']
+          title: 'Tu bóveda Android siempre lista en el bolsillo.',
+          desc: 'Recibe borradores protegidos con Android Keystore, usa lectura de facturas con foto sin internet, dicta por voz sin permiso de micrófono y lleva tu app para hacer presupuestos con 4 widgets nativos y modo avión.',
+          chips: ['Android Keystore opcional', 'Lectura de facturas', '4 widgets y Modo avión']
         }
       };
 

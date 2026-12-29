@@ -162,7 +162,7 @@
             var toolBtn = e.target.closest(
                 '[data-mode], [data-rate], [data-comp-rate], [data-uvt-year], [data-btype], [data-rule], ' +
                 '[data-months], [data-rhythm], #gmf-copy, #bud-copy, #gmf-clear, ' +
-                '#sav-copy, #sav-clear, #chk-reset, #ref-copy, #ref-clear, #ref-opt-aux, #ref-opt-ffmm'
+                '#sav-copy, #sav-clear, #chk-reset, #ref-copy, #ref-clear, #ref-opt-aux, #ref-opt-ffmm, [data-ces-year], [data-ces-days], #ces-copy, #ces-clear, #ces-opt-aux'
             );
             if (toolBtn) {
                 var action = toolBtn.id ||
@@ -173,7 +173,7 @@
                     toolBtn.hasAttribute('data-btype') ? 'btype_' + toolBtn.getAttribute('data-btype') :
                     toolBtn.hasAttribute('data-rule') ? 'rule_' + toolBtn.getAttribute('data-rule') :
                     toolBtn.hasAttribute('data-months') ? 'months_' + toolBtn.getAttribute('data-months') :
-                    toolBtn.hasAttribute('data-rhythm') ? 'rhythm_' + toolBtn.getAttribute('data-rhythm') : 'tool_click');
+                    toolBtn.hasAttribute('data-rhythm') ? 'rhythm_' + toolBtn.getAttribute('data-rhythm') : toolBtn.hasAttribute('data-ces-year') ? 'ces_year_' + toolBtn.getAttribute('data-ces-year') : toolBtn.hasAttribute('data-ces-days') ? 'ces_days_' + toolBtn.getAttribute('data-ces-days') : 'tool_click');
                 sendSafeEvent('lumen_blog_tool', {
                     tool_action: action,
                     article_slug: slug
