@@ -417,6 +417,10 @@
     });
   });
   /* === LUMEN_GUIA_MOBILE_ENHANCEMENTS_START === */
+  if (searchInput) {
+    searchInput.setAttribute('placeholder', 'Buscar tema: 4x1000, pareja, DIAN, Lumi...');
+  }
+
   Array.prototype.slice.call(document.querySelectorAll('.doc-table')).forEach(function (tbl) {
     var headers = Array.prototype.slice.call(tbl.querySelectorAll('thead th')).map(function (th) {
       return th.textContent.trim();
@@ -447,11 +451,23 @@
   }
 
   var mobJumpWrap = document.querySelector('.mob-jump-bar .wrap');
-  if (mobJumpWrap && mobSel && sections.length > 0 && !document.getElementById('btn-mob-toc')) {
+  if (mobJumpWrap && mobSel && !document.getElementById('btn-mob-guides')) {
+    var curPageObj = PAGES[0];
+    PAGES.forEach(function (p) { if (p.id === currentPageId) curPageObj = p; });
+
     var rowDiv = document.createElement('div');
     rowDiv.className = 'mob-bar-inner';
     mobJumpWrap.insertBefore(rowDiv, mobSel);
     rowDiv.appendChild(mobSel);
+
+    var guideBtn = document.createElement('button');
+    guideBtn.type = 'button';
+    guideBtn.id = 'btn-mob-guides';
+    guideBtn.className = 'mob-guide-btn';
+    guideBtn.setAttribute('aria-label', 'Cambiar entre las 10 guías del manual');
+    guideBtn.innerHTML = '<span class="mob-guide-btn-label">Guía ' + curPageObj.num + '/10: ' + curPageObj.title + '</span>' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+    rowDiv.appendChild(guideBtn);
 
     var tocBtn = document.createElement('button');
     tocBtn.type = 'button';
@@ -463,37 +479,76 @@
 
     var mBackdrop = document.createElement('div');
     mBackdrop.className = 'mob-sheet-backdrop';
-    var mSheet = document.createElement('div');
-    mSheet.className = 'mob-sheet';
-    mSheet.setAttribute('role', 'dialog');
-    mSheet.setAttribute('aria-modal', 'true');
-    mSheet.setAttribute('aria-label', 'Secciones de esta guía');
+
+    var gSheet = document.createElement('div');
+    gSheet.className = 'mob-sheet';
+    gSheet.setAttribute('role', 'dialog');
+    gSheet.setAttribute('aria-modal', 'true');
+    gSheet.setAttribute('aria-label', 'Índice de las 10 guías');
+
+    var gGroups = [];
+    var gByGroup = {};
+    PAGES.forEach(function (p) {
+      if (!gByGroup[p.group]) { gByGroup[p.group] = []; gGroups.push(p.group); }
+      gByGroup[p.group].push(p);
+    });
+    var gHtml = '';
+    gGroups.forEach(function (gName) {
+      gHtml += '<span class="mob-sheet-group-title">' + gName + '</span><ul class="mob-sheet-list">';
+      gByGroup[gName].forEach(function (p) {
+        var cls = p.id === currentPageId ? ' class="is-active"' : '';
+        var bdg = p.badge ? '<span class="badge-new">' + p.badge + '</span>' : '';
+        gHtml += '<li><a href="' + pageUrl(p) + '"' + cls + '><span>' + p.num + '. ' + p.title + '</span>' + bdg + '</a></li>';
+      });
+      gHtml += '</ul>';
+    });
+    gSheet.innerHTML = '<div class="mob-sheet-handle"></div><div class="mob-sheet-head"><strong>Las 10 guías del manual</strong><button type="button" class="mob-sheet-close" data-close-mob-sheets>Cerrar</button></div>' + gHtml;
+
+    var sSheet = document.createElement('div');
+    sSheet.className = 'mob-sheet';
+    sSheet.setAttribute('role', 'dialog');
+    sSheet.setAttribute('aria-modal', 'true');
+    sSheet.setAttribute('aria-label', 'Secciones de esta guía');
 
     var mItemsHtml = sections.map(function (sec, idx) {
       var h2 = sec.querySelector('h2');
       var label = sec.getAttribute('data-toc-title') || (h2 ? h2.textContent : sec.id);
       var cls = idx === 0 ? ' class="is-active"' : '';
-      return '<li><a href="#' + sec.id + '" data-mob-toc-link' + cls + '>' + label + '</a></li>';
+      return '<li><a href="#' + sec.id + '" data-mob-toc-link' + cls + '><span>' + label + '</span></a></li>';
     }).join('');
+    sSheet.innerHTML = '<div class="mob-sheet-handle"></div><div class="mob-sheet-head"><strong>En esta guía</strong><button type="button" class="mob-sheet-close" data-close-mob-sheets>Cerrar</button></div><ul class="mob-sheet-list">' + mItemsHtml + '</ul>';
 
-    mSheet.innerHTML = '<div class="mob-sheet-handle"></div><div class="mob-sheet-head"><strong>En esta guía</strong><button type="button" class="mob-sheet-close">Cerrar</button></div><ul class="mob-sheet-list">' + mItemsHtml + '</ul>';
     document.body.appendChild(mBackdrop);
-    document.body.appendChild(mSheet);
+    document.body.appendChild(gSheet);
+    document.body.appendChild(sSheet);
 
-    var mobLinks = Array.prototype.slice.call(mSheet.querySelectorAll('[data-mob-toc-link]'));
-    function closeMobSheet() {
+    var mobLinks = Array.prototype.slice.call(sSheet.querySelectorAll('[data-mob-toc-link]'));
+    function closeAllMobSheets() {
       mBackdrop.classList.remove('is-open');
-      mSheet.classList.remove('is-open');
+      gSheet.classList.remove('is-open');
+      sSheet.classList.remove('is-open');
     }
-    tocBtn.addEventListener('click', function () {
-      mBackdrop.classList.add('is-open');
-      mSheet.classList.add('is-open');
-    });
-    mBackdrop.addEventListener('click', closeMobSheet);
-    mSheet.querySelector('.mob-sheet-close').addEventListener('click', closeMobSheet);
-    mobLinks.forEach(function (a) { a.addEventListener('click', closeMobSheet); });
 
-    if ('IntersectionObserver' in window) {
+    guideBtn.addEventListener('click', function () {
+      sSheet.classList.remove('is-open');
+      mBackdrop.classList.add('is-open');
+      gSheet.classList.add('is-open');
+    });
+    tocBtn.addEventListener('click', function () {
+      gSheet.classList.remove('is-open');
+      mBackdrop.classList.add('is-open');
+      sSheet.classList.add('is-open');
+    });
+    mBackdrop.addEventListener('click', closeAllMobSheets);
+    Array.prototype.slice.call(document.querySelectorAll('[data-close-mob-sheets]')).forEach(function (btn) {
+      btn.addEventListener('click', closeAllMobSheets);
+    });
+    mobLinks.forEach(function (a) { a.addEventListener('click', closeAllMobSheets); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closeAllMobSheets();
+    });
+
+    if ('IntersectionObserver' in window && sections.length > 0) {
       var ioMob = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
