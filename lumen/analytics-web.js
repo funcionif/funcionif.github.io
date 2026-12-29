@@ -12,7 +12,11 @@
 
     function getAssetEnv() {
         var p = (window.location && window.location.pathname) ? window.location.pathname : '';
-        return p.indexOf('/blog/') !== -1 ? 'blog_web' : 'landing_web';
+        if (p.indexOf('/blog/') !== -1) return 'blog_web';
+        if (p.indexOf('/guia/') !== -1) return 'guia_web';
+        if (p.indexOf('/quienes-somos/') !== -1) return 'about_web';
+        if (p.indexOf('privacidad.html') !== -1 || p.indexOf('terminos.html') !== -1) return 'legal_web';
+        return 'landing_web';
     }
 
     function getArticleSlug() {
@@ -23,8 +27,13 @@
         var p = (window.location && window.location.pathname) ? window.location.pathname : '';
         var parts = p.split('/').filter(Boolean);
         var bIdx = parts.indexOf('blog');
-        if (bIdx !== -1 && parts[bIdx + 1]) return parts[bIdx + 1];
-        return bIdx !== -1 ? 'blog_home' : 'landing';
+        if (bIdx !== -1) return parts[bIdx + 1] ? parts[bIdx + 1] : 'blog_home';
+        var gIdx = parts.indexOf('guia');
+        if (gIdx !== -1) return parts[gIdx + 1] ? ('guia_' + parts[gIdx + 1]) : 'guia_home';
+        if (parts.indexOf('quienes-somos') !== -1) return 'quienes-somos';
+        if (p.indexOf('privacidad.html') !== -1) return 'privacidad';
+        if (p.indexOf('terminos.html') !== -1) return 'terminos';
+        return 'landing';
     }
 
     function readConsent() {
@@ -206,8 +215,8 @@
     document.addEventListener('toggle', function (e) {
         if (consentState !== 'granted') return;
         var details = e.target;
-        if (!details || !details.classList || !details.classList.contains('faq-item') || !details.open) return;
-        var allFaqs = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+        if (!details || !details.classList || (!details.classList.contains('faq-item') && !details.classList.contains('doc-acc')) || !details.open) return;
+        var allFaqs = Array.prototype.slice.call(document.querySelectorAll('.faq-item, .doc-acc'));
         var idx = allFaqs.indexOf(details) + 1;
         sendSafeEvent('lumen_blog_faq', {
             faq_index: 'faq_' + idx,
