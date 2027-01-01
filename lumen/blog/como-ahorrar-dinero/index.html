@@ -199,7 +199,8 @@
     .prose li { margin-bottom: 8px; }
     .prose strong { color: var(--ink); }
     .callout-bento { margin: 24px 0; padding: 18px 20px; border-radius: 14px; background: var(--white); border: 1px solid var(--line-strong); border-left: 4px solid var(--mint); }
-    .callout-bento strong { display: block; margin-bottom: 5px; font-size: 0.92rem; }
+    .callout-bento strong.callout-title { display: block; margin-bottom: 5px; font-size: 0.92rem; }
+    .callout-bento strong:not(.callout-title) { display: inline; margin: 0; font-size: inherit; font-weight: 700; color: var(--ink); }
     .callout-bento p { margin: 0; font-size: 0.88rem; }
 
     /* SIMULADOR INCRUSTADO EN EL DESARROLLO */
@@ -537,7 +538,7 @@
       </ul>
 
       <div class="callout-bento">
-        <strong>Regla práctica para no abandonar al segundo mes</strong>
+        <strong class="callout-title">Regla práctica para no abandonar al segundo mes</strong>
         <p>Si nunca has tenido hábito constante, arranca en <strong>Ritmo Suave (20% de tu flujo libre)</strong> durante tus primeras dos quincenas. Es preferible sostener $&#160;200.000 todos los meses durante un año ($&#160;2.400.000 más intereses) que prometerte $&#160;700.000 en enero y tener que sacarlos el 20 de febrero para cubrir el mercado.</p>
       </div>
 
