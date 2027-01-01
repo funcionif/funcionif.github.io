@@ -182,7 +182,7 @@
                     toolBtn.hasAttribute('data-btype') ? 'btype_' + toolBtn.getAttribute('data-btype') :
                     toolBtn.hasAttribute('data-rule') ? 'rule_' + toolBtn.getAttribute('data-rule') :
                     toolBtn.hasAttribute('data-months') ? 'months_' + toolBtn.getAttribute('data-months') :
-                    toolBtn.hasAttribute('data-rhythm') ? 'rhythm_' + toolBtn.getAttribute('data-rhythm') : toolBtn.hasAttribute('data-ces-year') ? 'ces_year_' + toolBtn.getAttribute('data-ces-year') : toolBtn.hasAttribute('data-ces-days') ? 'ces_days_' + toolBtn.getAttribute('data-ces-days') : 'tool_click');
+                    toolBtn.hasAttribute('data-rhythm') ? 'rhythm_' + toolBtn.getAttribute('data-rhythm') : toolBtn.hasAttribute('data-ces-year') ? 'ces_year_' + toolBtn.getAttribute('data-ces-year') : toolBtn.hasAttribute('data-ces-days') ? 'ces_days_' + toolBtn.getAttribute('data-ces-days') : toolBtn.hasAttribute('data-cp-scheme') ? 'scheme_' + toolBtn.getAttribute('data-cp-scheme') : toolBtn.hasAttribute('data-cr-mode') ? 'crmode_' + toolBtn.getAttribute('data-cr-mode') : toolBtn.hasAttribute('data-cr-unit') ? 'crunit_' + toolBtn.getAttribute('data-cr-unit') : toolBtn.hasAttribute('data-cr-term') ? 'crterm_' + toolBtn.getAttribute('data-cr-term') : toolBtn.hasAttribute('data-dp-strat') ? 'dpstrat_' + toolBtn.getAttribute('data-dp-strat') : toolBtn.hasAttribute('data-dp-comp') ? 'dpcomp_' + toolBtn.getAttribute('data-dp-comp') : toolBtn.hasAttribute('data-dp-extra') ? 'dpextra_' + toolBtn.getAttribute('data-dp-extra') : 'tool_click');
                 sendSafeEvent('lumen_blog_tool', {
                     tool_action: action,
                     article_slug: slug

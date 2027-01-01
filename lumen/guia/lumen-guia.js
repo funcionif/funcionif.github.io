@@ -28,20 +28,20 @@
         { hash: '#anatomia-resumen', t: 'Anatomía visual del Resumen (7 piezas sobre pantalla real)', d: 'Disponible Total, Libre Seguro Hoy, tarjeta Ingresos/Gastos/A Favor, Pulso del Día, Sobrante y Gastos Lun-Dom.' },
         { hash: '#formula-libre-seguro', t: 'Fórmula exacta de Libre Seguro Hoy y Margen hasta Quincena', d: 'Cómo resta fijos pendientes, ahorro y consumos para darte tu presupuesto diario real.' },
         { hash: '#catalogo-21-widgets', t: 'Los 21 Widgets Bento internos (6 Esencial, 13 Intermedio, 21 Experto)', d: 'Qué muestra cada bloque, pago en 1 toque desde Próximos 7 días y cómo reordenarlos.' },
-        { hash: '#widgets-android', t: 'Los 4 Widgets nativos para la pantalla de inicio de Android', d: 'Acceso Rápido 4x1, Botones 2x2, Próximos Vencimientos y Pulso Financiero 4x2 con ojo discreto.' }
+        { hash: '#widgets-android', t: 'Los 4 Widgets para la pantalla de inicio de tu teléfono', d: 'Acceso Rápido 4x1, Botones 2x2, Próximos Vencimientos y Pulso Financiero 4x2 con ojo discreto.' }
       ]
     },
     {
       id: 'registro',
       group: 'Operación diaria',
       num: '3',
-      title: 'Botón (+), Captura Android y Reglas',
+      title: 'Botón (+), Captura rápida y Reglas',
       rel: 'registro-captura-y-reglas/',
       badge: 'Nuevo',
       topics: [
         { hash: '#anatomia-omnimodal', t: 'Las 7 capas del botón (+): Gasto, Ingreso y Transferencia', d: 'Plantillas, ráfaga + Otro, programados, calculadora +10% y 000, comercio, duplicados y Tips en Vivo de Lumi.' },
-        { hash: '#ocr-splits-reembolsos', t: 'Fotos AES-256 con Leer datos offline, Splits, CxC y Sueldo Diferible', d: 'Escaneo sin internet en Android, dividir compra en categorías o cuentas, reembolsos, vueltos y divisas congeladas.' },
-        { hash: '#captura-keystore', t: 'Captura automática en Android con Android Keystore y Compartir', d: 'Lector local opcional (20 alertas / 48 h), menú Compartir, lotes SMS, filtro antipublicidad y ajustes por marca.' },
+        { hash: '#ocr-splits-reembolsos', t: 'Fotos AES-256 con Leer datos offline, Splits, CxC y Sueldo Diferible', d: 'Escaneo sin internet en tu teléfono, dividir compra en categorías o cuentas, reembolsos, vueltos y divisas congeladas.' },
+        { hash: '#captura-keystore', t: 'Captura local de alertas con Android Keystore y Compartir', d: 'Lector local opcional (20 alertas / 48 h), menú Compartir, lotes SMS, filtro antipublicidad y ajustes por marca.' },
         { hash: '#motor-reglas', t: 'Motor de Reglas de clasificación y Bandeja Capturas por confirmar', d: 'Condiciones por comercio o texto, prioridad, alias de tarjetas, probador en vivo y motivo transparente.' }
       ]
     },
@@ -81,9 +81,9 @@
       rel: 'espacio-hogar-pareja/',
       badge: 'Nuevo',
       topics: [
-        { hash: '#arquitectura-hogar', t: 'Cómo separa Lumen los gastos de la casa de tus cuentas y de la DIAN', d: 'Bolsa contable aislada para los pagos de tu pareja y asistente de configuración en 4 pasos.' },
+        { hash: '#arquitectura-hogar', t: 'Cómo separa Lumen los gastos de la casa de tus cuentas y de tu Radar DIAN local', d: 'Bolsa contable aislada para los pagos de tu pareja y asistente de configuración en 4 pasos.' },
         { hash: '#cinco-esquemas-reparto', t: 'Los 5 esquemas de reparto con ejemplos numéricos en COP', d: 'Proporcional al salario neto real de Nómina CO, 50/50, porcentaje a medida, fondo fijo y solo visibilidad.' },
-        { hash: '#dos-celulares-sorpresa', t: 'Uso en 1 o 2 celulares Android (.lumen-pack), Sorpresa y Saldar mes', d: 'Intercambio cifrado AES-256 sin duplicados, ocultamiento de regalos y reembolso limpio a fin de mes.' }
+        { hash: '#dos-celulares-sorpresa', t: 'Uso en 1 o 2 teléfonos (.lumen-pack), Sorpresa y Saldar mes', d: 'Intercambio cifrado AES-256 sin duplicados, ocultamiento de regalos y reembolso sin distorsionar tu Radar DIAN local.' }
       ]
     },
     {
@@ -135,7 +135,7 @@
       badge: '',
       topics: [
         { hash: '#directorio-lumi-69', t: 'Directorio completo de Lumi 2.0: qué preguntarle en sus 69+ habilidades', d: 'Foco e Hilo, Causa Raíz, 5 Arbitrajes A vs. B, escenarios encadenados, borradores por voz, quincena y Buscador Forense.' },
-        { hash: '#lumen-en-pc-android', t: 'Lumen en PC desde Android (Wi-Fi o Hotspot sin red) y Teclas Rápidas', d: 'QR + 6 dígitos, túnel X25519 en RAM, Dock derecho acoplado, Ctrl+K, Drag & Drop y sincronización de widgets.' },
+        { hash: '#lumen-en-pc-android', t: 'Lumen en PC conectado a tu teléfono (Wi-Fi o Hotspot) y Teclas Rápidas', d: 'QR + 6 dígitos, túnel X25519 en RAM, Dock derecho acoplado, Ctrl+K, Drag & Drop y sincronización de widgets.' },
         { hash: '#boveda-respaldos-cierre', t: 'Bóveda AES-256-GCM, IF-XXXX-XX, 4 Respaldos, Cierre de Año y Memoria', d: 'PBKDF2 210.000 iteraciones, FLAG_SECURE, .lumen con Restauración Selectiva, IndexedDB y diagnóstico sin saldos.' },
         { hash: '#glosario-completo', t: 'Glosario Financiero, Bancario y Tributario de Colombia (30 términos)', d: 'Definiciones claras de cada sigla, ley y fórmula empleada en Lumen.' }
       ]
