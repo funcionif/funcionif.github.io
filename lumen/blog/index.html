@@ -668,6 +668,55 @@
       .bento-gmf-strip { grid-template-columns: 1fr 1fr; }
     }
     /* === LUMEN_BLOG_BENTO_END === */
+      /* === LUMEN_BLOG_FILTER_FIX_START === */
+    .bento-blog-grid .featured-card.is-hidden,
+    .bento-blog-grid .featured-card[hidden],
+    .soon-grid .soon-card.is-hidden,
+    .soon-grid .soon-card[hidden],
+    .upcoming.is-hidden,
+    .bento-blog-grid.is-hidden,
+    .bento-empty-filter.is-hidden,
+    .is-hidden {
+      display: none !important;
+    }
+    .bento-blog-grid .featured-card.bento-span-12 > :not(.bc-head):not(.bc-visual):not(.bc-foot) {
+      grid-column: 1 / -1;
+    }
+    .bento-empty-filter {
+      margin: 0 0 28px 0;
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.11);
+      box-shadow: 0 6px 20px rgba(11, 15, 25, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .bento-empty-filter p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: #475569;
+      line-height: 1.56;
+      max-width: 680px;
+    }
+    .bento-empty-filter strong { color: #0B0F19; }
+    .bento-empty-filter a {
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #EEF3FF;
+      border: 1px solid rgba(0, 51, 170, 0.22);
+      color: #0033AA;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 0.16s ease;
+    }
+    .bento-empty-filter a:hover { background: #E0EAFF; }
+    /* === LUMEN_BLOG_FILTER_FIX_END === */
   </style>
 </head>
 <body>
@@ -719,14 +768,20 @@
       <div class="filter-bar" role="tablist" aria-label="Filtrar artículos por tema">
         <button type="button" class="filter-btn is-active" data-filter="all" aria-selected="true">Todos</button>
         <button type="button" class="filter-btn" data-filter="reforma" aria-selected="false">Reforma 2027</button>
-        <button type="button" class="filter-btn" data-filter="calculadoras" aria-selected="false">Calculadoras Colombia</button>
-        <button type="button" class="filter-btn" data-filter="presupuesto" aria-selected="false">Presupuesto y Ahorro</button>
-        <button type="button" class="filter-btn" data-filter="deudas" aria-selected="false">Deudas y Nómina</button>
+        <button type="button" class="filter-btn" data-filter="calc" aria-selected="false">Calculadoras Colombia</button>
+        <button type="button" class="filter-btn" data-filter="ahorro" aria-selected="false">Presupuesto y Ahorro</button>
+        <button type="button" class="filter-btn" data-filter="nomina" aria-selected="false">Deudas y Nómina</button>
       </div>
 
       <div class="published-stack">
         <!-- ARTÍCULO FIJADO #1: LEY 2646 DE 2026 (REFORMA TRIBUTARIA) -->
-      <div class="bento-blog-grid" id="bento-blog-grid">
+          <!-- === LUMEN_BLOG_EMPTY_BOX_START === -->
+    <div class="bento-empty-filter is-hidden" id="bento-empty-filter" role="status" aria-live="polite" hidden>
+      <p><strong>Guías dedicadas en preparación.</strong> Próximamente publicaremos las calculadoras de esta categoría (revisa los avances abajo). Si hoy necesitas estimar cómo cambia tu salario neto y retención en 2027, prueba el simulador de la Ley 2646.</p>
+      <a href="./ley-2646-reforma-tributaria-2027/">Abrir simulador 2026 vs. 2027</a>
+    </div>
+    <!-- === LUMEN_BLOG_EMPTY_BOX_END === -->
+<div class="bento-blog-grid" id="bento-blog-grid">
         <!-- 1. FIJADO (12 COL HORIZONTAL) -->
         <a href="./ley-2646-reforma-tributaria-2027/" class="featured-card is-pinned bento-span-12" data-cat="reforma" data-article="ley-2646-reforma-tributaria-2027" data-template="simulador" data-pinned="true" data-date="2026-12-26">
           <div class="bc-head">
@@ -769,7 +824,7 @@
         PROGRAMADO_CESANTIAS_15ENE_END -->
 
         <!-- 2. PLAYBOOK DE HABITOS (7 COL HOY) -->
-        <a href="./como-ahorrar-dinero/" class="featured-card bento-span-7" data-cat="" data-article="como-ahorrar-dinero" data-template="playbook" data-date="2026-12-28">
+        <a href="./como-ahorrar-dinero/" class="featured-card bento-span-7" data-cat="ahorro" data-article="como-ahorrar-dinero" data-template="playbook" data-date="2026-12-28">
           <div class="bc-head">
             <div class="bc-kicker">
               <span class="bc-tag bc-accent">PLAYBOOK + CHECKLIST</span>
@@ -795,7 +850,7 @@
         </a>
 
         <!-- 3. SIMULADOR DIRECTO (5 COL HOY) -->
-        <a href="./calculadora-4x1000/" class="featured-card bento-span-5" data-cat="calculadoras" data-article="calculadora-4x1000" data-template="simulador" data-date="2026-12-26">
+        <a href="./calculadora-4x1000/" class="featured-card bento-span-5" data-cat="calc" data-article="calculadora-4x1000" data-template="simulador" data-date="2026-12-26">
           <div class="bc-head">
             <div class="bc-kicker">
               <span class="bc-tag bc-accent">CALCULADORA GMF</span>
@@ -820,7 +875,7 @@
         </a>
 
         <!-- 4. PLANIFICADOR / EXCEL (12 COL HORIZONTAL HOY -> 7 COL CUANDO ENTRE CESANTIAS) -->
-        <a href="./presupuesto-personal/" class="featured-card bento-span-12" data-cat="" data-article="presupuesto-personal" data-template="planificador" data-date="2026-12-26">
+        <a href="./presupuesto-personal/" class="featured-card bento-span-12" data-cat="ahorro" data-article="presupuesto-personal" data-template="planificador" data-date="2026-12-26">
           <div class="bc-head">
             <div class="bc-kicker">
               <span class="bc-tag bc-accent">PLANIFICADOR + EXCEL</span>
@@ -998,5 +1053,146 @@
       });
     })();
   </script>
+  <!-- === LUMEN_BLOG_FILTER_CTRL_START === -->
+  <script>
+    (function () {
+      'use strict';
+
+      var ALIASES = {
+        reforma: ['reforma', 'impuestos', 'tributaria'],
+        calc: ['calc', 'calculadoras', 'banca', 'gmf'],
+        ahorro: ['ahorro', 'presupuesto', 'pareja'],
+        nomina: ['nomina', 'deudas', 'credito', 'laboral']
+      };
+
+      function matchesFilter(cardCatRaw, filterKey) {
+        if (!filterKey || filterKey === 'all') return true;
+        var raw = String(cardCatRaw || '').toLowerCase().trim();
+        if (!raw) return false;
+        var tokens = raw.split(/[\s,]+/);
+        var accepted = ALIASES[filterKey] || [filterKey];
+        for (var i = 0; i < tokens.length; i++) {
+          if (accepted.indexOf(tokens[i]) !== -1) return true;
+        }
+        return false;
+      }
+
+      function applySpans(visibleCards) {
+        var n = visibleCards.length;
+        if (n === 0) return;
+        var firstPinned = visibleCards[0].classList.contains('is-pinned') ||
+          visibleCards[0].getAttribute('data-pinned') === 'true';
+
+        var spans = [];
+        var idx = 0;
+        if (firstPinned) {
+          spans.push('bento-span-12');
+          idx = 1;
+        }
+        var rem = n - idx;
+        var pair = 0;
+        while (rem > 0) {
+          if (rem === 1) {
+            spans.push('bento-span-12');
+            rem -= 1;
+          } else {
+            if (pair % 2 === 0) {
+              spans.push('bento-span-7', 'bento-span-5');
+            } else {
+              spans.push('bento-span-5', 'bento-span-7');
+            }
+            rem -= 2;
+            pair += 1;
+          }
+        }
+
+        for (var k = 0; k < n; k++) {
+          visibleCards[k].classList.remove('bento-span-12', 'bento-span-7', 'bento-span-5');
+          visibleCards[k].classList.add(spans[k]);
+        }
+      }
+
+      function syncBlogFilter(activeFilter) {
+        var grid = document.querySelector('.bento-blog-grid');
+        if (!grid) return;
+
+        var filterKey = String(activeFilter || 'all').toLowerCase().trim();
+        var btns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+        btns.forEach(function (b) {
+          var isAct = (String(b.getAttribute('data-filter') || '').toLowerCase() === filterKey);
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+
+        var cards = Array.prototype.slice.call(grid.querySelectorAll('.featured-card'));
+        var visible = [];
+        cards.forEach(function (c) {
+          var ok = matchesFilter(c.getAttribute('data-cat'), filterKey);
+          c.classList.toggle('is-hidden', !ok);
+          c.hidden = !ok;
+          if (!ok) {
+            c.classList.remove('bento-span-12', 'bento-span-7', 'bento-span-5');
+          } else {
+            c.style.removeProperty('display');
+            visible.push(c);
+          }
+        });
+
+        applySpans(visible);
+
+        grid.classList.toggle('is-hidden', visible.length === 0);
+        grid.hidden = (visible.length === 0);
+
+        var emptyBox = document.getElementById('bento-empty-filter');
+        if (emptyBox) {
+          var showEmpty = (visible.length === 0);
+          emptyBox.classList.toggle('is-hidden', !showEmpty);
+          emptyBox.hidden = !showEmpty;
+        }
+
+        var upcomingSec = document.querySelector('.upcoming');
+        if (upcomingSec) {
+          var soonCards = Array.prototype.slice.call(upcomingSec.querySelectorAll('.soon-card'));
+          var visSoon = 0;
+          soonCards.forEach(function (sc) {
+            var okSoon = matchesFilter(sc.getAttribute('data-cat'), filterKey);
+            sc.classList.toggle('is-hidden', !okSoon);
+            sc.hidden = !okSoon;
+            if (okSoon) {
+              sc.style.removeProperty('display');
+              visSoon++;
+            }
+          });
+          var hideUpcoming = (soonCards.length > 0 && visSoon === 0);
+          upcomingSec.classList.toggle('is-hidden', hideUpcoming);
+          upcomingSec.hidden = hideUpcoming;
+        }
+      }
+
+      function getActiveFilterFromDom() {
+        var act = document.querySelector('.filter-btn.is-active');
+        return act ? (act.getAttribute('data-filter') || 'all') : 'all';
+      }
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('.filter-btn') : null;
+        if (!btn) return;
+        var f = btn.getAttribute('data-filter') || 'all';
+        syncBlogFilter(f);
+        setTimeout(function () { syncBlogFilter(f); }, 0);
+      });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          syncBlogFilter(getActiveFilterFromDom());
+          setTimeout(function () { syncBlogFilter(getActiveFilterFromDom()); }, 20);
+        });
+      } else {
+        syncBlogFilter(getActiveFilterFromDom());
+        setTimeout(function () { syncBlogFilter(getActiveFilterFromDom()); }, 20);
+      }
+    })();
+  </script>
+  <!-- === LUMEN_BLOG_FILTER_CTRL_END === -->
 </body>
 </html>
